@@ -29,7 +29,7 @@ def run_fast(names: list[str], on_new=None) -> list[dict]:
     tasks = [(f"Company: {e['name']}",
               lambda e=e: careers.fetch(e["feeds"], {"source_type": "company", "source_name": e["name"], "company": e["name"]},
                                         3, [r for r in regions if r in (e.get("regions") or regions)],
-                                        tech_only=bool(e.get("tech_only"))))
+                                        tech_only=bool(e.get("tech_only")), roles=e.get("roles")))
              for e in _employers() if e["name"].lower() in wanted]
     if cfg.get("fast_lane_github"):  # the GitHub new-grad lists are where most postings show up first, and they're cheap to read
         max_age = int(cfg.get("max_age_days", 45))
@@ -53,7 +53,7 @@ def run(include_apify: bool = False, only: str | None = None, on_new=None) -> li
         tasks += [(f"Company: {e['name']}",
                    lambda e=e: careers.fetch(e["feeds"], {"source_type": "company", "source_name": e["name"], "company": e["name"]},
                                              firm_age, [r for r in regions if r in (e.get("regions") or regions)],
-                                             tech_only=bool(e.get("tech_only"))))
+                                             tech_only=bool(e.get("tech_only")), roles=e.get("roles")))
                   for e in employers if only or _due(f"Company: {e['name']}", e.get("every_hours"))]
     jb = cfg.get("jobbank") or {}
     if jb.get("enabled", True) and (only or _due("Job Bank Canada", jb.get("every_hours", 2))):

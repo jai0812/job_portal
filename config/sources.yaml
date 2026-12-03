@@ -32,6 +32,44 @@ github:
     url: https://github.com/adi0205/fresher-jobs
     json: data/jobs.json
     level: early_career
+  # India Tech Jobs (sidtiwari98): employers' own career pages, rebuilt every morning; one page per city
+  - name: India Tech Jobs · early career (sidtiwari98)
+    url: https://github.com/sidtiwari98/india-tech-jobs
+    path: early-career/README.md
+    level: early_career
+  - name: India Tech Jobs · Bengaluru (sidtiwari98)
+    url: https://github.com/sidtiwari98/india-tech-jobs
+    path: by-city/bengaluru.md
+  - name: India Tech Jobs · Hyderabad (sidtiwari98)
+    url: https://github.com/sidtiwari98/india-tech-jobs
+    path: by-city/hyderabad.md
+  - name: India Tech Jobs · Pune (sidtiwari98)
+    url: https://github.com/sidtiwari98/india-tech-jobs
+    path: by-city/pune.md
+  - name: India Tech Jobs · Chennai (sidtiwari98)
+    url: https://github.com/sidtiwari98/india-tech-jobs
+    path: by-city/chennai.md
+  - name: India Tech Jobs · Mumbai (sidtiwari98)
+    url: https://github.com/sidtiwari98/india-tech-jobs
+    path: by-city/mumbai.md
+  - name: India Tech Jobs · Gurgaon (sidtiwari98)
+    url: https://github.com/sidtiwari98/india-tech-jobs
+    path: by-city/gurgaon.md
+  - name: India Tech Jobs · Noida (sidtiwari98)
+    url: https://github.com/sidtiwari98/india-tech-jobs
+    path: by-city/noida.md
+  - name: India Tech Jobs · Delhi (sidtiwari98)
+    url: https://github.com/sidtiwari98/india-tech-jobs
+    path: by-city/new-delhi.md
+  - name: India Tech Jobs · other cities (sidtiwari98)
+    url: https://github.com/sidtiwari98/india-tech-jobs
+    path: by-city/other-cities.md
+  - name: India Tech Jobs · remote (sidtiwari98)
+    url: https://github.com/sidtiwari98/india-tech-jobs
+    path: by-city/remote.md
+  - name: India Internships & Fresher Jobs (Paulie-Aditya)
+    url: https://github.com/Paulie-Aditya/india-internships-and-fresher-jobs
+    level: early_career
   # ---------------- Canada (🇨🇦 tab): internships, co-ops and new grad
   - name: Canadian Tech Internships 2027 (negarprh)
     url: https://github.com/negarprh/Canadian-Tech-Internships-2027
@@ -157,6 +195,26 @@ github:
   - name: sndsh404 Summer 2027 Internships
     url: https://github.com/sndsh404/summer-2027-internships
     level: internship
+
+  # ---- added Dec 2: quant / trading, analyst and more new-grad lists (each one checked for jobs the portal lacked)
+  - name: Quant Internships & New Grad 2027 (quant-scraper)
+    url: https://github.com/quant-scraper/Quant-Internships-New-Grad-2027
+    category: finance
+  - name: Quant Internships 2027 (jordan-belfort-ai)
+    url: https://github.com/jordan-belfort-ai/Quant-Internships-2027
+    category: finance
+  - name: JobRight Business Analyst Internships
+    url: https://github.com/jobright-ai/2026-Business-Analyst-Internship
+    level: internship
+  - name: vanshb03 New Grad 2027
+    url: https://github.com/vanshb03/New-Grad-2027
+    level: early_career
+  - name: Open Tech Internships 2027 (DreamWork, links to employers)
+    url: https://github.com/dreamworkhq/Open-Tech-Internships-2027
+    level: internship
+  - name: New Grad Jobs (ambicuity)
+    url: https://github.com/ambicuity/New-Grad-Jobs
+    level: early_career
 
 # Apify (LinkedIn and others). Needs APIFY_TOKEN in .env. Each search is one actor run, billed by Apify.
 apify:

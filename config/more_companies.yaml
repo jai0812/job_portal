@@ -34,6 +34,22 @@ companies:
   - {name: Fractal, group: India tech & fintech, regions: [india, us], feeds: [{type: workday, tenant: fractal, wd: wd1, site: Careers}]}
   - {name: Quantiphi, group: India tech & fintech, regions: [india, us], feeds: [{type: workday, tenant: quantiphi, wd: wd1, site: Careers_at_Quantiphi}]}
   - {name: Tiger Analytics, group: India tech & fintech, regions: [india, us], feeds: [{type: workable, account: tiger-analytics}]}
+  # Added Dec 2. Big employers with large India tech and analytics centres keep only India tech / data roles.
+  - {name: Walmart Global Tech, group: India tech & fintech, regions: [india], tech_only: true, every_hours: 3,
+     feeds: [{type: workday, tenant: walmart, wd: wd504, site: WalmartExternal}]}
+  - {name: Genpact, group: India tech & fintech, regions: [india], tech_only: true, every_hours: 3,
+     feeds: [{type: workday, tenant: genpact, wd: wd108, site: external_careers}]}
+  - {name: EXL, group: India tech & fintech, regions: [india, us], tech_only: true, every_hours: 3,
+     feeds: [{type: oracle, host: fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com, site_number: CX_1, site: CX_1}]}
+  - {name: Icertis, group: India tech & fintech, regions: [india, us], every_hours: 2,
+     feeds: [{type: oracle, host: iaaviz.fa.ocs.oraclecloud.com, site_number: CX_1, site: CX_1}]}
+  - {name: Uniphore, group: India tech & fintech, regions: [india, us], every_hours: 2, feeds: [{type: workday, tenant: uniphore, wd: wd503, site: uniphore}]}
+  - {name: Rubrik, group: India tech & fintech, regions: [india, us], every_hours: 2, feeds: [{type: greenhouse, board: rubrik}]}
+  - {name: Pocket FM, group: India tech & fintech, regions: [india], every_hours: 2, feeds: [{type: lever, company: pocketfm}]}
+  - {name: Composio, group: India tech & fintech, regions: [india, us], every_hours: 2, feeds: [{type: ashby, board: composio}]}
+  - {name: SpotDraft, group: India tech & fintech, regions: [india, us], every_hours: 2, feeds: [{type: ashby, board: spotdraft}]}
+  - {name: ixigo, group: India tech & fintech, regions: [india], every_hours: 2, feeds: [{type: smartrecruiters, company: ixigo}]}
+  - {name: Unacademy, group: India tech & fintech, regions: [india], every_hours: 2, feeds: [{type: smartrecruiters, company: unacademy}]}
 
   # ---------------- FAANG / MAANG (Meta, Apple and Google can't be read directly: see the Apify search in sources.yaml)
   - {name: Amazon, group: FAANG / MAANG, uscis: [AMAZON], feeds: [{type: amazon, country: USA, categories: [software-development, machine-learning-science, data-science, research-science, business-intelligence, economics, finance-accounting, solutions-architect, systems-quality-security-engineering, hardware-development, project-program-product-management-technical]}, {type: amazon, country: IND}, {type: amazon, country: CAN, categories: [software-development, machine-learning-science, data-science, business-intelligence, solutions-architect, human-resources]}]}

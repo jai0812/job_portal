@@ -67,22 +67,6 @@ companies:
   h1b_fy23_seen: 106
   feeds:
   - {type: workday, tenant: cat, wd: wd5, site: CaterpillarCareers, max: 300}
-- name: TransUnion
-  group: More H-1B sponsors (tech roles only)
-  tech_only: true
-  regions: [us]
-  every_hours: 3
-  h1b_fy23_seen: 104
-  feeds:
-  - {type: workday, tenant: transunion, wd: wd5, site: TransUnion, max: 300}
-- name: Equifax
-  group: More H-1B sponsors (tech roles only)
-  tech_only: true
-  regions: [us]
-  every_hours: 3
-  h1b_fy23_seen: 102
-  feeds:
-  - {type: workday, tenant: equifax, wd: wd5, site: UR_External, max: 300}
 - name: Zillow
   group: More H-1B sponsors (tech roles only)
   tech_only: true
@@ -219,14 +203,6 @@ companies:
   h1b_fy23_seen: 43
   feeds:
   - {type: workday, tenant: swa, wd: wd1, site: external, max: 300}
-- name: Ameriprise Financial
-  group: More H-1B sponsors (tech roles only)
-  tech_only: true
-  regions: [us]
-  every_hours: 3
-  h1b_fy23_seen: 42
-  feeds:
-  - {type: workday, tenant: ameriprise, wd: wd5, site: Ameriprise, max: 300}
 - name: Regeneron Pharmaceuticals
   group: More H-1B sponsors (tech roles only)
   tech_only: true
@@ -275,14 +251,6 @@ companies:
   h1b_fy23_seen: 35
   feeds:
   - {type: workday, tenant: crowdstrike, wd: wd5, site: crowdstrikecareers, max: 300}
-- name: Wellington Management
-  group: More H-1B sponsors (tech roles only)
-  tech_only: true
-  regions: [us]
-  every_hours: 3
-  h1b_fy23_seen: 35
-  feeds:
-  - {type: workday, tenant: wellington, wd: wd5, site: Campus, max: 300}
 - name: GlobalFoundries
   group: More H-1B sponsors (tech roles only)
   tech_only: true
@@ -323,14 +291,6 @@ companies:
   h1b_fy23_seen: 29
   feeds:
   - {type: workday, tenant: sbdinc, wd: wd1, site: Stanley_Black_Decker_Career_Site, max: 300}
-- name: Fannie Mae
-  group: More H-1B sponsors (tech roles only)
-  tech_only: true
-  regions: [us]
-  every_hours: 3
-  h1b_fy23_seen: 28
-  feeds:
-  - {type: workday, tenant: fanniemae, wd: wd1, site: FannieMaeCareers, max: 300}
 - name: Johnson Controls
   group: More H-1B sponsors (tech roles only)
   tech_only: true
@@ -627,14 +587,6 @@ companies:
   h1b_fy23_seen: 15
   feeds:
   - {type: greenhouse, board: tripadvisor}
-- name: AllianceBernstein
-  group: More H-1B sponsors (tech roles only)
-  tech_only: true
-  regions: [us]
-  every_hours: 3
-  h1b_fy23_seen: 14
-  feeds:
-  - {type: workday, tenant: abglobal, wd: wd1, site: abcampuscareers, max: 300}
 - name: Brunswick
   group: More H-1B sponsors (tech roles only)
   tech_only: true
@@ -875,14 +827,6 @@ companies:
   h1b_fy23_seen: 10
   feeds:
   - {type: workday, tenant: gaig, wd: wd1, site: GAIG_External, max: 300}
-- name: Neuberger Berman
-  group: More H-1B sponsors (tech roles only)
-  tech_only: true
-  regions: [us]
-  every_hours: 3
-  h1b_fy23_seen: 10
-  feeds:
-  - {type: workday, tenant: nb, wd: wd1, site: NBCareers, max: 300}
 - name: Astera Labs
   group: More H-1B sponsors (tech roles only)
   tech_only: true

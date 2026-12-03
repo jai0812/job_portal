@@ -8,6 +8,9 @@
 #            workday {tenant, wd, site} · oracle {host, site_number, site} · greenhouse {board}
 #            lever {company} · ashby {board} · phenom {host}
 # careers: link for firms whose career site can't be read automatically
+# roles:   finance = keep only finance, investment, risk, data and tech roles (for big insurers and asset managers
+#          whose sites are mostly claims, sales and advisor openings)
+# every_hours: re-check that firm's site only this often (keeps the 30-minute refresh quick)
 
 segments:
   broad_banks: Broad banks
@@ -21,6 +24,8 @@ segments:
   payments: Payments
   fin_data: Financial data & analytics
   fintech: Fintech & brokers
+  credit_data: Credit bureaus & housing finance
+  insurance: Insurance & retirement
 
 firms:
   # ---------------- Broad banks
@@ -227,3 +232,212 @@ firms:
   - {name: Mercury, segment: fintech, match: [Mercury Technologies, =Mercury],
      uscis: [MERCURY TECHNOLOGIES], feeds: [{type: greenhouse, board: mercury}], careers: https://mercury.com/jobs}
   - {name: Ally Financial, segment: fintech, match: [Ally Financial, Ally Bank, =Ally], uscis: [ALLY BANK, ALLY FINANCIAL], careers: https://www.ally.com/about/careers}
+
+  # ---------------- Added Dec 2: trading firms, quant funds, fintech, financial data, credit bureaus, insurers.
+  # Each job board below was checked by hand to belong to the right company.
+  - {name: WorldQuant, segment: hedge_quant, match: [WorldQuant], uscis: [WORLDQUANT LLC], every_hours: 2,
+     feeds: [{type: greenhouse, board: worldquant}], careers: https://www.worldquant.com/career-listing/}
+  - {name: Squarepoint Capital, segment: hedge_quant, match: [Squarepoint], uscis: [SQUAREPOINT OPS LLC, SQUAREPOINT SERVICES US LLC], every_hours: 2,
+     feeds: [{type: greenhouse, board: squarepointcapital}], careers: https://www.squarepoint-capital.com/careers}
+  - {name: Schonfeld, segment: hedge_quant, match: [Schonfeld], uscis: [SCHONFELD STRATEGIC ADVISORS LLC], every_hours: 2,
+     feeds: [{type: greenhouse, board: schonfeld}], careers: https://www.schonfeld.com/careers/}
+  - {name: ExodusPoint, segment: hedge_quant, match: [ExodusPoint], uscis: [EXODUSPOINT CAPITAL MANAGEMENT LP], every_hours: 2,
+     feeds: [{type: greenhouse, board: exoduspoint}], careers: https://www.exoduspoint.com/careers}
+  - {name: PDT Partners, segment: hedge_quant, match: [PDT Partners], every_hours: 2,
+     feeds: [{type: greenhouse, board: pdtpartners}], careers: https://pdtpartners.com/careers}
+  - {name: Voleon, segment: hedge_quant, match: [Voleon], every_hours: 2,
+     feeds: [{type: ashby, board: voleon}], careers: https://voleon.com/careers/}
+  - {name: Engineers Gate, segment: hedge_quant, match: [Engineers Gate], every_hours: 2,
+     feeds: [{type: greenhouse, board: engineersgate}], careers: https://www.engineersgate.com/careers}
+  - {name: Winton, segment: hedge_quant, match: ["=Winton", Winton Capital, Winton Group], every_hours: 2,
+     feeds: [{type: greenhouse, board: winton}], careers: https://www.winton.com/careers}
+  - {name: Magnetar, segment: hedge_quant, match: [Magnetar], uscis: [MAGNETAR CAPITAL LLC], every_hours: 2,
+     feeds: [{type: greenhouse, board: magnetar}], careers: https://www.magnetar.com/careers}
+  - {name: "Qube Research & Technologies", segment: hedge_quant, match: [Qube Research, "=QRT"], every_hours: 2,
+     feeds: [{type: greenhouse, board: quberesearchandtechnologies}], careers: https://www.qube-rt.com/careers}
+  - {name: Graham Capital, segment: hedge_quant, match: [Graham Capital], every_hours: 2,
+     feeds: [{type: greenhouse, board: grahamcapitalmanagement}], careers: https://www.grahamcapital.com/careers}
+  - {name: Aquatic Capital, segment: hedge_quant, match: [Aquatic Capital, "=Aquatic"], every_hours: 2,
+     feeds: [{type: greenhouse, board: aquaticcapitalmanagement}], careers: https://www.aquaticcapital.com/careers}
+  - {name: Garda Capital Partners, segment: hedge_quant, match: [Garda Capital], uscis: [GARDA CAPITAL PARTNERS LP], every_hours: 2,
+     feeds: [{type: greenhouse, board: gardacp}], careers: https://www.gardacp.com/careers}
+  - {name: Flow Traders, segment: market_makers, match: [Flow Traders], uscis: [FLOW TRADERS US LLC], every_hours: 2,
+     feeds: [{type: greenhouse, board: flowtraders}], careers: https://www.flowtraders.com/careers}
+  - {name: XTX Markets, segment: market_makers, match: [XTX Markets, "=XTX"], every_hours: 2,
+     feeds: [{type: greenhouse, board: xtxmarketstechnologies}], careers: https://www.xtxmarkets.com/careers/}
+  - {name: Chicago Trading Company, segment: market_makers, match: [Chicago Trading Company, "=CTC"], every_hours: 2,
+     feeds: [{type: greenhouse, board: chicagotrading}], careers: https://www.chicagotrading.com/careers}
+  - {name: Da Vinci Trading, segment: market_makers, match: [Da Vinci Trading, Da Vinci Derivatives], every_hours: 2,
+     feeds: [{type: greenhouse, board: davinciderivatives}], careers: https://www.davincitrading.com/careers/}
+  - {name: Geneva Trading, segment: market_makers, match: [Geneva Trading], uscis: [GENEVA TRADING USA LLC], every_hours: 2,
+     feeds: [{type: greenhouse, board: genevatrading}], careers: https://genevatrading.com/careers/}
+  - {name: TransMarket Group, segment: market_makers, match: [TransMarket Group], every_hours: 2,
+     feeds: [{type: greenhouse, board: transmarketgroup}], careers: https://www.transmarketgroup.com/careers}
+  - {name: Gelber Group, segment: market_makers, match: [Gelber Group], uscis: [GELBER SECURITIES LLC], every_hours: 2,
+     feeds: [{type: greenhouse, board: gelbergroup}], careers: https://www.gelbergroup.com/careers}
+  - {name: Simplex Trading, segment: market_makers, match: [Simplex Trading], every_hours: 2,
+     feeds: [{type: greenhouse, board: simplextrading}], careers: https://www.simplextrading.com/careers}
+  - {name: Valkyrie Trading, segment: market_makers, match: [Valkyrie Trading], every_hours: 2,
+     feeds: [{type: lever, company: valkyrietrading}], careers: https://www.valkyrietrading.com/careers}
+  - {name: Vatic Labs, segment: market_makers, match: [Vatic Labs], uscis: [VATIC LABS OPERATIONS LLC DBA VATIC INVESTMENTS], every_hours: 2,
+     feeds: [{type: greenhouse, board: vaticlabs}], careers: https://www.vaticlabs.com/careers}
+  - {name: Ansatz Capital, segment: market_makers, match: [Ansatz Capital], every_hours: 2,
+     feeds: [{type: lever, company: ansatzcapital}], careers: https://ansatzcapital.com/careers}
+  - {name: 3Red Partners, segment: market_makers, match: [3Red Partners, 3Red Trading], every_hours: 2,
+     feeds: [{type: greenhouse, board: 3redpartners}], careers: https://www.3redpartners.com/careers}
+  - {name: Mako Trading, segment: market_makers, match: [Mako Trading, "=Mako"], every_hours: 2,
+     feeds: [{type: greenhouse, board: mako}], careers: https://mako.com/careers}
+  - {name: Teza Technologies, segment: market_makers, match: [Teza Technologies, "=Teza"], every_hours: 2,
+     feeds: [{type: ashby, board: teza-technologies}], careers: https://www.teza.com/careers}
+  - {name: Wintermute, segment: market_makers, match: [Wintermute], every_hours: 2,
+     feeds: [{type: lever, company: wintermute-trading}], careers: https://www.wintermute.com/careers}
+  - {name: Tradeweb, segment: exchanges, match: [Tradeweb], uscis: [TRADEWEB MARKETS LLC], every_hours: 2,
+     feeds: [{type: oracle, host: ecnf.fa.us2.oraclecloud.com, site_number: CX, site: CX}], careers: https://www.tradeweb.com/who-we-are/careers/}
+  - {name: MEMX, segment: exchanges, match: [MEMX, Members Exchange], uscis: [MEMX LLC], every_hours: 2,
+     feeds: [{type: greenhouse, board: memx}], careers: https://memx.com/careers/}
+  - {name: IEX, segment: exchanges, match: [IEX Group, "=IEX"], uscis: [IEX GROUP INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: iex}], careers: https://www.iex.io/careers}
+  - {name: Kalshi, segment: exchanges, match: [Kalshi], every_hours: 2,
+     feeds: [{type: ashby, board: kalshi}], careers: https://kalshi.com/careers}
+  - {name: Polymarket, segment: exchanges, match: [Polymarket], every_hours: 2,
+     feeds: [{type: ashby, board: polymarket}], careers: https://polymarket.com/careers}
+  - {name: Kraken, segment: exchanges, match: ["=Kraken", Kraken Digital Asset, Payward], uscis: [PAYWARD INC], every_hours: 2,
+     feeds: [{type: ashby, board: payward}], careers: https://www.kraken.com/careers}
+  - {name: Gemini, segment: exchanges, match: ["=Gemini", Gemini Trust], every_hours: 2,
+     feeds: [{type: greenhouse, board: gemini}], careers: https://www.gemini.com/careers}
+  - {name: AlphaSense, segment: fin_data, match: [AlphaSense], uscis: [ALPHASENSE INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: alphasense}], careers: https://www.alpha-sense.com/careers/}
+  - {name: PitchBook, segment: fin_data, match: [PitchBook], uscis: [PITCHBOOK DATA INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: pitchbookdata}], careers: https://pitchbook.com/about/careers}
+  - {name: Kpler, segment: fin_data, match: [Kpler], uscis: [KPLER INC], every_hours: 2,
+     feeds: [{type: lever, company: kpler}], careers: https://www.kpler.com/careers}
+  - {name: Databento, segment: fin_data, match: [Databento], uscis: [DATABENTO INC.], every_hours: 2,
+     feeds: [{type: greenhouse, board: databento}], careers: https://databento.com/careers}
+  - {name: Rogo, segment: fin_data, match: ["=Rogo", Rogo AI], every_hours: 2,
+     feeds: [{type: ashby, board: rogo}], careers: https://rogo.ai/careers}
+  - {name: Broadridge, segment: fin_data, match: [Broadridge], uscis: [BROADRIDGE FINANCIAL SOLUTIONS INC], every_hours: 2,
+     feeds: [{type: workday, tenant: broadridge, wd: wd5, site: Careers}], careers: https://www.broadridge.com/careers/}
+  - {name: "SS&C Technologies", segment: fin_data, match: ["SS&C"], uscis: ["SS&C TECHNOLOGIES INC"], every_hours: 2,
+     feeds: [{type: workday, tenant: ssctech, wd: wd1, site: SSCTechnologies}], careers: https://www.ssctech.com/careers}
+  - {name: Arcesium, segment: fin_data, match: [Arcesium], uscis: [ARCESIUM LLC], every_hours: 2,
+     feeds: [{type: greenhouse, board: arcesiumllc}], careers: https://www.arcesium.com/careers}
+  - {name: Addepar, segment: fin_data, match: [Addepar], uscis: [ADDEPAR INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: addepar1}], careers: https://addepar.com/careers}
+  - {name: iCapital, segment: fin_data, match: [iCapital], uscis: [INSTITUTIONAL CAPITAL NETWORK INC DBA ICAPITAL], every_hours: 2,
+     feeds: [{type: greenhouse, board: icapitalnetwork}], careers: https://icapital.com/careers/}
+  - {name: Verisk, segment: fin_data, match: [Verisk], uscis: [INSURANCE SERVICES OFFICE INC], every_hours: 2, roles: finance,
+     feeds: [{type: oracle, host: fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com, site_number: CX_1, site: CX_1}], careers: https://www.verisk.com/company/careers/}
+  - {name: Fannie Mae, segment: credit_data, match: [Fannie Mae, Federal National Mortgage], uscis: [FANNIE MAE], every_hours: 2,
+     feeds: [{type: workday, tenant: fanniemae, wd: wd1, site: FannieMaeCareers}], careers: https://www.fanniemae.com/careers}
+  - {name: Freddie Mac, segment: credit_data, match: [Freddie Mac, Federal Home Loan Mortgage], uscis: [FEDERAL HOME LOAN MORTGAGE CORPORATION], every_hours: 2,
+     feeds: [{type: workday, tenant: freddiemac, wd: wd5, site: External}], careers: https://careers.freddiemac.com}
+  - {name: Equifax, segment: credit_data, match: [Equifax], uscis: [EQUIFAX INC], every_hours: 2,
+     feeds: [{type: workday, tenant: equifax, wd: wd5, site: UR_External}], careers: https://careers.equifax.com}
+  - {name: TransUnion, segment: credit_data, match: [TransUnion], uscis: [TRANSUNION INTERACTIVE INC, TRANSUNION LLC, TRANSUNION RENTAL SCREENING SOLUTIONS INC, TRANSUNION RISK AND ALTERNATIVE DATA SOLUTIONS INC], every_hours: 2,
+     feeds: [{type: workday, tenant: transunion, wd: wd5, site: TransUnion}], careers: https://www.transunion.com/about-us/careers}
+  - {name: FICO, segment: credit_data, match: [FICO, Fair Isaac], uscis: [FAIR ISAAC CORPORATION], every_hours: 2,
+     feeds: [{type: workday, tenant: fico, wd: wd1, site: External}], careers: https://www.fico.com/en/careers}
+  - {name: Wellington Management, segment: asset_managers, match: [Wellington Management], uscis: [WELLINGTON MANAGEMENT COMPANY LLP], every_hours: 2,
+     feeds: [{type: workday, tenant: wellington, wd: wd5, site: External}, {type: workday, tenant: wellington, wd: wd5, site: Campus}], careers: https://www.wellington.com/en-us/careers}
+  - {name: AllianceBernstein, segment: asset_managers, match: [AllianceBernstein, "=AB", Bernstein Private Wealth], uscis: [ALLIANCEBERNSTEIN L P], every_hours: 2, roles: finance,
+     feeds: [{type: workday, tenant: abglobal, wd: wd1, site: alliancebernsteincareers}, {type: workday, tenant: abglobal, wd: wd1, site: abcampuscareers}], careers: https://www.alliancebernstein.com/corporate/en/careers.html}
+  - {name: Neuberger Berman, segment: asset_managers, match: [Neuberger Berman], uscis: [NEUBERGER BERMAN GROUP LLC], every_hours: 2,
+     feeds: [{type: workday, tenant: nb, wd: wd1, site: NBcareers}], careers: https://www.nb.com/en/global/careers}
+  - {name: "TIAA / Nuveen", segment: asset_managers, match: [TIAA, Nuveen], uscis: [NUVEEN SERVICES LLC, TEACHERS INSURANCE AND ANNUITY ASSOCIATION OF AMERICA TIAA, TIAA FSB], every_hours: 2, roles: finance,
+     feeds: [{type: workday, tenant: tiaa, wd: wd1, site: Search}], careers: https://www.tiaa.org/public/about-tiaa/careers}
+  - {name: Ameriprise Financial, segment: asset_managers, match: [Ameriprise, Columbia Threadneedle], uscis: [AMERIPRISE FINANCIAL INC], every_hours: 2, roles: finance,
+     feeds: [{type: workday, tenant: ameriprise, wd: wd5, site: Ameriprise}], careers: https://www.ameriprise.com/careers}
+  - {name: General Atlantic, segment: private_markets, match: [General Atlantic], uscis: [GENERAL ATLANTIC SERVICE COMPANY LP], every_hours: 2,
+     feeds: [{type: greenhouse, board: generalatlantic}], careers: https://www.generalatlantic.com/careers/}
+  - {name: StepStone Group, segment: private_markets, match: [StepStone Group, "=StepStone"], uscis: [STEPSTONE GROUP REAL ESTATE LP], every_hours: 2,
+     feeds: [{type: greenhouse, board: stepstone}], careers: https://www.stepstonegroup.com/careers/}
+  - {name: William Blair, segment: ib_markets, match: [William Blair], uscis: [WILLIAM BLAIR COMPANY LLC], every_hours: 2,
+     feeds: [{type: greenhouse, board: williamblair}], careers: https://www.williamblair.com/Careers}
+  - {name: Lincoln International, segment: ib_markets, match: [Lincoln International], every_hours: 2,
+     feeds: [{type: greenhouse, board: lincolninternational}], careers: https://www.lincolninternational.com/careers/}
+  - {name: Prudential Financial, segment: insurance, match: [Prudential Financial, "=Prudential", PGIM], uscis: [PGIM INC, PGIM QUANTITATIVE SOLUTIONS LLC, PRUDENTIAL INSURANCE COMPANY OF AMERICA], every_hours: 2, roles: finance,
+     feeds: [{type: workday, tenant: pru, wd: wd5, site: Careers}], careers: https://jobs.prudential.com}
+  - {name: MassMutual, segment: insurance, match: [MassMutual, Massachusetts Mutual], uscis: [MASSACHUSETTS MUTUAL LIFE INSURANCE COMPANY], every_hours: 2, roles: finance,
+     feeds: [{type: workday, tenant: massmutual, wd: wd1, site: MMCareers}], careers: https://www.massmutual.com/careers}
+  - {name: Nationwide, segment: insurance, match: ["=Nationwide", Nationwide Mutual, Nationwide Insurance], uscis: [NATIONWIDE INSURANCE], every_hours: 2, roles: finance,
+     feeds: [{type: workday, tenant: nationwide, wd: wd1, site: Nationwide_Career}], careers: https://www.nationwide.com/personal/about-us/careers/}
+  - {name: AIG, segment: insurance, match: [AIG, American International Group], uscis: [AIG ASSET MANAGEMENT US LLC, AIG CLAIMS INC, AIG EMPLOYEE SERVICES INC, AIG GLOBAL OPERATIONS INC, AIG LLP, AIG PC GLOBAL SERVICES INC, AIG TECHNOLOGIES INC, AIG TRAVEL ASSIST INC], every_hours: 2, roles: finance,
+     feeds: [{type: workday, tenant: aig, wd: wd1, site: aig}], careers: https://www.aig.com/careers}
+  - {name: Northwestern Mutual, segment: insurance, match: [Northwestern Mutual], uscis: [NORTHWESTERN MUTUAL LIFE INSURANCE COMPANY], every_hours: 2, roles: finance,
+     feeds: [{type: smartrecruiters, company: northwesternmutual}], careers: https://www.northwesternmutual.com/careers/}
+  - {name: Lemonade, segment: insurance, match: ["=Lemonade", Lemonade Insurance], every_hours: 2,
+     feeds: [{type: ashby, board: lemonade}], careers: https://makers.lemonade.com}
+  - {name: Nubank, segment: fintech, match: [Nubank, "=Nu", Nu Holdings], every_hours: 2,
+     feeds: [{type: ashby, board: nubank}], careers: https://international.nubank.com.br/careers/}
+  - {name: Wise, segment: fintech, match: ["=Wise", Wise Payments, TransferWise], uscis: [WISE PLC], every_hours: 2,
+     feeds: [{type: smartrecruiters, company: wise}], careers: https://wise.jobs}
+  - {name: Upstart, segment: fintech, match: [Upstart], uscis: [UPSTART NETWORK INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: upstart}], careers: https://www.upstart.com/careers}
+  - {name: Carta, segment: fintech, match: ["=Carta", eShares], uscis: [ESHARES INC DBA CARTA INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: carta}], careers: https://carta.com/careers/}
+  - {name: Betterment, segment: fintech, match: [Betterment], every_hours: 2,
+     feeds: [{type: greenhouse, board: betterment}], careers: https://www.betterment.com/careers}
+  - {name: Wealthfront, segment: fintech, match: [Wealthfront], uscis: [WEALTHFRONT CORPORATION], every_hours: 2,
+     feeds: [{type: lever, company: wealthfront}], careers: https://www.wealthfront.com/careers}
+  - {name: Acorns, segment: fintech, match: ["=Acorns", Acorns Grow], uscis: [ACORNS GROW INCORPORATED], every_hours: 2,
+     feeds: [{type: ashby, board: acorns}], careers: https://www.acorns.com/careers/}
+  - {name: Public.com, segment: fintech, match: [Public.com, "=Public"], every_hours: 2,
+     feeds: [{type: greenhouse, board: public}], careers: https://public.com/careers}
+  - {name: Alpaca, segment: fintech, match: ["=Alpaca", AlpacaDB, Alpaca Markets], every_hours: 2,
+     feeds: [{type: greenhouse, board: alpaca}], careers: https://alpaca.markets/careers}
+  - {name: tastytrade, segment: fintech, match: [tastytrade], every_hours: 2,
+     feeds: [{type: greenhouse, board: tastytrade}], careers: https://tastytrade.com/careers/}
+  - {name: Ripple, segment: fintech, match: ["=Ripple", Ripple Labs], uscis: [RIPPLE LABS INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: ripple}], careers: https://ripple.com/careers/}
+  - {name: Fireblocks, segment: fintech, match: [Fireblocks], every_hours: 2,
+     feeds: [{type: greenhouse, board: fireblocks}], careers: https://www.fireblocks.com/careers/}
+  - {name: Paxos, segment: fintech, match: [Paxos], uscis: [PAXOS TECHNOLOGY SOLUTIONS LLC, PAXOS TRUST COMPANY LLC], every_hours: 2,
+     feeds: [{type: ashby, board: paxos}], careers: https://paxos.com/careers/}
+  - {name: Chainalysis, segment: fintech, match: [Chainalysis], uscis: [CHAINALYSIS INC], every_hours: 2,
+     feeds: [{type: ashby, board: chainalysis-careers}], careers: https://www.chainalysis.com/careers/}
+  - {name: Anchorage Digital, segment: fintech, match: [Anchorage Digital], every_hours: 2,
+     feeds: [{type: lever, company: anchorage}], careers: https://www.anchorage.com/careers}
+  - {name: Galaxy Digital, segment: fintech, match: [Galaxy Digital], uscis: [GALAXY DIGITAL SERVICES LLC], every_hours: 2,
+     feeds: [{type: greenhouse, board: galaxydigitalservices}], careers: https://www.galaxy.com/careers}
+  - {name: Ondo Finance, segment: fintech, match: [Ondo Finance], every_hours: 2,
+     feeds: [{type: greenhouse, board: ondofinance}], careers: https://ondo.finance/careers}
+  - {name: Payoneer, segment: fintech, match: [Payoneer], uscis: [PAYONEER INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: payoneer}], careers: https://www.payoneer.com/careers/}
+  - {name: BILL, segment: fintech, match: ["=BILL", Bill.com, BILL Holdings], uscis: [BILL COM], every_hours: 2,
+     feeds: [{type: greenhouse, board: billcom}], careers: https://www.bill.com/careers}
+  - {name: Dave, segment: fintech, match: ["=Dave", Dave Inc], uscis: [DAVE INC], every_hours: 2,
+     feeds: [{type: ashby, board: dave}], careers: https://dave.com/careers}
+  - {name: Greenlight, segment: fintech, match: ["=Greenlight", Greenlight Financial], uscis: [GREENLIGHT FINANCIAL TECHNOLOGY], every_hours: 2,
+     feeds: [{type: lever, company: greenlight}], careers: https://greenlight.com/careers}
+  - {name: Blend, segment: fintech, match: ["=Blend", Blend Labs], uscis: [BLEND LABS INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: blend}], careers: https://blend.com/company/careers/}
+  - {name: Modern Treasury, segment: fintech, match: [Modern Treasury], uscis: [MODERN TREASURY CORPORATION], every_hours: 2,
+     feeds: [{type: ashby, board: moderntreasury}], careers: https://www.moderntreasury.com/careers}
+  - {name: Lithic, segment: fintech, match: [Lithic], every_hours: 2,
+     feeds: [{type: greenhouse, board: lithic}], careers: https://www.lithic.com/careers}
+  - {name: Socure, segment: fintech, match: [Socure], uscis: [SOCURE INC], every_hours: 2,
+     feeds: [{type: ashby, board: socure}], careers: https://www.socure.com/careers}
+  - {name: Alloy, segment: fintech, match: ["=Alloy", Alloy Labs], every_hours: 2,
+     feeds: [{type: greenhouse, board: alloy}], careers: https://www.alloy.com/careers}
+  - {name: Sardine, segment: fintech, match: ["=Sardine", Sardine AI], uscis: [SARDINEAI CORP], every_hours: 2,
+     feeds: [{type: ashby, board: sardine}], careers: https://www.sardine.ai/careers}
+  - {name: Finix, segment: fintech, match: [Finix, Finix Payments], uscis: [FINIX PAYMENTS INC], every_hours: 2,
+     feeds: [{type: lever, company: finix}], careers: https://finix.com/careers}
+  - {name: Highnote, segment: fintech, match: [Highnote], uscis: [HIGHNOTE PLATFORM INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: highnote}], careers: https://highnote.com/careers}
+  - {name: Earnest, segment: fintech, match: ["=Earnest", Earnest Operations], uscis: [EARNEST LLC], every_hours: 2,
+     feeds: [{type: greenhouse, board: earnest}], careers: https://www.earnest.com/careers}
+  - {name: Upgrade, segment: fintech, match: ["=Upgrade", Upgrade Inc], uscis: [UPGRADE INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: upgrade}], careers: https://www.upgrade.com/careers/}
+  - {name: Oportun, segment: fintech, match: [Oportun], uscis: [OPORTUN INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: oportun}], careers: https://oportun.com/careers/}
+  - {name: Rho, segment: fintech, match: ["=Rho", Rho Technologies], every_hours: 2,
+     feeds: [{type: ashby, board: rho}], careers: https://www.rho.co/careers}
+  - {name: Column, segment: fintech, match: ["=Column", Column N.A., Column Bank], every_hours: 2,
+     feeds: [{type: ashby, board: column}], careers: https://column.com/careers}
+  - {name: Figure, segment: fintech, match: [Figure Lending, Figure Technologies, Figure Technology], every_hours: 2,
+     feeds: [{type: greenhouse, board: figure}], careers: https://www.figure.com/careers/}
+  - {name: Stash, segment: fintech, match: ["=Stash", Stash Financial], uscis: [STASH FINANCIAL INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: stashinvest}], careers: https://www.stash.com/careers}
+  - {name: Pipe, segment: fintech, match: [Pipe Technologies], uscis: [PIPE TECHNOLOGIES INC], every_hours: 2,
+     feeds: [{type: greenhouse, board: pipetechnologies}], careers: https://pipe.com/careers}

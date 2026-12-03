@@ -11,7 +11,7 @@
 
 <p align="center">
   <b>Jobs from employers' own career sites, minutes after they're posted.</b><br>
-  526 career sites and 43 job lists, checked every 10–30 minutes · H‑1B sponsorship history for every US employer ·<br>
+  630+ career sites and 60+ job lists, checked every 10–30 minutes · H‑1B sponsorship history for every US employer ·<br>
   the US, India, Canada and 40+ countries · free to browse, free account to apply and track.
 </p>
 
@@ -140,6 +140,11 @@ Optional extras:
 | Restart automatically if it ever stops | `./desktop/install.sh --watchdog` |
 
 ## 🆕 What's new
+
+**December 2026**
+- **💹 100+ more finance employers' own career sites**: trading firms and quant funds (WorldQuant, Squarepoint, Qube, XTX, Flow Traders, CTC…), fintech (Nubank, Wise, Ripple, Kraken, Kalshi, Upstart…), financial data (Broadridge, SS&C, AlphaSense, PitchBook, iCapital…), credit bureaus and housing finance (Equifax, TransUnion, FICO, Fannie Mae, Freddie Mac) and insurers and asset managers (Prudential/PGIM, AIG, TIAA/Nuveen, Wellington…). Two new finance filters: *Credit bureaus & housing finance* and *Insurance & retirement*. For big insurers and asset managers only finance, investment, risk, data and tech roles are kept (`roles: finance`), not claims or sales openings.
+- **🇮🇳 More India**: Walmart Global Tech, Genpact and EXL (India tech and analytics roles), Icertis, Uniphore, Rubrik, Composio, SpotDraft, ixigo, and two new GitHub lists with direct employer links for Bengaluru, Hyderabad, Pune, Chennai, Mumbai, Gurgaon, Noida, Delhi and remote, plus Indian internships.
+- **📋 More lists**: two quant / trading internship and new-grad lists, business-analyst internships and three more new-grad lists.
 
 **November 2026**
 - **🌐 Open to everyone**: a home page with a live board of the newest jobs, full [documentation](https://jobs.sharmajai.com/docs) with architecture diagrams, guest browsing of every job tab, and free sign-up with an email address (apply links, H‑1B data and tracking need an account).

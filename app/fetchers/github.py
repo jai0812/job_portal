@@ -139,7 +139,7 @@ _IMAGE = re.compile(r"img\.shields\.io|imgur\.com|\.(png|svg|gif|jpe?g)(\?|$)", 
 
 def _link(cell: str) -> str:
     """The cell's job link, skipping badge images ("[![Apply](badge.svg)](job-url)")."""
-    for rx in (r'href="([^"]+)"', r"\]\((https?://[^)\s]+)\)", r"(https?://[^\s)\]]+)"):
+    for rx in (r'href="([^"]+)"', r"\]\((https?://[^)\s]+)\)", r"(https?://[^\s)\]<>]+)"):
         for url in re.findall(rx, cell):
             if not _IMAGE.search(url):
                 return html.unescape(url)

@@ -28,6 +28,16 @@ TECH_ROLES = re.compile(
     r"|robotic|autonomy|perception|motion planning|simulation engineer|\bgnc\b|guidance, navigation"
     r"|help ?desk|service desk|desktop support|deskside|end[- ]user|tech(nical)? support|support (technician|specialist|analyst)"
     r"|computer technician|network technician|\bnoc\b|sysadmin", re.I)
+# roles: finance (big insurers and asset managers, whose sites are mostly claims, sales and advisor openings):
+# keep finance, investment, risk, data and tech roles, plus internships and analyst programs.
+FINANCE_ROLES = re.compile(
+    r"^(?!.*\b((financial|wealth|planning|retirement|client) (planning )?(advisor|professional|representative|planner)"
+    r"|financial consultant|advisor (associate|consultant)|claims? (examiner|adjuster|specialist|representative|handler|associate|professional|trainee)|wholesaler|sales (agent|representative)"
+    r"|insurance agent|call center|customer (service|care)|licensed (agent|representative))\b)"
+    r".*(" + TECH_ROLES.pattern + r"|analyst|financ|accountant|accounting|audit|\btax\b|treasury|controller|actuar|quant"
+    r"|\brisk\b|credit|investment|portfolio|trader|trading|fixed income|equity|capital markets|asset management"
+    r"|valuation|pricing|economist|research|underwriting analyst|fp&a|intern\b|internship|rotational|graduate program"
+    r"|analyst program|summer associate)", re.I)
 # Most jobs to keep per employer and region, so huge global banks don't drown everything else.
 REGION_CAPS = {"us": 1000, "india": 600, "canada": 600, "other": 400}
 HEADERS = {"User-Agent": "Mozilla/5.0 (job-portal)"}
@@ -434,9 +444,12 @@ FETCHERS = {"workable": workable, "amazon": amazon, "microsoft": microsoft, "eig
             "lever": lever, "ashby": ashby, "phenom": phenom}
 
 
-def fetch(feeds: list[dict], owner: dict, max_age_days: int, regions=("us", "india", "other"), tech_only=False) -> list[dict]:
-    """owner = {source_type, source_name, company}. Fetches every feed; one retry on timeouts."""
-    sink = Sink(owner, time.time() - max_age_days * 86400, regions, TECH_ROLES if tech_only else None)
+def fetch(feeds: list[dict], owner: dict, max_age_days: int, regions=("us", "india", "other"), tech_only=False,
+          roles: str | None = None) -> list[dict]:
+    """owner = {source_type, source_name, company}. Fetches every feed; one retry on timeouts.
+    tech_only keeps IT / software / data roles; roles="finance" keeps those plus finance and investment roles."""
+    only = TECH_ROLES if tech_only else FINANCE_ROLES if roles == "finance" else None
+    sink = Sink(owner, time.time() - max_age_days * 86400, regions, only)
     for feed in feeds:
         fn = FETCHERS[feed["type"]]
         try:
