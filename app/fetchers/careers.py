@@ -6,12 +6,14 @@ Used for the Universities page and for the finance firms in config/finance_firms
 """
 import json
 import re
+import threading
 import time
 from datetime import datetime
 
 import httpx
 
 from .. import classify, geo
+from ..config import DATA_DIR
 
 MAX_PER_FEED = 1000
 # For employers that aren't tech companies (Nike, Verizon, Pfizer…): keep only IT / software / data / ML roles.
@@ -115,11 +117,57 @@ class Sink:
 CANADA_HR_SEARCHES = ("human resources", "talent acquisition", "recruiter", "payroll", "people and culture")
 
 
+class WorkdayPaused(Exception):
+    """Workday refused this server (HTTP 429), so Workday sites are left alone for a while."""
+
+
+# All Workday sites share one front door, which throttles by IP address. Read one Workday site at a time, and after a
+# refusal leave every Workday site alone for 2 hours (doubling while refusals continue, at most a day) instead of
+# retrying straight away, which only keeps the block going.
+_WORKDAY_LOCK = threading.Lock()
+_WORKDAY_STATE = DATA_DIR / "workday_backoff.json"
+
+
+def _workday_state() -> dict:
+    try:
+        return json.loads(_WORKDAY_STATE.read_text())
+    except (OSError, ValueError):
+        return {"until": 0, "strikes": 0}
+
+
+def _workday_refused() -> None:
+    st = _workday_state()
+    strikes = min(st.get("strikes", 0) + 1, 5)
+    until = time.time() + min(2 * 3600 * 2 ** (strikes - 1), 24 * 3600)
+    _WORKDAY_STATE.write_text(json.dumps({"until": until, "strikes": strikes}))
+    raise WorkdayPaused(f"Workday refused requests (429); Workday sites paused until "
+                        f"{datetime.fromtimestamp(until).strftime('%b %d %H:%M')}")
+
+
+def _workday_post(c: httpx.Client, api: str, body: dict) -> dict:
+    r = c.post(api, json=body)
+    if r.status_code == 429 or (r.status_code == 200 and "json" not in r.headers.get("content-type", "")):
+        _workday_refused()
+    r.raise_for_status()
+    st = _workday_state()
+    if st.get("strikes"):  # answered normally again: forget earlier refusals
+        _WORKDAY_STATE.write_text(json.dumps({"until": 0, "strikes": 0}))
+    return r.json()
+
+
 def workday(f: dict, sink: Sink) -> None:
+    until = _workday_state().get("until", 0)
+    if time.time() < until:
+        raise WorkdayPaused(f"Workday sites paused until {datetime.fromtimestamp(until).strftime('%b %d %H:%M')}")
+    with _WORKDAY_LOCK:
+        _workday(f, sink)
+
+
+def _workday(f: dict, sink: Sink) -> None:
     base = f"https://{f['tenant']}.{f['wd']}.myworkdayjobs.com"
     api = f"{base}/wday/cxs/{f['tenant']}/{f['site']}/jobs"
     with _client() as c:
-        first = c.post(api, json={"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""}).json()
+        first = _workday_post(c, api, {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
         # Most Workday sites have a country filter, so fetch the US, India and Canada separately; then one unfiltered
         # pass picks up everything else (that pass only keeps jobs in the remaining regions).
         passes = []
@@ -153,9 +201,7 @@ def _workday_pass(c, base, api, site, facets, region, sink, known_only=False, ca
             break
         if not region and all(sink.full(r) for r in sink.regions):
             break
-        r = c.post(api, json={"appliedFacets": facets, "limit": 20, "offset": offset, "searchText": text})
-        r.raise_for_status()
-        data = r.json()
+        data = _workday_post(c, api, {"appliedFacets": facets, "limit": 20, "offset": offset, "searchText": text})
         if offset == 0:  # Workday only reports the total on the first page
             total = data.get("total") or 0
         posts = data.get("jobPostings") or []

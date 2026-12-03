@@ -49,7 +49,8 @@ def run(include_apify: bool = False, only: str | None = None, on_new=None) -> li
               for u in load_universities() if u.get("feed")]
     if cfg.get("company_feeds", True):
         regions = cfg.get("company_regions") or ["us", "india", "other"]
-        employers = _employers()
+        # Workday sites are read one at a time (they throttle by IP), so queue them after everything else
+        employers = sorted(_employers(), key=lambda e: any(f.get("type") == "workday" for f in e["feeds"]))
         tasks += [(f"Company: {e['name']}",
                    lambda e=e: careers.fetch(e["feeds"], {"source_type": "company", "source_name": e["name"], "company": e["name"]},
                                              firm_age, [r for r in regions if r in (e.get("regions") or regions)],
