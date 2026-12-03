@@ -35,7 +35,7 @@
   --accent: #7c644f; --accent-ink: #faf8f7; --good: #4f7a3f; --warn: #95785e; --bad: #a33a2a;
   --chip: #ede8e3; --chip-on: #4f4032; --chip-on-ink: #faf8f7;
   --bar: #4f4032; --bar-ink: #e7dfd9; --bar-hi: #faf8f7; --bar-soft: #63503f;
-  --mark: #c4b2a2; --hl: #d7cbc0; --go-soft: #e7dfd9; --c0: #ede8e3; --c1: #d1c2b6; --c2: #a48870; --c3: #685442;
+  --mark: #c4b2a2; --hl: #d7cbc0; --go-soft: #e7dfd9; --c0: #ede8e3; --c1: #c6dbb5; --c2: #86b06c; --c3: #44703a;
   --display: "Playfair Display", Georgia, "Times New Roman", serif; --body: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "Overpass Mono", ui-monospace, Menlo, monospace;
 }
@@ -45,7 +45,7 @@
     --accent: #d1c2b6; --accent-ink: #2b231b; --good: #9cc48a; --warn: #d1b48f; --bad: #f08f7f;
     --chip: #45382c; --chip-on: #e7dfd9; --chip-on-ink: #2b231b;
     --bar: #1f1912; --bar-ink: #d7cbc0; --bar-hi: #faf8f7; --bar-soft: #403429;
-    --mark: #a48870; --hl: rgba(164, 136, 112, .55); --go-soft: #45382c; --c0: #45382c; --c1: #685442; --c2: #95785e; --c3: #c7b6a7;
+    --mark: #a48870; --hl: rgba(164, 136, 112, .55); --go-soft: #45382c; --c0: #45382c; --c1: #3d5a31; --c2: #5f8f48; --c3: #9fcb86;
   }
 }
 * { box-sizing: border-box; }
@@ -605,7 +605,7 @@ body.is-guest .appbar .nav-h.member-only { display: none; }
 .rs-week { display: flex; gap: 3px; }
 .rs-week span { font-size: 0; }
 .rs-week i { display: block; width: 10px; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--bar-ink) 25%, transparent); }
-.rs-week .on i { background: var(--c2); }
+.rs-week .on i { background: #a48870; }
 .rs-week .rest i { background: var(--hl); }
 .rs-week .now:not(.on) i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--bar-hi); }
 .rs-note { display: none; }
