@@ -27,7 +27,8 @@
     <a class="brand" href="/home"><img src="/logo-mark.svg" alt="" width="28" height="28">SharmaJai Job Portal</a>
     <nav class="nav" aria-label="Main">
       <a href="/jobs">Browse jobs</a>
-      <a href="#how">How it works</a>
+      <a href="#early">Why early</a>
+      <a href="#momentum">What you get</a>
       <a href="/docs">Docs</a>
       <a class="keep" href="/login">Sign in</a>
       <a class="sign small" href="/signup"><span class="lg">Create free account</span><span class="sm">Sign up</span></a>
@@ -39,25 +40,34 @@
 <!-- ============================================================ hero -->
 <section class="hero">
   <div class="wrap">
-    <p class="kicker"><span class="lamp live" aria-hidden="true"></span><span id="fresh">Checked every 10 minutes</span></p>
     <div class="hero-top">
-    <h1>Jobs from the source, <em>minutes</em> after they're posted.</h1>
-    <div>
-    <p class="lede">SharmaJai Job Portal reads <b><span data-stat="career_sites">500+</span> employers' own career sites</b> and
-      <b><span data-stat="github_lists">40+</span> curated job lists</b> around the clock, then shows what most job boards leave out:
-      which employers have sponsored H-1B visas, which roles really are entry level, and which ones start right away.</p>
-    <div class="hero-actions">
-      <a class="sign" href="/jobs">Browse jobs, no account needed
-        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a class="sign plain" href="/signup">Create free account
-        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+      <div>
+        <p class="kicker"><span class="lamp live" aria-hidden="true"></span><span id="fresh">Checked every 10 minutes</span></p>
+        <h1>Be one of the <em>first</em> to apply.</h1>
+      </div>
+      <div>
+        <p class="lede">New jobs straight from <b><span data-stat="career_sites">600+</span> employers' own career sites</b>, minutes after
+          they go up. With H-1B sponsorship history, a match score against your resume, and alerts on your phone.</p>
+        <p class="pulse" id="pulse"><b><span data-stat="new_24h">Hundreds of</span></b> new jobs found in the last 24 hours</p>
+      </div>
     </div>
-    </div>
+
+    <!-- a small first step: say where you're looking, land on that list -->
+    <div class="chooser" role="group" aria-labelledby="chooser-q">
+      <p id="chooser-q" class="chooser-q">Where are you looking?</p>
+      <div class="chooser-opts">
+        <a class="pick" href="/jobs#jobs"><span class="flag" aria-hidden="true">🇺🇸</span><span><b>United States</b><span class="n"><span data-region="us">—</span> jobs · H-1B history</span></span></a>
+        <a class="pick" href="/jobs#india"><span class="flag" aria-hidden="true">🇮🇳</span><span><b>India</b><span class="n"><span data-region="india">—</span> fresher &amp; 0–2 yr jobs</span></span></a>
+        <a class="pick" href="/jobs#canada"><span class="flag" aria-hidden="true">🇨🇦</span><span><b>Canada</b><span class="n"><span data-region="canada">—</span> jobs · many start now</span></span></a>
+        <a class="pick" href="/jobs#top"><span class="flag" aria-hidden="true">⭐</span><span><b>Top companies</b><span class="n">FAANG, banks, AI labs, quant</span></span></a>
+      </div>
+      <p class="proof"><span class="faces" aria-hidden="true"><i>A</i><i>R</i><i>S</i><i>J</i><i>+</i></span>
+        <span><b>50+ job seekers</b> already use it · free, no card, no ads</span></p>
     </div>
 
     <!-- The board: the newest jobs the portal found, flipping like an airport departures board. -->
     <div class="board" id="board" role="region" aria-label="Newest jobs found">
-      <div class="board-head"><span class="lamp live" aria-hidden="true"></span><span>New postings</span>
+      <div class="board-head"><span class="lamp live" aria-hidden="true"></span><span>Just found</span>
         <span class="page" id="board-page"></span><span class="clock" id="board-clock"></span></div>
       <div class="board-cols" id="board-cols" aria-hidden="true"></div>
       <div class="board-rows" id="board-rows" aria-hidden="true"></div>
@@ -72,38 +82,77 @@
   </div>
 </section>
 
-<!-- ============================================================ guest vs member -->
-<section class="section" id="free">
+<!-- ============================================================ why early -->
+<section class="section" id="early">
   <div class="wrap reveal">
-    <p class="kicker">Free, both ways</p>
-    <h2 class="h2">Look around first. Sign up when you want to apply.</h2>
-    <p class="lede">Every job tab is open to anyone. An account costs nothing: an email address and a password. It unlocks the
-      parts that help you decide and apply, and it remembers where you've applied.</p>
-    <div class="compare">
-      <div>
-        <h3>Browsing as a guest</h3>
-        <p class="sub">No account</p>
-        <ul>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Every job tab: United States, top companies, India, Canada, Canada HR, other countries</li>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Filters for field, experience level, how recent, city and immediate start</li>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Search by company, role or place</li>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>When the top companies usually post, from the last 60 days</li>
-        </ul>
-        <a class="sign small plain" href="/jobs">Browse jobs</a>
-      </div>
-      <div>
-        <h3>With a free account</h3>
-        <p class="sub">Everything a guest gets, plus</p>
-        <ul>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">Apply links</span> straight to the employer's own posting</span></li>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">H-1B history</span> for every US employer, from USCIS approval data</span></li>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">Your tracker</span>: mark jobs applied, waiting or declined, and see your own analytics</span></li>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">Finance-firm and source columns</span>, cap-exempt employers and the sponsorship filter</span></li>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">Startup radar</span> and <span class="plus">university jobs</span></span></li>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">Quick-copy bar</span> for the links and answers you paste into every application</span></li>
-        </ul>
-        <a class="sign small" href="/signup">Create free account</a>
-      </div>
+    <p class="kicker">Why early matters</p>
+    <h2 class="h2">The first applicants get read. The rest wait in a pile.</h2>
+    <p class="lede">Recruiters review applications as they come in, and popular roles close once they have enough good ones.
+      Most job boards copy postings from other sites, often days later. The portal goes to the employer itself.</p>
+    <ol class="race" aria-label="From a new posting to your application">
+      <li class="lane you">
+        <span class="who">With the portal</span>
+        <span class="track">
+          <span class="ev"><b>9:00</b>Employer posts</span>
+          <span class="ev"><b>9:10</b>Portal finds it</span>
+          <span class="ev hot"><b>9:10</b>🔔 Your phone buzzes</span>
+          <span class="ev win"><b>9:45</b>✓ You've applied</span>
+        </span>
+      </li>
+      <li class="lane them">
+        <span class="who">Waiting for a job board</span>
+        <span class="track">
+          <span class="ev"><b>Day 1</b>Employer posts</span>
+          <span class="ev late far"><b>Days later</b>A board reposts it</span>
+          <span class="ev late"><b>…</b>Early applicants already in</span>
+        </span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ momentum: what an account gives you -->
+<section class="section" id="momentum">
+  <div class="wrap reveal">
+    <p class="kicker">What you get with a free account</p>
+    <h2 class="h2">A job search that keeps you going.</h2>
+    <p class="lede">Job hunting is a numbers game played over weeks. The portal keeps score for you, tells you where you fit best,
+      and taps you on the shoulder when a job you'd want goes up.</p>
+    <div class="mo-grid">
+      <article class="mo">
+        <div class="mo-demo" aria-hidden="true">
+          <div class="mini-bar">
+            <div class="mb-big"><span class="n">23</span><span class="l">applications so far</span></div>
+            <div class="mb-ring"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" class="trk"/><circle cx="28" cy="28" r="22" class="fil" stroke-dasharray="82.9 138.2" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle">3/5</text></svg><span>2 to go today</span></div>
+            <div class="mb-streak"><span class="fl">🔥</span><b>6-day streak</b>
+              <span class="dots"><i class="on">M</i><i class="on">T</i><i class="on">W</i><i class="on">T</i><i class="on">F</i><i class="on">S</i><i class="today">S</i></span></div>
+          </div>
+        </div>
+        <h3>Progress you can see</h3>
+        <p>Your applications so far, a daily goal that fills up as you apply, and a streak for every day you show up. Small wins
+          every day add up to interviews.</p>
+      </article>
+      <article class="mo">
+        <div class="mo-demo" aria-hidden="true">
+          <div class="mini-job"><span class="co">Goldman Sachs</span><span class="ti">Data Analyst, Analytics</span><span class="fitp hi">87% match</span></div>
+          <div class="mini-skills"><span class="ok">✓ SQL</span><span class="ok">✓ Python</span><span class="ok">✓ Tableau</span><span class="no">dbt</span><span class="no">Looker</span></div>
+        </div>
+        <h3>Your resume, matched to every job</h3>
+        <p>Add your resume once and each job shows how well you fit, plus the skills a posting asks for that your resume
+          doesn't mention yet. It's read on your device and never uploaded.</p>
+      </article>
+      <article class="mo">
+        <div class="mo-demo" aria-hidden="true">
+          <div class="mini-phone">
+            <div class="msg"><b>🆕 3 new jobs for Data · Early career · US · has sponsored</b>
+              <span>• Stripe: Data Analyst, New Grad</span><span>• Capital One: Business Analyst</span><span>• Citadel: Quant Research Analyst</span></div>
+            <span class="ago">just now</span>
+          </div>
+        </div>
+        <h3>Alerts on your phone</h3>
+        <p>Save any search and new matches reach you on Telegram or the free ntfy app, as they come or in one morning summary.
+          No more refreshing job boards.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -112,13 +161,13 @@
 <section class="section" id="questions">
   <div class="wrap reveal">
     <p class="kicker">Made for international students first</p>
-    <h2 class="h2">It answers the questions you'd otherwise look up for every single job.</h2>
+    <h2 class="h2">The answers you'd otherwise look up for every single job.</h2>
     <div class="qgrid">
       <article class="q">
         <h3>Has this employer ever sponsored an H-1B?</h3>
-        <p>If the posting says so, you see its own words. If not, you see how many H-1B approvals the employer had in the latest
-          USCIS data, matched to its legal names.</p>
-        <div class="demo" aria-hidden="true"><span class="chip-demo ok">✓ Has sponsored · 2,431 approvals FY23</span><span class="chip-demo no">No sponsorship · per the posting</span></div>
+        <p>If the posting says so, you see its own words. If not, you see how many H-1B petitions USCIS approved for the employer
+          in fiscal year 2026, matched to its legal names.</p>
+        <div class="demo" aria-hidden="true"><span class="chip-demo ok">✓ Has sponsored · 1,575 approvals FY26</span><span class="chip-demo no">No sponsorship · per the posting</span></div>
       </article>
       <article class="q">
         <h3>Is it really entry level?</h3>
@@ -141,41 +190,36 @@
   </div>
 </section>
 
-<!-- ============================================================ how it works -->
-<section class="section" id="how">
+<!-- ============================================================ guest vs member -->
+<section class="section" id="free">
   <div class="wrap reveal">
-    <p class="kicker">Where the jobs come from</p>
-    <h2 class="h2">Straight from employers, not reposted from other boards.</h2>
-    <p class="lede">The portal reads the systems employers publish their jobs on, plus the community-kept lists students
-      already trust, and keeps reading them all day.</p>
-    <div class="flow">
-      <div class="stage">
-        <span class="when">Sources</span>
-        <h3>Career sites and lists</h3>
-        <p><span data-stat="career_sites">500+</span> employers' own career sites, <span data-stat="github_lists">40+</span> GitHub job lists, and Job Bank, the Government of Canada's job board.</p>
-        <div class="pill-row"><span>Workday</span><span>Greenhouse</span><span>Lever</span><span>Ashby</span><span>Oracle</span><span>+7 more</span></div>
-        <span class="to" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <p class="kicker">Free, both ways</p>
+    <h2 class="h2">Look around first. Sign up when you're ready to apply.</h2>
+    <div class="compare">
+      <div>
+        <h3>Browsing as a guest</h3>
+        <p class="sub">No account</p>
+        <ul>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Every job tab: United States, top companies, India, Canada, Canada HR, other countries</li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Filters for field, experience level, how recent, city and immediate start</li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Search by company, role or place</li>
+        </ul>
+        <a class="sign small plain" href="/jobs">Browse jobs</a>
       </div>
-      <div class="stage">
-        <span class="when">Every 10 to 30 minutes</span>
-        <h3>Checked</h3>
-        <p>Top companies and the job lists every 10 minutes, everyone else every 30 minutes or every few hours.</p>
-        <span class="to" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
-      <div class="stage">
-        <span class="when">Every posting</span>
-        <h3>Tagged</h3>
-        <p>Field, experience level, country and city, H-1B history, finance firm, immediate start. Duplicates from different
-          sources become one job.</p>
-        <span class="to" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
-      <div class="stage">
-        <span class="when">Your screen</span>
-        <h3>Your list</h3>
-        <p>One list per country, rebuilt after every check and loaded in seconds. With an account, new jobs appear without reloading.</p>
+      <div>
+        <h3>With a free account</h3>
+        <p class="sub">Everything a guest gets, plus</p>
+        <ul>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">Apply links</span> straight to the employer's own posting</span></li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">H-1B history</span> for every US employer, from USCIS FY2026 data</span></li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">Resume match</span> on every job, with the skills you're missing</span></li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">Job alerts</span> on Telegram or your phone for up to 5 saved searches</span></li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">Your tracker</span>: applications so far, a daily goal, your streak and analytics</span></li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">Startup radar</span>, <span class="plus">university jobs</span> and the <span class="plus">quick-copy bar</span></span></li>
+        </ul>
+        <a class="sign small" href="/signup">Create free account</a>
       </div>
     </div>
-    <a class="sign small plain more-link" href="/docs#architecture">Read how the system is built</a>
   </div>
 </section>
 
@@ -208,23 +252,39 @@
   </div>
 </section>
 
-<!-- ============================================================ markets -->
-<section class="section" id="markets">
+<!-- ============================================================ how it works -->
+<section class="section" id="how">
   <div class="wrap reveal">
-    <p class="kicker">Where you can look</p>
-    <h2 class="h2">One portal, five job markets.</h2>
-    <div class="markets">
-      <a class="market" href="/jobs#jobs"><span class="code">USA</span><span class="name">United States</span><span class="n"><span data-region="us">—</span> jobs</span>
-        <span class="what">Tech, data, finance and banks, with H-1B history.</span></a>
-      <a class="market" href="/jobs#top"><span class="code">TOP</span><span class="name">Top companies</span><span class="n">FAANG, banks, AI labs</span>
-        <span class="what">With the hours and days each one usually posts.</span></a>
-      <a class="market" href="/jobs#india"><span class="code">IND</span><span class="name">India</span><span class="n"><span data-region="india">—</span> jobs</span>
-        <span class="what">Fresher and 0–2 year roles from Indian and global employers.</span></a>
-      <a class="market" href="/jobs#canada"><span class="code">CAN</span><span class="name">Canada &amp; Canada HR</span><span class="n"><span data-region="canada">—</span> jobs</span>
-        <span class="what">Including HR and recruiting roles, many starting right away.</span></a>
-      <a class="market" href="/jobs#world"><span class="code">INT</span><span class="name">Other countries</span><span class="n"><span data-region="other">—</span> jobs</span>
-        <span class="what">The UK, Europe, Singapore, the Gulf and more.</span></a>
+    <p class="kicker">Where the jobs come from</p>
+    <h2 class="h2">Straight from employers, not reposted from other boards.</h2>
+    <div class="flow">
+      <div class="stage">
+        <span class="when">Sources</span>
+        <h3>Career sites and lists</h3>
+        <p><span data-stat="career_sites">600+</span> employers' own career sites, <span data-stat="github_lists">60+</span> GitHub job lists, and Job Bank, the Government of Canada's job board.</p>
+        <div class="pill-row"><span>Workday</span><span>Greenhouse</span><span>Lever</span><span>Ashby</span><span>Oracle</span><span>+7 more</span></div>
+        <span class="to" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="stage">
+        <span class="when">Every 10 to 30 minutes</span>
+        <h3>Checked</h3>
+        <p>Top companies and the job lists every 10 minutes, everyone else every 30 minutes or every few hours.</p>
+        <span class="to" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="stage">
+        <span class="when">Every posting</span>
+        <h3>Tagged</h3>
+        <p>Field, experience level, country and city, H-1B history, finance firm, immediate start. Duplicates from different
+          sources become one job.</p>
+        <span class="to" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="stage">
+        <span class="when">Your screen</span>
+        <h3>Your list</h3>
+        <p>One list per country, rebuilt after every check. Matching new jobs reach your phone if you've set up alerts.</p>
+      </div>
     </div>
+    <a class="sign small plain more-link" href="/docs#architecture">Read how the system is built</a>
   </div>
 </section>
 
@@ -232,8 +292,8 @@
 <section class="call">
   <div class="wrap">
     <div>
-      <h2>Create your free account.</h2>
-      <p>An email address and a password. No card, no ads, no emails you didn't ask for.</p>
+      <h2>Your next application could be the one.</h2>
+      <p>New jobs are going up while you read this. Make your account in 30 seconds: an email and a password, free for good.</p>
     </div>
     <div class="acts">
       <a class="sign" href="/signup">Create free account
@@ -257,7 +317,7 @@
       <a href="/jobs">Browse jobs</a><a href="/signup">Create free account</a><a href="/login">Sign in</a>
       <a href="/docs">Documentation</a><a href="/docs#faq">Questions</a><a href="/docs#privacy">Privacy</a>
     </nav>
-    <p class="fine">Built by Jai Sharma. H-1B figures come from the USCIS H-1B Employer Data Hub (fiscal year 2023). Job postings
+    <p class="fine">Built by Jai Sharma. H-1B figures come from the USCIS H-1B Employer Data Hub (fiscal year 2026). Job postings
       belong to their employers; apply on the employer's own site.</p>
   </div>
 </footer>

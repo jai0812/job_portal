@@ -3,7 +3,7 @@
 # match:   names used to recognise the firm in job listings from any source (case-insensitive, whole words;
 #          "=Name" means the company name must be exactly that, for generic names like =Ramp or =Block)
 # exclude: names that contain a match word but are a different company
-# uscis:   the firm's legal entity names in the USCIS H-1B Employer Data Hub (FY2023); approvals are summed
+# uscis:   the firm's legal entity names in the USCIS H-1B Employer Data Hub (FY2026); approvals are summed
 # feeds:   the firm's own career site, pulled directly every hour (US, India and other countries). Types:
 #            workday {tenant, wd, site} · oracle {host, site_number, site} · greenhouse {board}
 #            lever {company} · ashby {board} · phenom {host}
@@ -42,7 +42,7 @@ firms:
   - {name: Capital One, segment: broad_banks, match: [Capital One],
      uscis: [CAPITAL ONE], feeds: [{type: workday, tenant: capitalone, wd: wd12, site: Capital_One}], careers: https://www.capitalonecareers.com}
   - {name: U.S. Bank, segment: broad_banks, match: [U.S. Bank, US Bank, U.S. Bancorp],
-     uscis: [US BANK NATIONAL], feeds: [{type: workday, tenant: usbank, wd: wd1, site: US_Bank_Careers}], careers: https://careers.usbank.com}
+     uscis: [U S BANK NATIONAL], feeds: [{type: workday, tenant: usbank, wd: wd1, site: US_Bank_Careers}], careers: https://careers.usbank.com}
   - {name: PNC, segment: broad_banks, match: [PNC],
      uscis: [PNC], feeds: [{type: workday, tenant: pnc, wd: wd5, site: External}], careers: https://careers.pnc.com}
   - {name: Truist, segment: broad_banks, match: [Truist],
@@ -107,7 +107,7 @@ firms:
   - {name: Vanguard, segment: asset_managers, match: [=Vanguard, Vanguard Group, The Vanguard Group],
      uscis: [THE VANGUARD GROUP], feeds: [{type: workday, tenant: vanguard, wd: wd5, site: vanguard_external}], careers: https://www.vanguardjobs.com}
   - {name: Fidelity Investments, segment: asset_managers, match: [Fidelity Investments, =Fidelity, =FMR],
-     uscis: [FIDELITY INVESTMENTS, FMR], feeds: [{type: workday, tenant: fmr, wd: wd1, site: FidelityCareers}], careers: https://jobs.fidelity.com}
+     uscis: [FIDELITY INVESTMENTS, FMR, FIDELITY TECHNOLOGY GROUP, FIDELITY BROKERAGE SERVICES, FIDELITY WORKPLACE INVESTING, FIDELITY MANAGEMENT], feeds: [{type: workday, tenant: fmr, wd: wd1, site: FidelityCareers}], careers: https://jobs.fidelity.com}
   - {name: State Street, segment: asset_managers, match: [State Street],
      uscis: [STATE STREET], feeds: [{type: workday, tenant: statestreet, wd: wd1, site: Global}], careers: https://careers.statestreet.com}
   - {name: Capital Group, segment: asset_managers, match: [=Capital Group, Capital Group Companies, American Funds],
@@ -273,13 +273,13 @@ firms:
      feeds: [{type: greenhouse, board: genevatrading}], careers: https://genevatrading.com/careers/}
   - {name: TransMarket Group, segment: market_makers, match: [TransMarket Group], every_hours: 2,
      feeds: [{type: greenhouse, board: transmarketgroup}], careers: https://www.transmarketgroup.com/careers}
-  - {name: Gelber Group, segment: market_makers, match: [Gelber Group], uscis: [GELBER SECURITIES LLC], every_hours: 2,
+  - {name: Gelber Group, segment: market_makers, match: [Gelber Group], uscis: [GELBER], every_hours: 2,
      feeds: [{type: greenhouse, board: gelbergroup}], careers: https://www.gelbergroup.com/careers}
   - {name: Simplex Trading, segment: market_makers, match: [Simplex Trading], every_hours: 2,
      feeds: [{type: greenhouse, board: simplextrading}], careers: https://www.simplextrading.com/careers}
   - {name: Valkyrie Trading, segment: market_makers, match: [Valkyrie Trading], every_hours: 2,
      feeds: [{type: lever, company: valkyrietrading}], careers: https://www.valkyrietrading.com/careers}
-  - {name: Vatic Labs, segment: market_makers, match: [Vatic Labs], uscis: [VATIC LABS OPERATIONS LLC DBA VATIC INVESTMENTS], every_hours: 2,
+  - {name: Vatic Labs, segment: market_makers, match: [Vatic Labs], uscis: [VATIC LABS OPERATIONS], every_hours: 2,
      feeds: [{type: greenhouse, board: vaticlabs}], careers: https://www.vaticlabs.com/careers}
   - {name: Ansatz Capital, segment: market_makers, match: [Ansatz Capital], every_hours: 2,
      feeds: [{type: lever, company: ansatzcapital}], careers: https://ansatzcapital.com/careers}
@@ -301,7 +301,7 @@ firms:
      feeds: [{type: ashby, board: kalshi}], careers: https://kalshi.com/careers}
   - {name: Polymarket, segment: exchanges, match: [Polymarket], every_hours: 2,
      feeds: [{type: ashby, board: polymarket}], careers: https://polymarket.com/careers}
-  - {name: Kraken, segment: exchanges, match: ["=Kraken", Kraken Digital Asset, Payward], uscis: [PAYWARD INC], every_hours: 2,
+  - {name: Kraken, segment: exchanges, match: ["=Kraken", Kraken Digital Asset, Payward], uscis: [PAYWARD], every_hours: 2,
      feeds: [{type: ashby, board: payward}], careers: https://www.kraken.com/careers}
   - {name: Gemini, segment: exchanges, match: ["=Gemini", Gemini Trust], every_hours: 2,
      feeds: [{type: greenhouse, board: gemini}], careers: https://www.gemini.com/careers}
@@ -351,7 +351,7 @@ firms:
      feeds: [{type: greenhouse, board: generalatlantic}], careers: https://www.generalatlantic.com/careers/}
   - {name: StepStone Group, segment: private_markets, match: [StepStone Group, "=StepStone"], uscis: [STEPSTONE GROUP REAL ESTATE LP], every_hours: 2,
      feeds: [{type: greenhouse, board: stepstone}], careers: https://www.stepstonegroup.com/careers/}
-  - {name: William Blair, segment: ib_markets, match: [William Blair], uscis: [WILLIAM BLAIR COMPANY LLC], every_hours: 2,
+  - {name: William Blair, segment: ib_markets, match: [William Blair], uscis: [WILLIAM BLAIR], every_hours: 2,
      feeds: [{type: greenhouse, board: williamblair}], careers: https://www.williamblair.com/Careers}
   - {name: Lincoln International, segment: ib_markets, match: [Lincoln International], every_hours: 2,
      feeds: [{type: greenhouse, board: lincolninternational}], careers: https://www.lincolninternational.com/careers/}
@@ -369,7 +369,7 @@ firms:
      feeds: [{type: ashby, board: lemonade}], careers: https://makers.lemonade.com}
   - {name: Nubank, segment: fintech, match: [Nubank, "=Nu", Nu Holdings], every_hours: 2,
      feeds: [{type: ashby, board: nubank}], careers: https://international.nubank.com.br/careers/}
-  - {name: Wise, segment: fintech, match: ["=Wise", Wise Payments, TransferWise], uscis: [WISE PLC], every_hours: 2,
+  - {name: Wise, segment: fintech, match: ["=Wise", Wise Payments, TransferWise], uscis: [WISE US INC], every_hours: 2,
      feeds: [{type: smartrecruiters, company: wise}], careers: https://wise.jobs}
   - {name: Upstart, segment: fintech, match: [Upstart], uscis: [UPSTART NETWORK INC], every_hours: 2,
      feeds: [{type: greenhouse, board: upstart}], careers: https://www.upstart.com/careers}
@@ -403,9 +403,9 @@ firms:
      feeds: [{type: greenhouse, board: ondofinance}], careers: https://ondo.finance/careers}
   - {name: Payoneer, segment: fintech, match: [Payoneer], uscis: [PAYONEER INC], every_hours: 2,
      feeds: [{type: greenhouse, board: payoneer}], careers: https://www.payoneer.com/careers/}
-  - {name: BILL, segment: fintech, match: ["=BILL", Bill.com, BILL Holdings], uscis: [BILL COM], every_hours: 2,
+  - {name: BILL, segment: fintech, match: ["=BILL", Bill.com, BILL Holdings], uscis: [BILL OPERATIONS], every_hours: 2,
      feeds: [{type: greenhouse, board: billcom}], careers: https://www.bill.com/careers}
-  - {name: Dave, segment: fintech, match: ["=Dave", Dave Inc], uscis: [DAVE INC], every_hours: 2,
+  - {name: Dave, segment: fintech, match: ["=Dave", Dave Inc], uscis: [DAVE OPERATING], every_hours: 2,
      feeds: [{type: ashby, board: dave}], careers: https://dave.com/careers}
   - {name: Greenlight, segment: fintech, match: ["=Greenlight", Greenlight Financial], uscis: [GREENLIGHT FINANCIAL TECHNOLOGY], every_hours: 2,
      feeds: [{type: lever, company: greenlight}], careers: https://greenlight.com/careers}

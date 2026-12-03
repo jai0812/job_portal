@@ -1,12 +1,13 @@
 # Job Portal · built by JAI SHARMA
-"""H-1B sponsorship history from the official USCIS H-1B Employer Data Hub (FY2023 approvals)."""
+"""H-1B sponsorship history from the official USCIS H-1B Employer Data Hub (FY2026 approvals)."""
 import json
 import re
 from functools import lru_cache
 
 from .config import CONFIG_DIR
 
-DATA_FILE = CONFIG_DIR / "h1b_fy2023.json"
+DATA_FILE = CONFIG_DIR / "h1b_fy2026.json"
+FISCAL_YEAR = 2026
 _SUFFIX = re.compile(r"\b(INCORPORATED|INC|LLC|L L C|LLP|LP|L P|LTD|LIMITED|CORPORATION|CORP|CO|COMPANY|NA|N A|PLC|AG|SA|SE|NV"
                      r"|GROUP|HOLDINGS?|THE|USA|US|U S)\b")
 
@@ -37,8 +38,16 @@ def _data() -> tuple[dict, dict, dict]:
 def approvals_for_names(prefixes: list[str]) -> int:
     """Sum approvals for every USCIS employer name starting with one of these (for firms with several legal entities)."""
     raw = _data()[0]
-    ps = [p.upper() for p in prefixes or []]
-    return sum(n for employer, n in raw.items() if any(employer.startswith(p) for p in ps))
+    ps = [_plain(p) for p in prefixes or []]
+    return sum(n for employer, n in raw.items() if any(_plain(employer).startswith(p) for p in ps if p))
+
+
+@lru_cache(maxsize=None)
+def _plain(name: str) -> str:
+    """Spelling-proof form: USCIS writes "AMAZON.COM", "AMAZON COM" or "MOODY'S" / "MOODYS" in different years."""
+    n = name.upper().replace("&", " AND ").replace("'", "")
+    n = re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9 ]", " ", n)).strip()
+    return re.sub(r"^THE ", "", n.replace(" D B A ", " DBA "))
 
 
 @lru_cache(maxsize=20000)

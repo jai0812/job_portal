@@ -57,7 +57,7 @@ companies:
   - {name: Netflix, group: FAANG / MAANG, uscis: [NETFLIX], feeds: [{type: eightfold, host: explore.jobs.netflix.net, domain: netflix.com}]}
   - {name: NVIDIA, group: FAANG / MAANG, uscis: [NVIDIA], feeds: [{type: workday, tenant: nvidia, wd: wd5, site: NVIDIAExternalCareerSite}]}
 
-  # ---------------- Big tech (all have USCIS FY2023 H-1B approvals)
+  # ---------------- Big tech (all have USCIS H-1B approvals)
   - {name: Salesforce, group: Big tech, regions: [us, india, canada], feeds: [{type: workday, tenant: salesforce, wd: wd12, site: External_Career_Site}]}
   - {name: Adobe, group: Big tech, regions: [us, india, canada], feeds: [{type: workday, tenant: adobe, wd: wd5, site: external_experienced}]}
   - {name: Intel, group: Big tech, regions: [us, india, canada], feeds: [{type: workday, tenant: intel, wd: wd1, site: External}]}
@@ -88,7 +88,7 @@ companies:
   - {name: TikTok, group: Big tech, regions: [us, india, canada], uscis: [TIKTOK, BYTEDANCE], feeds: [{type: tiktok}]}
   - {name: Target, group: Big tech, regions: [india], feeds: [{type: workday, tenant: target, wd: wd5, site: targetcareers}]}
 
-  # ---------------- Top tech companies (all have USCIS FY2023 H-1B approvals)
+  # ---------------- Top tech companies (all have USCIS H-1B approvals)
   - {name: Airbnb, group: Top tech, feeds: [{type: greenhouse, board: airbnb}]}
   - {name: Databricks, group: Top tech, feeds: [{type: greenhouse, board: databricks}]}
   - {name: Snowflake, group: Top tech, feeds: [{type: ashby, board: snowflake}]}
@@ -151,7 +151,7 @@ companies:
   - {name: SambaNova, group: Top tech, feeds: [{type: greenhouse, board: sambanovasystems}]}
   - {name: Anthropic, group: Top tech, uscis: [ANTHROPIC], feeds: [{type: greenhouse, board: anthropic}]}
 
-  # ---------------- Newer AI labs: no USCIS FY2023 record (most barely existed then), so sponsorship is NOT verified.
+  # ---------------- Newer AI labs: no USCIS record when added (most barely existed then), so sponsorship is NOT verified.
   # They show as "Unknown" in the H-1B column unless the posting itself says they sponsor.
   - {name: OpenAI, group: AI labs (H-1B not verified), regions: [us, canada], feeds: [{type: ashby, board: openai}]}
   - {name: xAI, group: AI labs (H-1B not verified), regions: [us, canada], feeds: [{type: greenhouse, board: xai}]}

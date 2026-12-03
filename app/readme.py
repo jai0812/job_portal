@@ -36,7 +36,7 @@ def snapshot() -> str:
     def approvals(company: str) -> int:
         firm = finance.firm_for(company)
         if firm:
-            return firm["h1b_fy23"]
+            return firm["h1b_count"]
         return legal.get((company or "").lower(), h1b.approvals_for_company(company or ""))
 
     regions = Counter(r for j in board for r in geo.regions(j["location"]))
@@ -82,7 +82,7 @@ def snapshot() -> str:
     out = [START, "", f"**Last updated: {stamp}** · fast lane every 10 min · everything every 30 min", "",
            "| Right now in the portal | |", "|---|---|"] + [f"| {a} | **{b}** |" for a, b in rows]
     out += ["", "**Freshest early-career tech & data roles at employers with H-1B history**", "",
-            "| Company | Role | Location | Posted | H-1B approvals (FY23) | |", "|---|---|---|---|---|---|"]
+            "| Company | Role | Location | Posted | H-1B approvals (FY26) | |", "|---|---|---|---|---|---|"]
     for j, n in picks:
         out.append(f"| **{_cell(j['company'], 28)}** | {_cell(j['title'], 58)} | {_cell(j['location'], 28)} | "
                    f"{_ago(now - j['posted_at'])} | {f'{n:,}' if n else 'says it sponsors'} | [Apply ↗]({j['url']}) |")

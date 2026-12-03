@@ -160,7 +160,7 @@ def telegram_connect() -> dict:
 def _approvals(company: str) -> int:
     firm = finance.firm_for(company)
     if firm:
-        return firm["h1b_fy23"]
+        return firm["h1b_count"]
     for c in load_more_companies():
         if c["name"].lower() == (company or "").lower() and c.get("uscis"):
             return h1b.approvals_for_names(c["uscis"])

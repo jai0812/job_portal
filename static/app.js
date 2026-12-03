@@ -270,15 +270,15 @@ function placesOf(j) {
 const STYPES = [["", "All sources"], ["github", "GitHub lists"], ["company", "Company career sites"], ["jobbank", "🍁 Job Bank Canada"], ["handshake", "🤝 Handshake"], ["apify", "Apify · LinkedIn"], ["manual", "Added by you"]];
 let FIN_SEGMENTS = [];  // filled from /api/finance
 
-// H-1B: the posting's own words win; otherwise real USCIS FY2023 approval counts; otherwise our hand list.
+// H-1B: the posting's own words win; otherwise real USCIS FY2026 approval counts; otherwise our hand list.
 function h1bCell(j) {
   if (j.h1b === "no" || j.h1b === "citizen") return `<span class="tag ${j.h1b}">${H1B_LABEL[j.h1b]}</span><span class="age-date">per the posting</span>`;
-  if (j.h1b === "yes") return `<span class="tag yes">Sponsors</span><span class="age-date">per the posting${j.h1b_fy23 ? ` · ${j.h1b_fy23.toLocaleString()} in FY23` : ""}</span>`;
-  if (j.h1b_fy23) return `<span class="tag yes" title="USCIS H-1B Employer Data Hub, FY2023 initial + continuing approvals">✓ Has sponsored</span><span class="age-date">${j.h1b_fy23.toLocaleString()} approvals FY23</span>`;
+  if (j.h1b === "yes") return `<span class="tag yes">Sponsors</span><span class="age-date">per the posting${j.h1b_count ? ` · ${j.h1b_count.toLocaleString()} in FY26` : ""}</span>`;
+  if (j.h1b_count) return `<span class="tag yes" title="USCIS H-1B Employer Data Hub, FY2026 approved petitions">✓ Has sponsored</span><span class="age-date">${j.h1b_count.toLocaleString()} approvals FY26</span>`;
   if (j.h1b === "likely") return `<span class="tag likely">Likely</span><span class="age-date">known sponsor list</span>`;
-  return `<span class="tag unknown">Unknown</span><span class="age-date">no FY23 record</span>`;
+  return `<span class="tag unknown">Unknown</span><span class="age-date">no FY26 record</span>`;
 }
-const hasSponsored = (j) => !["no", "citizen"].includes(j.h1b) && (j.h1b === "yes" || j.h1b === "likely" || j.h1b_fy23 > 0);
+const hasSponsored = (j) => !["no", "citizen"].includes(j.h1b) && (j.h1b === "yes" || j.h1b === "likely" || j.h1b_count > 0);
 function finCell(j) {
   if (!j.fin) return `<td class="fin muted">—</td>`;
   return `<td class="fin"><span class="seg seg-${j.fin.segment}">${esc(j.fin.segment_label)}</span><span class="sname">${esc(j.fin.name)}</span></td>`;
@@ -448,7 +448,7 @@ function chips(el, items, key, counter) {
 const sorters = {
   posted: (j) => ageOf(j), company: (j) => j.company.toLowerCase(), title: (j) => j.title.toLowerCase(),
   location: (j) => j.location.toLowerCase(), level: (j) => j.level, source: (j) => j.source_name,
-  h1b: (j) => F.cit ? -edgeRank(j) : (["no", "citizen"].includes(j.h1b) ? -1 : j.h1b === "yes" ? 1e9 : j.h1b_fy23 || (j.h1b === "likely" ? 0.5 : 0)) * -1,
+  h1b: (j) => F.cit ? -edgeRank(j) : (["no", "citizen"].includes(j.h1b) ? -1 : j.h1b === "yes" ? 1e9 : j.h1b_count || (j.h1b === "likely" ? 0.5 : 0)) * -1,
   fin: (j) => (j.fin ? j.fin.segment_label + " " + j.fin.name : "~"),
 };
 
@@ -502,7 +502,7 @@ function renderJobs() {
       ${postedCell(j)}
       <td class="company">${esc(j.company)}<br>${badges}${F.opt && j.tier ? `<span class="tag">Tier ${j.tier}</span>` : ""}</td>
       ${G ? "" : finCell(j)}
-      <td>${esc(j.title)}${j.immediate ? ` <span class="tag imm" title="The posting asks for someone who can start right away">⚡ Immediate start</span>` : ""}${jtTag(j)}${j.salary ? `<br><span class="muted">${esc(j.salary)}</span>` : ""}${F.opt ? contactLine(j) : ""}</td>
+      <td>${esc(j.title)}${G ? "" : Me.pill(j)}${j.immediate ? ` <span class="tag imm" title="The posting asks for someone who can start right away">⚡ Immediate start</span>` : ""}${jtTag(j)}${j.salary ? `<br><span class="muted">${esc(j.salary)}</span>` : ""}${F.opt ? contactLine(j) : ""}</td>
       <td class="loc">${esc(j.location)}${F.region === "other" ? `<span class="age-date">${esc(placesOf(j).join(", "))}</span>` : ""}</td>
       <td>${cats}</td>
       <td>${LEVEL_LABEL[j.level] || j.level}</td>
@@ -515,6 +515,7 @@ function renderJobs() {
       </div></td></tr>`}`;
   }).join("");
   $("#more").classList.toggle("hidden", rows.length <= SHOWN);
+  if (!G) Me.onRender();
 }
 
 // ---- the status menu (shared by every table)
@@ -875,7 +876,7 @@ async function renderFirms() {
       : log.error ? `<span class="flag" title="${esc(log.error)}">error ⚠</span>`
       : `<span class="tag yes">${log.count} US jobs</span> <span class="muted">${ageText(Date.now() / 1000 - log.last_run)} ago</span>`;
     return `<tr><td><b>${esc(f.name)}</b></td><td><span class="seg seg-${f.segment}">${esc(f.segment_label)}</span></td>
-      <td>${f.h1b_fy23 ? f.h1b_fy23.toLocaleString() : '<span class="muted">none found</span>'}</td><td>${feed}</td></tr>`;
+      <td>${f.h1b_count ? f.h1b_count.toLocaleString() : '<span class="muted">none found</span>'}</td><td>${feed}</td></tr>`;
   }).join("");
 }
 
@@ -887,7 +888,7 @@ async function renderCompanies() {
       : log.error ? `<span class="flag" title="${esc(log.error)}">error ⚠</span>`
       : `<span class="tag yes">${log.count} jobs</span> <span class="muted">${ageText(Date.now() / 1000 - log.last_run)} ago</span>`;
     return `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.group)}</td>
-      <td>${c.h1b_fy23 ? c.h1b_fy23.toLocaleString() : '<span class="muted">none found</span>'}</td><td>${feed}</td></tr>`;
+      <td>${c.h1b_count ? c.h1b_count.toLocaleString() : '<span class="muted">none found</span>'}</td><td>${feed}</td></tr>`;
   }).join("");
 }
 
@@ -1440,8 +1441,9 @@ document.addEventListener("click", (e) => {
   if (!isGuest()) try { FIN_SEGMENTS = Object.entries((await api("/api/finance")).segments); } catch {}
   await loadPatterns();
   if (isAdmin()) loadApify();
-  loadJobs();
+  const jobsLoaded = loadJobs();
   if (!isGuest()) {
+    jobsLoaded.then(() => Me.init());
     loadUnis();
     pollRefresh();
     loadProfile();

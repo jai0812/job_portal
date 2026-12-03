@@ -75,6 +75,7 @@
       and source columns, and a tracker for every job you apply to.</p>
     <a class="btn primary" href="/signup">Create free account</a><a class="btn" href="/login">Sign in</a>
   </div>
+  <div class="me-bar member-only" id="me-bar" aria-live="polite"></div>
   <div class="region-head" id="region-head"></div>
   <div id="hs-panel" class="hs-panel hidden">
     <ol>
@@ -279,8 +280,8 @@
 
     <h3>Finance firms</h3>
     <p class="muted">Edit the list in <code>config/finance_firms.yaml</code>. H-1B numbers are initial + continuing approvals from the
-      <a href="https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub" target="_blank" rel="noopener">USCIS H-1B Employer Data Hub</a>, FY2023 (latest published).</p>
-    <div class="table-wrap"><table class="small" id="set-firms"><thead><tr><th>Firm</th><th>Category</th><th>H-1B FY23</th><th>Career site</th></tr></thead><tbody></tbody></table></div>
+      <a href="https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub" target="_blank" rel="noopener">USCIS H-1B Employer Data Hub</a>, FY2026 (latest published).</p>
+    <div class="table-wrap"><table class="small" id="set-firms"><thead><tr><th>Firm</th><th>Category</th><th>H-1B FY26</th><th>Career site</th></tr></thead><tbody></tbody></table></div>
 
     <h3 id="alerts-h">📱 Phone &amp; email alerts</h3>
     <div class="card" id="alerts-card"><span class="spinner"></span>Loading…</div>
@@ -288,7 +289,7 @@
     <h3>Tech companies</h3>
     <p class="muted">FAANG / MAANG, big tech, top tech and India tech, read from their own career sites. Edit the list in <code>config/more_companies.yaml</code>.
       Google, Meta, Apple and Uber can't be read directly; they come from the GitHub lists and the LinkedIn (Apify) company search.</p>
-    <div class="table-wrap"><table class="small" id="set-companies"><thead><tr><th>Company</th><th>Group</th><th>H-1B FY23</th><th>Career site</th></tr></thead><tbody></tbody></table></div>
+    <div class="table-wrap"><table class="small" id="set-companies"><thead><tr><th>Company</th><th>Group</th><th>H-1B FY26</th><th>Career site</th></tr></thead><tbody></tbody></table></div>
 
     <h3>Last fetch</h3>
     <table class="small" id="set-log"><tbody></tbody></table>
@@ -377,7 +378,24 @@
   <button data-set="declined"><span class="st-dot st-declined">✗</span> Decline</button>
   <button data-set="new"><span class="st-dot"></span> Clear</button>
 </div>
+<dialog id="dlg-alerts" class="me-dlg">
+  <form method="dialog">
+    <h3>🔔 Your job alerts</h3>
+    <p class="muted">New jobs that match a saved list, sent to your phone. Free, and you can stop them any time.</p>
+    <div id="al-body"></div>
+    <menu><button value="close" class="primary">Done</button></menu>
+  </form>
+</dialog>
+<dialog id="dlg-resume" class="me-dlg">
+  <form method="dialog">
+    <h3>📄 Resume match</h3>
+    <div id="rs-body"></div>
+    <menu><button value="close">Close</button></menu>
+  </form>
+</dialog>
+<div id="fit-pop" class="fit-pop" role="dialog" aria-label="How well you match"></div>
 <div id="toast"></div>
 <script src="app.js"></script>
+<script src="me.js"></script>
 </body>
 </html>

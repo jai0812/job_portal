@@ -117,6 +117,7 @@ function stats(s) {
   if (s.companies) set("companies", fmt(s.companies));
   if (s.career_sites) set("career_sites", fmt(s.career_sites));
   if (s.github_lists) set("github_lists", fmt(s.github_lists));
+  if (s.new_24h) set("new_24h", fmt(s.new_24h)); else $("#pulse") && $("#pulse").remove();
   for (const [reg, n] of Object.entries(s.jobs || {})) $$(`[data-region="${reg}"]`).forEach((el) => (el.textContent = fmt(n)));
   if (s.last_fetch) {
     const m = Math.max(1, Math.round((Date.now() / 1000 - s.last_fetch) / 60));

@@ -31,6 +31,7 @@
 #               ~ built by JAI SHARMA ~
 # ==============================
 """Job Portal: jobs dashboard and analytics. Run with ./run.sh"""
+import datetime
 import gzip
 import json
 import re
@@ -39,11 +40,12 @@ import sys
 import threading
 import time
 
+import httpx
 from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import alerts, auth, citizen, classify, db, finance, geo, google_login, h1b, patterns, readme, refresh, startups
+from . import alerts, auth, citizen, classify, db, finance, geo, google_login, h1b, patterns, readme, refresh, startups, user_alerts
 from .config import DATA_DIR, ROOT, env, load_more_companies, load_sources, load_universities, save_sources
 
 app = FastAPI(title="Job Portal", docs_url=None, redoc_url=None, openapi_url=None)
@@ -433,6 +435,77 @@ def remove_user(user_id: int, request: Request):
     return list_users()
 
 
+# ---------------------------------------------------------------- your own alerts and streak (every signed-in person)
+
+def _mine(fn, *args):
+    try:
+        return fn(*args)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except httpx.HTTPError:
+        raise HTTPException(502, "Couldn't reach Telegram. Try again in a minute.")
+
+
+@app.get("/api/me/alerts")
+def my_alerts(request: Request):
+    return user_alerts.public(user_alerts.settings(me(request)))
+
+
+@app.post("/api/me/alerts")
+def save_my_alerts(request: Request, body: dict = Body(...)):
+    return _mine(user_alerts.save, me(request), body)
+
+
+@app.post("/api/me/alerts/add")
+def add_my_alert(request: Request, body: dict = Body(...)):
+    """Save the job list's current filters as an alert search."""
+    return _mine(user_alerts.add_search, me(request), body)
+
+
+@app.post("/api/me/alerts/telegram")
+def my_telegram_link(request: Request):
+    return _mine(user_alerts.telegram_link, me(request))
+
+
+@app.post("/api/me/alerts/telegram/check")
+def my_telegram_check(request: Request):
+    return _mine(user_alerts.telegram_check, me(request))
+
+
+@app.post("/api/me/alerts/test")
+def my_alert_test(request: Request):
+    return _mine(user_alerts.test, me(request))
+
+
+@app.post("/api/me/visit")
+def my_visit(request: Request, body: dict = Body(...)):
+    """Counts the days in a row this person opened the portal. The page sends its own calendar date (their time zone)."""
+    user = me(request)
+    day = str(body.get("day", ""))
+    try:
+        d = datetime.date.fromisoformat(day)
+    except ValueError:
+        raise HTTPException(400, "bad day")
+    if abs((d - datetime.datetime.now(datetime.timezone.utc).date()).days) > 1:
+        raise HTTPException(400, "bad day")
+    try:
+        st = json.loads(user.get("streak") or "{}")
+    except ValueError:
+        st = {}
+    st = {"last": "", "streak": 0, "best": 0, "total": 0, "days": [], **st}
+    gained = False
+    if st["last"] != day:
+        last = datetime.date.fromisoformat(st["last"]) if st["last"] else None
+        if last and d < last:  # a page left open across a time-zone change: ignore
+            return st
+        st["streak"] = st["streak"] + 1 if last and (d - last).days == 1 else 1
+        st["best"], st["total"], st["last"] = max(st["best"], st["streak"]), st["total"] + 1, day
+        st["days"] = (st["days"] + [day])[-60:]
+        db.update_user(user["id"], streak=json.dumps(st))
+        gained = True
+    return {**st, "gained": gained}
+
+
 @app.post("/api/me/password")
 def change_my_password(request: Request, body: dict = Body(...)):
     """Anyone can change their own password (they need the current one)."""
@@ -464,7 +537,7 @@ def _do_refresh(include_apify: bool):
     try:
         # a job new to this refresh wasn't there when the fast lane last checked the top companies
         _refresh["results"] = refresh.run(include_apify=include_apify,
-                                          on_new=lambda jobs: alerts.on_new(jobs, since=_fast.get("started")))
+                                          on_new=lambda jobs: _on_new(jobs, _fast.get("started")))
         rebuild_jobs()
         try:  # keep the README's live snapshot current (and push it to GitHub when that's set up)
             readme.update()
@@ -519,7 +592,7 @@ def _fast_lane_loop():
         if minutes > 0 and names and not _refresh["running"]:
             try:
                 prev = _fast.get("started")  # what this run finds wasn't there when the previous run looked
-                _fast["results"] = refresh.run_fast(names, on_new=lambda jobs: alerts.on_new(jobs, since=prev))
+                _fast["results"] = refresh.run_fast(names, on_new=lambda jobs: _on_new(jobs, prev))
                 _fast["started"], _fast["last"] = started, int(time.time())
                 if any(r["new"] for r in _fast["results"]):
                     rebuild_jobs()
@@ -528,12 +601,22 @@ def _fast_lane_loop():
         time.sleep(max(max(minutes, 5) * 60 - (time.time() - started), 60))  # every N minutes from start to start
 
 
+def _on_new(jobs: list[dict], since) -> None:
+    """New jobs from a refresh: the admin's top-company alerts, then everyone's own saved-search alerts."""
+    for send in (lambda: alerts.on_new(jobs, since=since), lambda: user_alerts.on_new(jobs)):
+        try:
+            send()
+        except Exception as e:
+            print(f"alerts: {e}", flush=True)
+
+
 def _alerts_loop():
     while True:
-        try:
-            alerts.tick()
-        except Exception:
-            pass
+        for tick in (alerts.tick, user_alerts.tick):
+            try:
+                tick()
+            except Exception:
+                pass
         time.sleep(240)
 
 
@@ -677,7 +760,7 @@ def _university_matchers() -> list[tuple[str, re.Pattern]]:
 
 
 def _uscis_counts() -> dict[str, int]:
-    """FY2023 approvals for companies in more_companies.yaml whose legal name differs from their everyday name."""
+    """FY2026 approvals for companies in more_companies.yaml whose legal name differs from their everyday name."""
     return {c["name"].lower(): h1b.approvals_for_names(c["uscis"]) for c in load_more_companies() if c.get("uscis")}
 
 
@@ -709,8 +792,8 @@ def _enrich_iter(rows):
             by_company[company] = (
                 next((short for short, rx in unis if rx.search(company)), None),
                 firm and {k: firm[k] for k in ("name", "segment", "segment_label")},
-                # USCIS FY2023 H-1B approvals: exact entity list for known finance firms, name match for everyone else
-                firm["h1b_fy23"] if firm else legal[company.lower()] if company.lower() in legal
+                # USCIS FY2026 H-1B approvals: exact entity list for known finance firms, name match for everyone else
+                firm["h1b_count"] if firm else legal[company.lower()] if company.lower() in legal
                 else h1b.approvals_for_company(company))
         return by_company[company]
 
@@ -723,7 +806,7 @@ def _enrich_iter(rows):
         desc = r.pop("description", "") or ""
         r["has_description"] = bool(desc)
         r["immediate"] = classify.immediate(r.get("title", ""), desc)
-        uni, r["fin"], r["h1b_fy23"] = company_info(r["company"] or "")
+        uni, r["fin"], r["h1b_count"] = company_info(r["company"] or "")
         if r.get("h1b") != "citizen" and citizen.citizen_only(r.get("title", ""), desc):
             r["h1b"] = "citizen"  # the posting's own words: citizenship / clearance required
         if cz := citizen.tags(r["company"] or ""):
@@ -733,7 +816,7 @@ def _enrich_iter(rows):
         jt, hrs = r.pop("job_type", "") or classify.job_type(r["title"], desc), classify.hours(r["title"], desc)
         if jt or hrs:
             r.update(jt=jt, hrs=hrs, pay=classify.pay_terms(desc), contacts=classify.contacts(desc),
-                     tier=tier(r["company"] or "", r["fin"], r["h1b_fy23"]))
+                     tier=tier(r["company"] or "", r["fin"], r["h1b_count"]))
         r["uni"] = r["source_name"] if r["source_type"] == "university" else uni
         if r["source_type"] == "university":
             r["regions"], r["countries"] = ["us"], [geo.US]
@@ -783,12 +866,12 @@ def _board(pool: list) -> list[dict]:
     return sorted(picked, key=lambda j: j["found"] or 0, reverse=True)
 
 
-def _public_stats(by_region: dict, companies: set, now: int, distinct: int) -> dict:
+def _public_stats(by_region: dict, companies: set, now: int, distinct: int, fresh: int = 0) -> dict:
     cfg = load_sources()
     employers = sum(1 for c in load_more_companies() if c.get("feeds"))
     firms = sum(1 for f in finance.config()["firms"] if f.get("feeds"))
     unis = sum(1 for u in load_universities() if u.get("feed"))
-    return {"jobs": by_region, "total": distinct,
+    return {"jobs": by_region, "total": distinct, "new_24h": fresh,
             "companies": len(companies), "career_sites": employers + firms + unis, "github_lists": len(cfg.get("github") or []),
             "fast_lane_minutes": cfg.get("fast_lane_minutes", 10), "max_age_days": cfg.get("max_age_days", 45),
             "last_fetch": max([l["last_run"] for l in db.fetch_log()] or [0]), "built": now}
@@ -803,7 +886,7 @@ def _build_jobs():
     files = [(r, False) for r in REGIONS] + [(r, True) for r in GUEST_REGIONS]
     name = lambda r, guest: f"jobs_cache_{r}{'_guest' if guest else ''}"
     out, first = {}, {}
-    counts, companies, board, distinct = dict.fromkeys(REGIONS, 0), set(), [], 0
+    counts, companies, board, distinct, fresh = dict.fromkeys(REGIONS, 0), set(), [], 0, 0
     try:
         for r, guest in files:
             out[r, guest] = gzip.open(DATA_DIR / f"{name(r, guest)}.tmp", "wb", 5)
@@ -822,6 +905,7 @@ def _build_jobs():
                 continue
             companies.add((row["company"] or "").lower())
             distinct += 1  # each job once, even when it's listed in two countries
+            fresh += (row["first_seen"] or 0) > now - 86400
             slim = json.dumps({k: row.get(k) for k in GUEST_FIELDS}, separators=(",", ":")).encode()
             for r in regions:
                 if r in GUEST_REGIONS:
@@ -831,7 +915,7 @@ def _build_jobs():
                 item = (row["first_seen"] or 0, row["id"], {
                     "company": row["company"], "title": row["title"], "location": row["location"], "region": regions[0],
                     "found": row["first_seen"], "level": row["level"], "immediate": row.get("immediate", False),
-                    "sponsor": row.get("h1b") == "yes" or (row.get("h1b") not in ("no", "citizen") and (row.get("h1b_fy23") or 0) > 0),
+                    "sponsor": row.get("h1b") == "yes" or (row.get("h1b") not in ("no", "citizen") and (row.get("h1b_count") or 0) > 0),
                     "_m": bool({"swe", "data", "finance", "hr", "it"} & set(row["categories"].split(",")))})
                 (heapq.heappush if len(board) < BOARD_POOL else heapq.heappushpop)(board, item)
         for (r, guest), f in out.items():
@@ -841,7 +925,7 @@ def _build_jobs():
     finally:
         for f in out.values():
             f.close()
-    public = {"jobs": _board(board), "stats": _public_stats(counts, companies, now, distinct)}
+    public = {"jobs": _board(board), "stats": _public_stats(counts, companies, now, distinct, fresh)}
     tmp = DATA_DIR / "public_board.tmp"
     tmp.write_text(json.dumps(public, separators=(",", ":")))
     tmp.replace(DATA_DIR / "public_board.json")
@@ -983,7 +1067,7 @@ def more_companies():
     log = {l["source"]: l for l in db.fetch_log()}
     legal = _uscis_counts()
     return [{"name": c["name"], "group": c.get("group", ""), "regions": c.get("regions") or ["us", "india", "other"],
-             "h1b_fy23": legal.get(c["name"].lower(), h1b.approvals_for_company(c["name"])),
+             "h1b_count": legal.get(c["name"].lower(), h1b.approvals_for_company(c["name"])),
              "log": log.get(f"Company: {c['name']}")} for c in load_more_companies()]
 
 
@@ -993,7 +1077,7 @@ def finance_firms():
     cfg = finance.config()
     return {"segments": cfg["segments"],
             "firms": [{"name": f["name"], "segment": f["segment"], "segment_label": f["segment_label"],
-                       "h1b_fy23": f["h1b_fy23"], "careers": f.get("careers", ""), "feed": bool(f.get("feeds")),
+                       "h1b_count": f["h1b_count"], "careers": f.get("careers", ""), "feed": bool(f.get("feeds")),
                        "log": log.get(f"Company: {f['name']}")} for f in cfg["firms"]]}
 
 

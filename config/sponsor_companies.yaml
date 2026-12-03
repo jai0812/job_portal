@@ -1,4 +1,4 @@
-# Mid-size and less famous employers that have sponsored H-1Bs (USCIS FY2023, exact legal-name match, 10+ approvals)
+# Mid-size and less famous employers that have sponsored H-1Bs (USCIS FY2023 when added, exact legal-name match, 10+ approvals)
 # and whose career sites the portal can read. Found automatically from the job links already in the portal (Oct 26).
 # Only IT / software / data / ML roles are kept (tech_only), US only, checked every 3 hours, newest ~300 postings each.
 # Remove a line to drop a company; the same format as more_companies.yaml.

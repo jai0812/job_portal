@@ -26,7 +26,7 @@ def config() -> dict:
     firms = []
     for f in cfg.get("firms") or []:
         firms.append({**f, "segment_label": segments.get(f["segment"], f["segment"]),
-                      "h1b_fy23": h1b.approvals_for_names(f.get("uscis") or []),
+                      "h1b_count": h1b.approvals_for_names(f.get("uscis") or []),
                       "_match": [_alias_regex(a) for a in f.get("match") or [f["name"]]],
                       "_exclude": [re.compile(re.escape(x), re.I) for x in f.get("exclude") or []]})
     # Try longer aliases first so "Citadel Securities" wins over "Citadel".
@@ -51,7 +51,7 @@ def firm_for(company: str) -> dict | None:
             continue
         if any(m.search(company) for m in f["_match"]):
             return {"name": f["name"], "segment": f["segment"], "segment_label": f["segment_label"],
-                    "h1b_fy23": f["h1b_fy23"], "careers": f.get("careers", "")}
+                    "h1b_count": f["h1b_count"], "careers": f.get("careers", "")}
     return None
 
 

@@ -57,7 +57,7 @@ This section is rewritten by the portal itself after every full refresh.
 
 **Freshest early-career tech & data roles at employers with H-1B history**
 
-| Company | Role | Location | Posted | H-1B approvals (FY23) | |
+| Company | Role | Location | Posted | H-1B approvals (FY26) | |
 |---|---|---|---|---|---|
 | **Analog Devices** | DevOps Co-op | Boston, MA | 38 min ago | 41 | [Apply ↗](https://go.vansh.nyc/Qf) |
 | **Pattern** | Revenue Operations Data Analyst Intern | Lehi, UT | 52 min ago | 1 | [Apply ↗](https://jobs.lever.co/pattern/84c10630-d414-4ad6-a195-05b0691fa97a/apply) |
@@ -85,7 +85,7 @@ This section is rewritten by the portal itself after every full refresh.
 |---|---|
 | 🗂 **One table for every opening** | Jobs from GitHub job lists, 200+ employers' own career sites, 12 university career sites and LinkedIn (through Apify), de-duplicated and refreshed every 30 minutes (top companies and the GitHub lists every 10). |
 | ⏱ **Honest "posted" times** | `12m`, `3h`, `0d`, `2d` with the exact date. Sources that only give the day say "Today" instead of inventing a time. |
-| 🛂 **Real H‑1B data** | Each employer's actual approval count from the official USCIS H‑1B Employer Data Hub (FY2023). The posting's own words ("no sponsorship", "US citizens only") always win. |
+| 🛂 **Real H‑1B data** | Each employer's actual approval count from the official USCIS H‑1B Employer Data Hub (FY2026). The posting's own words ("no sponsorship", "US citizens only") always win. |
 | 🏦 **Finance firm column** | 107 firms in 11 categories: broad banks, global banks, investment banking, asset managers, private markets, hedge funds, market makers, exchanges, payments, financial data, fintech. |
 | ⭐ **Top companies tab** | FAANG / MAANG, big tech, top AI labs and the biggest finance names, with each company's measured posting pattern ("Microsoft: 12–3 PM ET, Mon · Tue · Thu"). Their career sites are re-checked every 10 minutes. |
 | 📱 **Phone, Telegram & email alerts** | Free: through the ntfy app and/or your own Telegram bot. One short line per alert (*Snapchat 1m · Stripe 5m*, *Google · posting window in 5 min*), only for roles posted in the last 15 minutes, plus a one-line morning summary and quiet hours at night. Admin only. |
@@ -205,7 +205,7 @@ app/geo.py               country detection            app/auth.py  sign-in and s
 app/patterns.py          when each company posts      app/alerts.py  phone / email alerts (ntfy)
 app/readme.py            keeps the live snapshot above up to date
 static/                  the dashboard (plain HTML, CSS and JavaScript)
-config/                  sources, companies, universities, USCIS FY2023 data
+config/                  sources, companies, universities, USCIS FY2026 data
 scripts/                 fetch_jobs.py · set_password.py · go_online.sh
 desktop/                 macOS Desktop launcher
 ```
