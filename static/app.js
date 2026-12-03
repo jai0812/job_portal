@@ -74,11 +74,13 @@ const GUEST_TABS = new Set(["jobs", "top", "india", "canada", "canhr", "world"])
 const usLike = () => F.region === "us" || F.region === "handshake";  // Handshake jobs are (almost all) American
 function showTab(name) {
   if (ADMIN_TABS.has(name) && !isAdmin()) name = "jobs";
+  if (isGuest() && name === "today") name = "jobs";
   if (isGuest() && !GUEST_TABS.has(name)) return showJoin(name);  // Startups, Analytics, Universities: members only
   if (name === "citizen" && !hasFeat("citizen")) name = "jobs";
   $$("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
   const section = name in REGION_TABS ? "jobs" : name;
   $$(".tab").forEach((t) => t.classList.toggle("active", t.id === `tab-${section}`));
+  if (name === "today") Today.show(); else Today.hide();
   if (name in REGION_TABS) {
     const region = REGION_TABS[name], topset = name === "top", opt = name === "opt", cit = name === "citizen";
     const cat = name === "canhr" ? "hr" : F.cat === "hr" ? "" : F.cat;  // the HR tab is the Canada tab with HR picked
@@ -111,9 +113,8 @@ async function loadStatus() {
       ${STATUS.signup ? `<a class="btn primary" href="/signup">Create free account</a>` : ""}`;
     return;
   }
-  $("#llm-pills").innerHTML = (STATUS.auth ? `<span class="me" title="Signed in">👤 ${esc(STATUS.me.username)}</span>
-      <a class="btn" href="/docs" title="How the portal works">Docs</a>
-      <button id="chpass" title="Change your password">🔑</button><button id="signout" title="Sign out of the portal">Sign out</button>` : "");
+  $("#llm-pills").innerHTML = (STATUS.auth ? `<span class="me" title="Signed in as ${esc(STATUS.me.username)}"><i aria-hidden="true">${esc(STATUS.me.username.charAt(0).toUpperCase())}</i>${esc(STATUS.me.username)}</span>
+      <span class="acct"><a href="/docs" title="How the portal works">Help</a><button id="chpass" class="link-btn" title="Change your password">Password</button><button id="signout" class="link-btn" title="Sign out of the portal">Sign out</button></span>` : "");
   if (STATUS.auth) {
     $("#signout").onclick = async () => { await api("/api/logout", { method: "POST" }); location.href = "/login"; };
     $("#chpass").onclick = () => { $("#pass-form").reset(); $("#pw-msg").textContent = ""; $("#dlg-pass").showModal(); };
@@ -385,7 +386,10 @@ async function loadJobs() {
   const mine = await api("/api/jobs/mine");
   MARKS = mine.marks;
   NOW = mine.now;
-  if (mine.built !== JOBS_BUILT) for (const r in STORE) delete STORE[r];  // the server has a newer list
+  if (mine.built !== JOBS_BUILT) {  // the server has a newer list
+    for (const r in STORE) delete STORE[r];
+    if (JOBS_BUILT) Today.reload();
+  }
   JOBS_BUILT = mine.built;
   for (const r in STORE) applyMarks(STORE[r]);
   LAST_FETCH = Math.max(0, ...(STATUS.log || []).map((l) => l.last_run));
@@ -1442,6 +1446,7 @@ document.addEventListener("click", (e) => {
   await loadPatterns();
   if (isAdmin()) loadApify();
   const jobsLoaded = loadJobs();
+  window.JOBS_READY = jobsLoaded.catch(() => {});
   if (!isGuest()) {
     jobsLoaded.then(() => Me.init());
     loadUnis();
@@ -1449,4 +1454,5 @@ document.addEventListener("click", (e) => {
     loadProfile();
   }
   if (start) showTab(start);
+  else if (!isGuest()) showTab("today");
 })();

@@ -492,18 +492,52 @@ def my_visit(request: Request, body: dict = Body(...)):
         st = json.loads(user.get("streak") or "{}")
     except ValueError:
         st = {}
-    st = {"last": "", "streak": 0, "best": 0, "total": 0, "days": [], **st}
+    st = {"last": "", "streak": 0, "best": 0, "total": 0, "days": [], "rests": 0, "rested": [], **st}
     gained = False
     if st["last"] != day:
         last = datetime.date.fromisoformat(st["last"]) if st["last"] else None
         if last and d < last:  # a page left open across a time-zone change: ignore
             return st
-        st["streak"] = st["streak"] + 1 if last and (d - last).days == 1 else 1
+        gap = (d - last).days if last else 0
+        if gap == 1:
+            st["streak"] += 1
+        elif gap == 2 and st["rests"] > 0:  # one missed day, covered by a saved rest day
+            st["rests"] -= 1
+            st["rested"] = (st["rested"] + [(d - datetime.timedelta(days=1)).isoformat()])[-20:]
+            st["streak"] += 1
+        else:
+            st["streak"] = 1
+        if st["streak"] % 7 == 0 and st["rests"] < 2:  # every 7 days in a row earns a rest day (keep up to 2)
+            st["rests"] += 1
         st["best"], st["total"], st["last"] = max(st["best"], st["streak"]), st["total"] + 1, day
         st["days"] = (st["days"] + [day])[-60:]
         db.update_user(user["id"], streak=json.dumps(st))
         gained = True
     return {**st, "gained": gained}
+
+
+@app.get("/api/me/today")
+def my_today(request: Request, since: int = 0):
+    """For the Today page: how this person's applications since `since` (their Monday) compare with everyone
+    else's who's actively applying, and when the next quick check of top employers' career sites runs."""
+    user = me(request)
+    now = int(time.time())
+    since = min(max(since, now - 8 * 86400), now)
+    counts = db.applied_since(since, now - 30 * 86400)
+    mine = counts.pop(user["id"], 0)
+    others = sorted(counts.values())
+    standing = None
+    if len(others) >= 4:  # too few people and the number means nothing (and says too much about them)
+        below = lambda n: sum(o < n for o in others)
+        pct = round(100 * below(mine) / len(others))
+        step = next(({"more": k, "pct": round(100 * below(mine + k) / len(others))}
+                     for k in range(1, 26) if below(mine + k) > below(mine)), None)
+        standing = {"mine": mine, "pct": pct, "people": len(others) + 1, "step": step}
+    cfg = load_sources()
+    minutes = int(cfg.get("fast_lane_minutes") or 0)
+    nxt = _fast["last"] + minutes * 60 if minutes and _fast["last"] else None
+    return {"standing": standing, "mine": mine, "next_check": nxt if nxt and nxt > now - 600 else None,
+            "fast_sites": len(cfg.get("fast_lane") or []), "now": now}
 
 
 @app.post("/api/me/password")

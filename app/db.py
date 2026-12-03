@@ -342,6 +342,15 @@ def user_stats() -> dict[int, dict]:
             f"SELECT user_id, SUM(status IN {APPLIED_STAGES}), MAX(updated_at) FROM marks GROUP BY user_id")}
 
 
+def applied_since(since: int, active_since: int) -> dict[int, int]:
+    """Applications per person since `since`, for everyone who applied to anything since `active_since`
+    (people who stopped looking would make everyone else look better than they are)."""
+    with conn() as c:
+        return {r[0]: r[1] for r in c.execute(
+            f"SELECT user_id, SUM(applied_at >= ?) FROM marks WHERE status IN {APPLIED_STAGES} AND applied_at >= ? "
+            "GROUP BY user_id", (since, active_since))}
+
+
 def get_profile(user_id: int) -> dict | None:
     raw = (all_users().get(user_id) or {}).get("profile")
     return json.loads(raw) if raw else None

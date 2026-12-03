@@ -36,28 +36,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SharmaJai Job Portal</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="/"><img src="logo-mark.svg" alt="" width="22" height="22">SharmaJai Job Portal</a>
-  <nav id="tabs">
-    <button data-tab="jobs" class="active">🇺🇸 Jobs</button>
-    <button data-tab="top">⭐ Top companies</button>
-    <button data-tab="citizen" class="feat-citizen">🇺🇸 US citizen jobs</button>
-    <button data-tab="india">🇮🇳 India</button>
-    <button data-tab="canada">🇨🇦 Canada</button>
-    <button data-tab="canhr">👥 Canada HR</button>
-    <button data-tab="world">🌍 Other countries</button>
-    <button data-tab="handshake" class="admin-only">🤝 Handshake</button>
-    <button data-tab="opt" class="admin-only">⏱️ Part-time / Contract</button>
-    <button data-tab="startups" class="lockable">🚀 Startups</button>
-    <button data-tab="analytics" class="lockable">📊 Analytics</button>
+<header class="top rail">
+  <a class="brand" href="/"><img src="logo-mark.svg" alt="" width="24" height="24"><span>SharmaJai <em>Jobs</em></span></a>
+  <nav id="tabs" aria-label="Sections">
+    <span class="nav-h member-only">Your day</span>
+    <button data-tab="today" class="member-only">Today</button>
+    <span class="nav-h">Jobs</span>
+    <button data-tab="jobs" class="active">United States</button>
+    <button data-tab="top">Top companies</button>
+    <button data-tab="citizen" class="feat-citizen">US citizen jobs</button>
+    <button data-tab="india">India</button>
+    <button data-tab="canada">Canada</button>
+    <button data-tab="canhr">Canada · HR</button>
+    <button data-tab="world">Other countries</button>
+    <button data-tab="handshake" class="admin-only">Handshake</button>
+    <button data-tab="opt" class="admin-only">Part-time / Contract</button>
+    <span class="nav-h">Explore</span>
+    <button data-tab="startups" class="lockable">Startups</button>
     <button data-tab="unis" class="lockable">Universities</button>
-    <button data-tab="ask" class="admin-only">🤖 Ask ChatGPT</button>
-    <button data-tab="users" class="admin-only">👤 Users</button>
+    <button data-tab="analytics" class="lockable">Your analytics</button>
+    <span class="nav-h admin-only">Admin</span>
+    <button data-tab="ask" class="admin-only">Ask ChatGPT</button>
+    <button data-tab="users" class="admin-only">Users</button>
     <button data-tab="settings" class="admin-only">Settings</button>
   </nav>
+  <div id="rail-streak" class="rail-streak member-only" aria-live="polite"></div>
   <div id="llm-pills" class="pills"></div>
 </header>
 
@@ -68,6 +75,46 @@
   <p id="welcome-text"></p>
   <button id="welcome-x" title="Close" aria-label="Close this message">✕</button>
 </div>
+<!-- ============================ TODAY (signed in) ============================ -->
+<section id="tab-today" class="tab today">
+  <header class="td-hello">
+    <div>
+      <p class="td-eyebrow"><span id="td-date"></span></p>
+      <h1 id="td-h">Loading today…</h1>
+      <div class="td-prefs" role="group" aria-label="Which jobs Today shows">
+        <select id="td-region" aria-label="Country"></select><select id="td-field" aria-label="Field"></select><select id="td-level" aria-label="Level"></select>
+      </div>
+    </div>
+    <p class="td-next" id="td-next" aria-live="off"></p>
+  </header>
+  <div class="td-grid">
+    <div class="td-main">
+      <section aria-labelledby="td-five-h">
+        <div class="sec-h"><h2 id="td-five-h">Today's five</h2><p id="td-five-sub" class="muted"></p></div>
+        <div class="five" id="td-five"></div>
+      </section>
+      <section aria-labelledby="rv-h" class="rv-wrap">
+        <div class="sec-h"><h2 id="rv-h">Review the newest</h2><p class="muted" id="rv-left"></p></div>
+        <div id="rv" class="rv" aria-live="polite"></div>
+        <div class="rv-actions" id="rv-actions">
+          <button id="rv-skip" class="rv-btn" title="Not now (← or X)">Skip <kbd>←</kbd></button>
+          <button id="rv-save" class="rv-btn" title="Save for later (S)">Save <kbd>S</kbd></button>
+          <a id="rv-apply" class="rv-btn rv-go" href="#" target="_blank" rel="noopener" title="Open the posting and mark it applied (→ or A)">Apply <kbd>→</kbd></a>
+          <button id="rv-undo" class="link-btn" title="Undo (Z)">Undo</button>
+        </div>
+      </section>
+    </div>
+    <aside class="td-side">
+      <div id="td-side"></div>
+      <div class="panel td-tools">
+        <button id="td-alerts" class="td-tool">Set up alerts</button>
+        <button id="td-resume" class="td-tool">Add your resume</button>
+        <button id="td-all" class="td-tool">See all new in Jobs</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
 <!-- ============================ JOBS ============================ -->
 <section id="tab-jobs" class="tab active">
   <div class="guest-bar" id="guest-bar">
@@ -397,5 +444,6 @@
 <div id="toast"></div>
 <script src="app.js"></script>
 <script src="me.js"></script>
+<script src="today.js"></script>
 </body>
 </html>

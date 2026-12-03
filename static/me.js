@@ -36,53 +36,40 @@ const Me = (() => {
     return [c.today ? `${left} more to hit today's goal.` : "Let's do more today.", `${left === 1 ? "One more application" : `${left} applications`} and today's done.${tail}`];
   }
 
-  // ---------------------------------------------------------------- the bar
-  function ring(done, goal) {
-    const r = 22, c = 2 * Math.PI * r, p = Math.min(1, goal ? done / goal : 0);
-    return `<svg class="me-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="${r}" class="track"/>
-      <circle cx="28" cy="28" r="${r}" class="fill${p >= 1 ? " done" : ""}" stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 28 28)"/>
-      <text x="28" y="33" text-anchor="middle">${done}/${goal}</text></svg>`;
-  }
-  function weekDots() {
-    const have = new Set((STREAK && STREAK.days) || []), out = [];
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date(); d.setDate(d.getDate() - i);
-      const k = localDay(d), label = "MTWTFSS"[(d.getDay() + 6) % 7];
-      out.push(`<span class="dot${have.has(k) ? " on" : ""}${i === 0 ? " today" : ""}" title="${d.toDateString()}">${label}</span>`);
-    }
-    return out.join("");
-  }
+  // ---------------------------------------------------------------- the strip above the job list
   function render() {
     const bar = $("#me-bar");
-    if (!bar || isGuest()) return;
-    const c = counts(), [head, sub] = nudge(c), s = STREAK || { streak: 1, best: 1 };
-    const tomorrow = s.streak >= 1 ? `Open the portal tomorrow to make it <b>${s.streak + 1}</b>.` : "";
-    const nAlerts = ALERTS ? ALERTS.searches.length : 0;
-    bar.innerHTML = `
-      <div class="me-card me-apps">
-        <div class="me-big"><span class="n">${c.total.toLocaleString()}</span><span class="l">application${c.total === 1 ? "" : "s"} so far</span></div>
-        <div class="me-msg"><b>${head}</b><span>${sub}</span><span class="muted">${c.week} this week · ${c.today} today</span></div>
-      </div>
-      <div class="me-card me-goal" title="Today's goal: click to change it">
-        ${ring(c.today, GOAL)}
-        <div><b>Today's goal</b><span class="muted">${c.today >= GOAL ? "Done ✓" : `${GOAL - c.today} to go`} · <button class="link-btn" id="me-goal">change</button></span></div>
-      </div>
-      <div class="me-card me-streak${s.streak >= 3 ? " hot" : ""}">
-        <div class="flame" aria-hidden="true">🔥</div>
-        <div><b>${s.streak}-day streak</b><span class="muted">${s.best > s.streak ? `Best: ${s.best} days · ` : s.streak > 1 ? "Your best yet · " : ""}${tomorrow}</span>
-          <div class="dots">${weekDots()}</div></div>
-      </div>
-      <div class="me-card me-tools">
-        <button id="me-alert" class="me-tool"><span>🔔</span><span><b>${nAlerts ? `${nAlerts} alert${nAlerts > 1 ? "s" : ""} on` : "Alert me"}</b><span class="muted">${nAlerts ? "Manage your alerts" : "for jobs like these"}</span></span></button>
-        <button id="me-resume" class="me-tool"><span>📄</span><span><b>${RESUME ? "Resume match on" : "Resume match"}</b><span class="muted">${RESUME ? `${RESUME.skills.length} skills · update` : "See how well you fit"}</span></span></button>
-      </div>`;
-    $("#me-goal").onclick = () => {
-      const v = prompt("How many applications a day do you want to aim for?", GOAL);
-      const n = parseInt(v, 10);
-      if (n > 0 && n <= 100) { GOAL = n; store.set("sj_goal", n); render(); }
-    };
-    $("#me-alert").onclick = openAlerts;
-    $("#me-resume").onclick = openResume;
+    if (bar && !isGuest()) {
+      const c = counts(), s = STREAK || { streak: 1 }, nAlerts = ALERTS ? ALERTS.searches.length : 0;
+      bar.innerHTML = `
+        <span class="ms-item"><b>${Math.min(c.today, GOAL)}/${GOAL}</b> today${c.today >= GOAL ? " ✓" : ""}</span>
+        <span class="ms-item"><b>${s.streak}</b>-day streak</span>
+        <span class="ms-item"><b>${c.total.toLocaleString()}</b> applied in total</span>
+        <span class="ms-sp"></span>
+        <button id="me-alert" class="ms-btn">${nAlerts ? `Alerts on (${nAlerts})` : "Alert me about new jobs"}</button>
+        <button id="me-resume" class="ms-btn">${RESUME ? `Resume match on · ${RESUME.skills.length} skills` : "Add resume for match scores"}</button>`;
+      $("#me-alert").onclick = openAlerts;
+      $("#me-resume").onclick = openResume;
+    }
+    const rail = $("#rail-streak");
+    if (rail && !isGuest() && STREAK) {
+      const have = new Set(STREAK.days || []), rested = new Set(STREAK.rested || []), days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        const k = localDay(d);
+        days.push(`<span class="${have.has(k) ? "on" : rested.has(k) ? "rest" : ""}${i === 0 ? " now" : ""}" title="${d.toDateString()}${rested.has(k) ? " · rest day used" : ""}">${"MTWTFSS"[(d.getDay() + 6) % 7]}<i></i></span>`);
+      }
+      const rests = STREAK.rests || 0;
+      rail.innerHTML = `<div class="rs-top"><b>${STREAK.streak}</b><span>day${STREAK.streak === 1 ? "" : "s"} in a row on the portal${STREAK.best > STREAK.streak ? ` · best ${STREAK.best}` : ""}</span></div>
+        <div class="rs-week">${days.join("")}</div>
+        <p class="rs-note">${rests ? `${rests} rest day${rests > 1 ? "s" : ""} saved: miss a day and your run holds.` : `Open the portal ${7 - (STREAK.streak % 7)} more day${7 - (STREAK.streak % 7) === 1 ? "" : "s"} in a row to earn a rest day.`}</p>`;
+    }
+    if (typeof Today !== "undefined") Today.onChange();
+  }
+  function setGoal() {
+    const v = prompt("How many applications a day do you want to aim for?", GOAL);
+    const n = parseInt(v, 10);
+    if (n > 0 && n <= 100) { GOAL = n; store.set("sj_goal", n); render(); }
   }
 
   // a cheer when today's goal or a milestone is reached (once per day / once per milestone)
@@ -90,30 +77,18 @@ const Me = (() => {
   function cheer() {
     const c = counts();
     if (lastToday != null && c.today > lastToday) {
-      if (c.today === GOAL) celebrate(`🎉 Daily goal hit: ${GOAL} applications today!`);
-      else if (MILESTONES.includes(c.total) && c.total > lastTotal) celebrate(`🏁 ${c.total} applications in total. Keep going!`);
+      if (c.today === GOAL) celebrate(`Daily goal reached: ${GOAL} applications today.`);
+      else if (MILESTONES.includes(c.total) && c.total > lastTotal) celebrate(`${c.total} applications in total.`);
     }
     lastToday = c.today; lastTotal = c.total;
   }
-  function celebrate(msg) {
-    toast(msg, 4200);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const box = document.createElement("div");
-    box.className = "confetti";
-    box.innerHTML = Array.from({ length: 36 }, (_, i) => `<i style="--x:${(Math.random() * 100).toFixed(1)}vw;--d:${(0.9 + Math.random() * 1.2).toFixed(2)}s;--r:${Math.round(Math.random() * 720)}deg;--c:${["#ffc629", "#36cf7b", "#2f5bd3", "#ff6b6b", "#b17cff"][i % 5]}"></i>`).join("");
-    document.body.appendChild(box);
-    setTimeout(() => box.remove(), 2600);
-  }
+  function celebrate(msg) { toast(msg, 4200); }
 
   // ---------------------------------------------------------------- streak (counted by the server, per calendar day here)
   async function visit() {
     try {
       STREAK = await api("/api/me/visit", { method: "POST", body: { day: localDay() } });
-      if (STREAK.gained && STREAK.streak > 1 && [3, 7, 14, 30, 50, 100].includes(STREAK.streak)) celebrate(`🔥 ${STREAK.streak}-day streak! You're on a roll.`);
-      else if (STREAK.gained) {
-        const c = counts();
-        if (c.total) toast(`👋 Welcome back! ${c.total} application${c.total === 1 ? "" : "s"} so far. Let's add a few more today.`, 4200);
-      }
+      if (STREAK.gained && STREAK.streak > 1 && ([3, 30, 50, 100].includes(STREAK.streak) || STREAK.streak % 7 === 0)) celebrate(`${STREAK.streak} days in a row.${STREAK.streak % 7 === 0 && STREAK.rests ? ` ${STREAK.rests} rest day${STREAK.rests > 1 ? "s" : ""} saved: miss a day and the run holds.` : ""}`);
     } catch { STREAK = null; }
   }
 
@@ -415,5 +390,9 @@ const Me = (() => {
     await visit();
     render();
   }
-  return { init, render, cheer, pill, score, onRender() { render(); cheer(); } };
+  return {
+    init, render, cheer, pill, score, detail, nudge, skillsIn, counts, setGoal, openAlerts, openResume, localDay, MILESTONES,
+    get goal() { return GOAL; }, get streak() { return STREAK; }, get resume() { return RESUME; }, get alerts() { return ALERTS; },
+    onRender() { render(); cheer(); },
+  };
 })();
