@@ -137,9 +137,12 @@ def _workday_state() -> dict:
 
 def _workday_refused() -> None:
     st = _workday_state()
-    strikes = min(st.get("strikes", 0) + 1, 5)
-    until = time.time() + min(2 * 3600 * 2 ** (strikes - 1), 24 * 3600)
-    _WORKDAY_STATE.write_text(json.dumps({"until": until, "strikes": strikes}))
+    if time.time() < st.get("until", 0):  # already paused (another site was refused first): no extra strike
+        until = st["until"]
+    else:
+        strikes = min(st.get("strikes", 0) + 1, 5)
+        until = time.time() + min(2 * 3600 * 2 ** (strikes - 1), 24 * 3600)
+        _WORKDAY_STATE.write_text(json.dumps({"until": until, "strikes": strikes}))
     raise WorkdayPaused(f"Workday refused requests (429); Workday sites paused until "
                         f"{datetime.fromtimestamp(until).strftime('%b %d %H:%M')}")
 
@@ -155,11 +158,16 @@ def _workday_post(c: httpx.Client, api: str, body: dict) -> dict:
     return r.json()
 
 
-def workday(f: dict, sink: Sink) -> None:
+def _workday_check() -> None:
     until = _workday_state().get("until", 0)
     if time.time() < until:
         raise WorkdayPaused(f"Workday sites paused until {datetime.fromtimestamp(until).strftime('%b %d %H:%M')}")
+
+
+def workday(f: dict, sink: Sink) -> None:
+    _workday_check()
     with _WORKDAY_LOCK:
+        _workday_check()  # the site ahead in the queue may have been refused while this one waited
         _workday(f, sink)
 
 
