@@ -280,7 +280,7 @@ const Today = (() => {
     const when = sameDay ? `since ${since.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}` : "since your last visit";
     $("#td-date").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
     const kind = [PREF.level === "entry" ? "entry-level" : "", { swe: "software", data: "data", finance: "finance", it: "IT support", hr: "HR" }[PREF.cat] || ""].filter(Boolean).join(" ");
-    $("#td-h").innerHTML = `${greeting()} <span class="nb">${fresh.toLocaleString()} new</span> ${esc(kind)} job${fresh === 1 ? "" : "s"} ${when}${five.length ? ` — <mark>${five.length} picked for you.</mark>` : "."}`;
+    $("#td-h").innerHTML = `${greeting()} <span class="nb">${fresh.toLocaleString()} new</span> <span class="nb">${esc(kind)}</span> job${fresh === 1 ? "" : "s"} ${when}${five.length ? ` — <mark>${five.length} picked for you.</mark>` : "."}`;
     $("#td-five-sub").textContent = Me.resume ? "Ranked by your resume, freshness and sponsorship" : "Ranked by freshness, top companies and sponsorship. Add your resume to rank by fit.";
     $("#td-five").innerHTML = five.length ? five.map(fiveCard).join("") : `<p class="muted">No fresh picks right now. Check the review queue or the full job list.</p>`;
     $("#td-side").innerHTML = goalPanel() + chain() + standing();

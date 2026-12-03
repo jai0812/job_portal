@@ -60,6 +60,7 @@ const Me = (() => {
         days.push(`<span class="${have.has(k) ? "on" : rested.has(k) ? "rest" : ""}${i === 0 ? " now" : ""}" title="${d.toDateString()}${rested.has(k) ? " · rest day used" : ""}">${"MTWTFSS"[(d.getDay() + 6) % 7]}<i></i></span>`);
       }
       const rests = STREAK.rests || 0;
+      rail.title = rests ? `${rests} rest day${rests > 1 ? "s" : ""} saved: miss a day and your streak holds.` : `Open the portal ${7 - (STREAK.streak % 7)} more day${7 - (STREAK.streak % 7) === 1 ? "" : "s"} in a row to earn a rest day.`;
       rail.innerHTML = `<div class="rs-top"><b>${STREAK.streak}</b><span>day${STREAK.streak === 1 ? "" : "s"} in a row on the portal${STREAK.best > STREAK.streak ? ` · best ${STREAK.best}` : ""}</span></div>
         <div class="rs-week">${days.join("")}</div>
         <p class="rs-note">${rests ? `${rests} rest day${rests > 1 ? "s" : ""} saved: miss a day and your run holds.` : `Open the portal ${7 - (STREAK.streak % 7)} more day${7 - (STREAK.streak % 7) === 1 ? "" : "s"} in a row to earn a rest day.`}</p>`;
