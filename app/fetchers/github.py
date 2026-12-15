@@ -55,21 +55,37 @@ def fetch(source: dict, max_age_days: int) -> list[dict]:
         return _from_readme(readme, name, hint, cutoff, category)
 
 
-def _from_listings(items: list[dict], name: str, hint: str, cutoff: float) -> list[dict]:
+def _when(v) -> int | None:
+    """Unix seconds from a number or an ISO date ("2026-12-14T21:01:00.000Z")."""
+    if not v:
+        return None
+    if isinstance(v, (int, float)) or str(v).isdigit():
+        return int(v) or None
+    try:
+        return int(datetime.fromisoformat(str(v).replace("Z", "+00:00")).timestamp())
+    except ValueError:
+        return None
+
+
+def _from_listings(items, name: str, hint: str, cutoff: float) -> list[dict]:
+    # SimplifyJobs format is a plain list; some lists wrap it as {"listings": [...]} with camelCase fields
+    # (company, applyUrl, postedAt) instead of Simplify's (company_name, url, date_posted).
+    if isinstance(items, dict):
+        items = items.get("listings") or []
     jobs = []
     for it in items:
-        if not it.get("active", True) or not it.get("is_visible", True):
+        if not isinstance(it, dict) or not it.get("active", True) or not it.get("is_visible", True):
             continue
-        posted = int(it.get("date_posted") or it.get("date_updated") or 0) or None
+        posted = _when(it.get("date_posted") or it.get("postedAt") or it.get("date_updated") or it.get("updatedAt"))
         if posted and posted < cutoff:
             continue
         locs = it.get("locations") or []
         sponsorship = it.get("sponsorship") or ""
         jobs.append(classify.build(
             source_type="github", source_name=name,
-            company=it.get("company_name", ""), title=it.get("title", ""),
+            company=it.get("company_name") or it.get("company") or "", title=it.get("title", ""),
             location=" · ".join(locs[:3]) + (f" +{len(locs) - 3}" if len(locs) > 3 else ""),
-            url=it.get("url", ""), posted_at=posted, level_hint=hint,
+            url=it.get("applyUrl") or it.get("url", ""), posted_at=posted, level_hint=hint,
             source_category=it.get("category", ""),
             sponsorship_text="" if sponsorship == "Other" else sponsorship,
         ))

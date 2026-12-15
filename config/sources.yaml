@@ -216,6 +216,53 @@ github:
     url: https://github.com/ambicuity/New-Grad-Jobs
     level: early_career
 
+  # ---- added Dec 14: 2027 season lists (Spring / Summer / Fall / Winter 2027, 2027 new grad); each checked for jobs the portal lacked
+  - name: TrueInterview Summer 2027 Tech Internships (kevin-2023-code)
+    url: https://github.com/kevin-2023-code/Summer-2027-Tech-Internships
+    level: internship
+  - name: TrueInterview New Grad 2027 Tech Jobs (kevin-2023-code)
+    url: https://github.com/kevin-2023-code/New-Grad-2027-Tech-Jobs
+    level: early_career
+  - name: Big Tech Internships & New Grad 2027 (quant-scraper)
+    url: https://github.com/quant-scraper/Big-Tech-Internships-New-Grad-2027
+  - name: Boardsweep Summer 2027 Internships
+    url: https://github.com/Boardsweep/summer-2027-internships
+    level: internship
+  - name: jobbie-bot Summer 2027 & Winter 2027 Co-ops
+    url: https://github.com/jobbie-bot/Summer-2027-Tech-Internships
+    level: internship
+  - name: yt6363 Summer 2027 Internships (product, data, design, business, software)
+    url: https://github.com/yt6363/summer-2027-internships
+    level: internship
+  - name: adminazhar Summer 2027 Internships
+    url: https://github.com/adminazhar/Summer-2027-Internships
+    level: internship
+  - name: New Grad 2027 Tracker (harrycodingnow)
+    url: https://github.com/harrycodingnow/new-grad-2027-tracker
+    level: early_career
+    category: swe
+  - name: Zapply Visa-Sponsored Jobs 2027
+    url: https://github.com/zapplyjobs/Visa-Sponsored-Jobs-2027
+  - name: Zapply New Grad Hardware Engineering 2027
+    url: https://github.com/zapplyjobs/New-Grad-Hardware-Engineering-Jobs-2027
+  - name: Zapply New Grad IT 2027
+    url: https://github.com/zapplyjobs/New-Grad-IT-Jobs-2027
+  - name: JobRight Engineering New Grad (all engineering fields)
+    url: https://github.com/jobright-ai/2026-Engineering-New-Grad
+    level: early_career
+  - name: JobRight Engineering Internships
+    url: https://github.com/jobright-ai/2026-Engineer-Internship
+    level: internship
+  - name: JobRight Product Management Internships
+    url: https://github.com/jobright-ai/2026-Product-Management-Internship
+    level: internship
+  - name: JobRight Consulting Internships
+    url: https://github.com/jobright-ai/2026-Consultant-Internship
+    level: internship
+  - name: JobRight Design Internships
+    url: https://github.com/jobright-ai/2026-Design-Internship
+    level: internship
+
 # Apify (LinkedIn and others). Needs APIFY_TOKEN in .env. Each search is one actor run, billed by Apify.
 apify:
   enabled: true

@@ -126,6 +126,16 @@ async function loadStatus() {
 const CATS = [["", "All"], ["swe", "Software Engineering"], ["finance", "Finance & Banks"], ["data", "Data Science & ML"], ["it", "💻 IT Support"], ["other", "Other"]];
 const CATS_CANADA = [["", "All"], ["swe", "Software Engineering"], ["data", "Data Science & ML"], ["it", "💻 IT Support"], ["hr", "👥 HR & People"], ["finance", "Finance & Banks"], ["other", "Other"]];
 const LEVELS = [["", "All levels"], ["internship", "Internship"], ["early_career", "Early career · 0-2 yrs"], ["experienced", "Experienced · 3+ yrs"], ["unspecified", "Unspecified"]];
+// When the job starts, read from the title ("Summer 2027", "Fall '27", "2027 New Grad"). A title can name two seasons.
+const TERMS = [["", "Any start"], ["sp27", "Spring 2027"], ["su27", "Summer 2027"], ["fa27", "Fall 2027"], ["wi27", "Winter 2027"], ["ng27", "2027 grads & full-time"]];
+const season = (s) => new RegExp(`\\b(?:${s})\\s*(?:of\\s*)?[-'’]?\\s*(?:20)?27\\b|\\b(?:${s})\\b.{1,20}?(?:\\b2027|['’]27)\\b|\\b2027\\s*[-–]?\\s*(?:${s})\\b`, "i");
+const TERM_RE = { sp27: season("spring"), su27: season("summer"), fa27: season("fall|autumn"), wi27: season("winter") };
+function termsOf(j) {
+  if (j._terms) return j._terms;
+  const t = j.title || "", out = Object.keys(TERM_RE).filter((k) => TERM_RE[k].test(t));
+  if (/\b2027\b/.test(t) && !/intern|co-?op|placement/i.test(t) && !out.length) out.push("ng27");
+  return (j._terms = out);
+}
 const AGES = [["", "Any time"], [6, "≤ 6h"], [24, "≤ 24h"], [48, "≤ 2d"], [72, "≤ 3d"], [168, "≤ 7d"], [336, "≤ 14d"], [720, "≤ 30d"]];
 const H1B_LABEL = { yes: "Sponsors", likely: "Likely", no: "No sponsorship", citizen: "US citizens", unknown: "Unknown" };
 const LEVEL_LABEL = { internship: "Intern", early_career: "Early career", experienced: "Experienced", unspecified: "—" };
@@ -243,7 +253,7 @@ function showWelcome() {
 }
 
 let PATTERNS = [];
-const F = { region: "us", topset: false, opt: false, cit: false, cz: "", jt: "", tier: "", place: "", cat: "", level: "", age: "", stype: "", fin: "", q: "", h1b: "", cap: false, top: false, source: "", status: "active" };
+const F = { region: "us", topset: false, opt: false, cit: false, cz: "", jt: "", tier: "", place: "", cat: "", level: "", term: "", age: "", stype: "", fin: "", q: "", h1b: "", cap: false, top: false, source: "", status: "active" };
 const REGION_INFO = {
   us: ["🇺🇸 United States", "US jobs from GitHub lists, LinkedIn and employers' own career sites (finance firms, FAANG / MAANG, big tech and top tech companies)."],
   india: ["🇮🇳 India", "Jobs in India from Indian tech & fintech companies, big tech India teams (Amazon, NVIDIA, Salesforce, Adobe, Intel, Target), global banks & finance firms' India offices, and LinkedIn India searches."],
@@ -417,6 +427,7 @@ function matches(j, skip) {
   if (skip !== "cat" && F.cat && !j.categories.split(",").includes(F.cat)) return false;
   if (skip !== "level" && F.level && j.level !== F.level) return false;
   if (skip !== "age" && F.age && ageOf(j) > F.age * 3600) return false;
+  if (skip !== "term" && F.term && !termsOf(j).includes(F.term)) return false;
   if (skip !== "stype" && F.stype && j.source_type !== F.stype) return false;
   if (skip !== "fin" && F.fin && !(F.fin === "any" ? j.fin : j.fin && j.fin.segment === F.fin)) return false;
   if (F.source && j.source_name !== F.source) return false;
@@ -458,7 +469,7 @@ const sorters = {
 
 function renderJobs() {
   const base = (skip) => JOBS.filter((j) => matches(j, skip));
-  const forCat = base("cat"), forLevel = base("level"), forAge = base("age"), forSt = base("stype"), forFin = base("fin");
+  const forCat = base("cat"), forLevel = base("level"), forTerm = base("term"), forAge = base("age"), forSt = base("stype"), forFin = base("fin");
   const [rtitle, rdesc] = F.region === "canada" && F.cat === "hr" ? HR_INFO : REGION_INFO[F.region];
   $$(".us-only").forEach((el) => el.classList.toggle("hidden", !usLike()));
   $("#hs-panel").classList.toggle("hidden", F.region !== "handshake");
@@ -487,6 +498,7 @@ function renderJobs() {
   chips($("#f-stype"), STYPES.filter(([v]) => (v !== "jobbank" || F.region === "canada") && (v !== "handshake" || F.region === "handshake")), "stype", (v) => (v ? forSt.filter((j) => j.source_type === v).length : forSt.length));
   chips($("#f-cat"), F.region === "canada" ? CATS_CANADA : CATS, "cat", (v) => (v ? forCat.filter((j) => j.categories.split(",").includes(v)).length : forCat.length));
   chips($("#f-level"), LEVELS, "level", (v) => (v ? forLevel.filter((j) => j.level === v).length : forLevel.length));
+  chips($("#f-term"), TERMS, "term", (v) => (v ? forTerm.filter((j) => termsOf(j).includes(v)).length : forTerm.length));
   chips($("#f-age"), AGES, "age", (v) => (v ? forAge.filter((j) => ageOf(j) <= v * 3600).length : forAge.length));
 
   const rows = base();
