@@ -208,16 +208,34 @@ def fetch_log() -> list[dict]:
         return [dict(r) for r in c.execute("SELECT * FROM fetch_log ORDER BY source")]
 
 
+_LISTED = ("COALESCE(posted_at, first_seen) >= ? "
+           "OR id IN (SELECT job_id FROM marks WHERE status NOT IN ('new', 'hidden'))")  # the jobs the lists show
+
+
 def iter_jobs(max_age_days: int):
     """Recent jobs, plus every job anyone has saved or applied to, however old: one row at a time, so the full
     descriptions of ~130k jobs are never all in memory together (the server has 1 GB)."""
     cutoff = int(time.time()) - max_age_days * 86400
     with conn() as c:
-        for r in c.execute(
-                "SELECT * FROM jobs WHERE COALESCE(posted_at, first_seen) >= ? "
-                "OR id IN (SELECT job_id FROM marks WHERE status NOT IN ('new', 'hidden')) "
-                "ORDER BY COALESCE(posted_at, first_seen) DESC", (cutoff,)):
+        for r in c.execute(f"SELECT * FROM jobs WHERE {_LISTED} ORDER BY COALESCE(posted_at, first_seen) DESC", (cutoff,)):
             yield dict(r)
+
+
+def iter_job_names(max_age_days: int):
+    """(source_type, company, title, location) of the same jobs as iter_jobs: cheap, as these columns come
+    before the description in each row, so SQLite never reads the descriptions."""
+    cutoff = int(time.time()) - max_age_days * 86400
+    with conn() as c:
+        yield from c.execute(f"SELECT source_type, company, title, location FROM jobs WHERE {_LISTED}", (cutoff,))
+
+
+def iter_job_links(max_age_days: int):
+    """(source_type, company, title, location, id, url, first_seen, sources, has description) of the same jobs."""
+    cutoff = int(time.time()) - max_age_days * 86400
+    with conn() as c:
+        yield from c.execute(
+            "SELECT source_type, company, title, location, id, url, first_seen, COALESCE(sources, source_name), "
+            f"COALESCE(description, '') != '' FROM jobs WHERE {_LISTED}", (cutoff,))
 
 
 def list_jobs(max_age_days: int) -> list[dict]:

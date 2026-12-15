@@ -108,7 +108,7 @@ const Today = (() => {
   // ------------------------------------------------------------------ review queue: the newest jobs, one at a time
   function queue() {
     const five = new Set((store.get("sj_five", {}) || {}).ids || []);
-    return LIST.filter((j) => usable(j) && undecided(j) && prefOK(j) && !reviewed.has(j.id) && !five.has(j.id) && ageH(j) <= 72)
+    return LIST.filter((j) => usable(j) && undecided(j) && prefOK(j) && !reviewed.has(j.id) && !(j.alt_ids || []).some((a) => reviewed.has(a)) && !five.has(j.id) && ageH(j) <= 72)
       .sort((a, b) => ageOf(a) - ageOf(b));
   }
   async function full(j) {

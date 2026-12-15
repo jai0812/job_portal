@@ -351,7 +351,7 @@ function postedCell(j) {
 
 const STYPE = { github: "GitHub", apify: "Apify · LinkedIn", university: "University site", company: "Company site", jobbank: "Job Bank Canada", handshake: "Handshake", manual: "Added by you" };
 function sourceCell(j) {
-  const all = (j.sources || j.source_name || "").split("|").filter(Boolean);
+  const all = sourcesOf(j);
   const others = all.filter((s) => s !== j.source_name);
   return `<td class="src"><span class="stype ${j.source_type}">${STYPE[j.source_type] || esc(j.source_type)}</span>
     <span class="sname">${esc(j.source_name)}</span>
@@ -363,10 +363,18 @@ function sourceCell(j) {
 // your own status / notes (MARKS) come fresh and are merged into every list that's loaded.
 const STORE = {};   // region -> jobs
 let MARKS = {};     // job id -> [status, notes, applied_at]
+// A posting listed under several links is shown once; the other copies' ids come in j.alt_ids. A mark you made on one
+// of those copies counts for the job shown, and later changes go to that same copy, so each job keeps a single mark.
+let MARK_ID = {};   // job id shown -> id of the copy that holds your mark, when that isn't the job shown
 const LOADING = {};
 function applyMarks(list) {
-  for (const j of list) [j.status, j.notes, j.applied_at] = MARKS[j.id] || ["new", "", null];
+  for (const j of list) {
+    const mid = MARKS[j.id] ? j.id : (j.alt_ids || []).find((a) => MARKS[a]) || j.id;
+    if (mid === j.id) delete MARK_ID[j.id]; else MARK_ID[j.id] = mid;
+    [j.status, j.notes, j.applied_at] = MARKS[mid] || ["new", "", null];
+  }
 }
+const sourcesOf = (j) => (j.sources || j.source_name || "").split("|").filter(Boolean);
 function ensureRegion(region) {
   if (STORE[region]) return Promise.resolve(STORE[region]);
   return (LOADING[region] ||= api(`/api/jobs?region=${region}`).then((d) => {
@@ -382,7 +390,7 @@ async function showRegion() {
   await ensureRegion(want);
   if (F.region !== want) return;  // switched tabs meanwhile
   JOBS = STORE[want];
-  const sources = isGuest() ? [] : [...new Set(JOBS.map((j) => j.source_name))].sort();
+  const sources = isGuest() ? [] : [...new Set(JOBS.flatMap(sourcesOf))].sort();
   $("#f-source").innerHTML = `<option value="">All</option>` + sources.map((s) => `<option ${s === F.source ? "selected" : ""}>${esc(s)}</option>`).join("");
   renderJobs();
 }
@@ -408,8 +416,8 @@ async function loadJobs() {
 }
 // After a status change: remember it and update that job in every loaded list.
 function markLocal(id, r) {
-  MARKS[id] = r.status === "new" && !r.notes ? undefined : [r.status, r.notes || "", r.applied_at];
-  if (!MARKS[id]) delete MARKS[id];
+  const mid = MARK_ID[id] || id;
+  if (r.status === "new" && !r.notes) delete MARKS[mid]; else MARKS[mid] = [r.status, r.notes || "", r.applied_at];
   for (const list of Object.values(STORE)) { const j = list.find((x) => x.id === id); if (j) Object.assign(j, r); }
 }
 function appliedToday() {
@@ -428,9 +436,9 @@ function matches(j, skip) {
   if (skip !== "level" && F.level && j.level !== F.level) return false;
   if (skip !== "age" && F.age && ageOf(j) > F.age * 3600) return false;
   if (skip !== "term" && F.term && !termsOf(j).includes(F.term)) return false;
-  if (skip !== "stype" && F.stype && j.source_type !== F.stype) return false;
+  if (skip !== "stype" && F.stype && !(j.stypes || [j.source_type]).includes(F.stype)) return false;
   if (skip !== "fin" && F.fin && !(F.fin === "any" ? j.fin : j.fin && j.fin.segment === F.fin)) return false;
-  if (F.source && j.source_name !== F.source) return false;
+  if (F.source && !sourcesOf(j).includes(F.source)) return false;
   if (F.cap && usLike() && !j.cap_exempt) return false;
   if (F.top && !j.top_company) return false;
   if (skip !== "imm" && F.imm && !j.immediate) return false;
@@ -495,7 +503,7 @@ function renderJobs() {
   ["th.cb-col", "th[data-sort=fin]", "th[data-sort=source]"].forEach((sel) => $(`#jobs thead ${sel}`).classList.toggle("hidden", G));
   chips($("#f-fin"), [["", "All companies"], ["any", "Any finance firm"], ...FIN_SEGMENTS], "fin",
     (v) => (v === "" ? forFin.length : forFin.filter((j) => j.fin && (v === "any" || j.fin.segment === v)).length));
-  chips($("#f-stype"), STYPES.filter(([v]) => (v !== "jobbank" || F.region === "canada") && (v !== "handshake" || F.region === "handshake")), "stype", (v) => (v ? forSt.filter((j) => j.source_type === v).length : forSt.length));
+  chips($("#f-stype"), STYPES.filter(([v]) => (v !== "jobbank" || F.region === "canada") && (v !== "handshake" || F.region === "handshake")), "stype", (v) => (v ? forSt.filter((j) => (j.stypes || [j.source_type]).includes(v)).length : forSt.length));
   chips($("#f-cat"), F.region === "canada" ? CATS_CANADA : CATS, "cat", (v) => (v ? forCat.filter((j) => j.categories.split(",").includes(v)).length : forCat.length));
   chips($("#f-level"), LEVELS, "level", (v) => (v ? forLevel.filter((j) => j.level === v).length : forLevel.length));
   chips($("#f-term"), TERMS, "term", (v) => (v ? forTerm.filter((j) => termsOf(j).includes(v)).length : forTerm.length));
@@ -544,9 +552,14 @@ function openStMenu(btn) {
   m.classList.add("show");
 }
 function closeStMenu() { $("#st-menu").classList.remove("show"); ST_TARGET = null; }
-async function setStatus(id, status) {
-  const r = await api(`/api/jobs/${id}/status`, { method: "POST", body: { status } });
+// Save a status for the job shown as `id` (on the copy that holds your mark, see MARK_ID) and update every list.
+async function postStatus(id, status) {
+  const r = await api(`/api/jobs/${encodeURIComponent(MARK_ID[id] || id)}/status`, { method: "POST", body: { status } });
   markLocal(id, r);
+  return r;
+}
+async function setStatus(id, status) {
+  await postStatus(id, status);
   if (status === "applied") toast(`Marked applied ✓  (${appliedToday()} today)`); else if (status === "declined") toast("Declined ✗ (still listed in red; hide it with the stage menu)");
   else if (status === "waiting") toast("Saved as a checkpoint ⏸");
   renderJobs();
@@ -591,8 +604,7 @@ tbody.addEventListener("change", async (e) => {
   if (act !== "status" && act !== "applied") return;
   const id = e.target.closest("tr").dataset.id;
   const status = act === "applied" ? (e.target.checked ? "applied" : "new") : e.target.value;
-  const r = await api(`/api/jobs/${id}/status`, { method: "POST", body: { status } });
-  markLocal(id, r);
+  await postStatus(id, status);
   if (act === "applied" && e.target.checked) toast(`Marked applied ✓  (${appliedToday()} today)`);
   renderJobs();
   renderUnis();
@@ -1077,8 +1089,7 @@ function renderAnalytics() {
   $("#an-refresh").onclick = loadAnalytics;
   $$("#an .recent select").forEach((sel) => (sel.onchange = async () => {
     const id = sel.closest("tr").dataset.id;
-    const r = await api(`/api/jobs/${id}/status`, { method: "POST", body: { status: sel.value } });
-    markLocal(id, r);
+    await postStatus(id, sel.value);
     toast(`Stage → ${sel.value}`);
     loadAnalytics();
   }));

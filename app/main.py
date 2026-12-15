@@ -39,6 +39,7 @@ import subprocess
 import sys
 import threading
 import time
+from urllib.parse import parse_qsl, urlsplit
 
 import httpx
 from fastapi import Body, FastAPI, HTTPException, Request
@@ -911,12 +912,104 @@ def _public_stats(by_region: dict, companies: set, now: int, distinct: int, fres
             "last_fetch": max([l["last_run"] for l in db.fetch_log()] or [0]), "built": now}
 
 
+# ---- one row per posting
+# A job id is its link, and one posting often reaches the portal under several links: the employer's own site, a
+# zapply.jobs redirect tagged with the list it came from, LinkedIn, jobright.ai... Each list's link is a row of its own,
+# so the same posting showed up 2-4 times. The build shows it once: rows with the same company, title and place are
+# one posting unless their links say otherwise. Two different job numbers on one site are two openings (Amazon has
+# many "Software Development Engineer" reqs in one city), and so are two different job numbers on employer sites.
+# Relays with their own ids (jobright.ai, LinkedIn...) can't be told apart, so one joins the employer's copy.
+OPAQUE_RELAYS = ("jobright.ai", "linkedin.com", "firstjobby.com", "hirly.me", "dreamworkhq.com", "go.vansh.nyc",
+                 "devsunite.com", "swejoblists.com", "interndoor.com", "applyguy.ai", "csjobs.ca", "simplify.jobs",
+                 "indeed.com", "glassdoor.com")
+RELAYS = OPAQUE_RELAYS + ("zapply.jobs",)  # zapply's links carry the employer's own job number (…/workday-leidos-…-R-00194745)
+_ID_PARAMS = {"gh_jid", "jobid", "job_id", "jid", "id", "job", "reqid", "req_id", "requisitionid", "jk", "currentjobid",
+              "pid", "postingid"}
+_HEX_ID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{24,}")
+_NUM_ID = re.compile(r"\d{6,}")  # 6+ digits once leading zeros go: job numbers, not US ZIP codes in Workday paths
+_ALNUM = re.compile(r"[^a-z0-9]")
+
+
+def _on(host: str, hosts: tuple) -> bool:
+    return any(host == h or host.endswith("." + h) for h in hosts)
+
+
+def _link(url: str) -> tuple[str, frozenset, str]:
+    """(site, job numbers in the link, path) of a job link."""
+    p = urlsplit((url or "").strip().lower())
+    path = p.path.rstrip("/").removesuffix("/apply")
+    s = path + " " + " ".join(v for k, v in parse_qsl(p.query) if k in _ID_PARAMS)
+    ids = set(_HEX_ID.findall(s))
+    ids.update(t for t in (m.lstrip("0") for m in _NUM_ID.findall(_HEX_ID.sub(" ", s))) if len(t) >= 6)
+    return p.netloc.removeprefix("www."), frozenset(ids), path
+
+
+def _different(a: tuple, b: tuple) -> bool:
+    """Do two links (from _link) point at different openings?"""
+    if a[0] == b[0]:  # same site: different job numbers (or, with none, different pages)
+        return a[1] != b[1] if a[1] or b[1] else a[2] != b[2]
+    return bool(a[1] and b[1] and not a[1] & b[1] and not _on(a[0], OPAQUE_RELAYS) and not _on(b[0], OPAQUE_RELAYS))
+
+
+def _posting_key(source_type, company, title, location):
+    if not company or not title:
+        return None
+    own = source_type if source_type in ("handshake", "university", "manual") else ""  # those lists stay apart
+    return hash((own, _ALNUM.sub("", company.lower()), _ALNUM.sub("", title.lower()), _ALNUM.sub("", (location or "").lower())))
+
+
+def _duplicates(max_age_days: int) -> tuple[set, dict]:
+    """(ids to leave out, {id kept: (alt_ids, sources, first_seen, source types)}). Two light passes over the table:
+    count the names, then look at the links of names seen twice, so only those rows are ever held (~40 MB at 211k jobs)."""
+    seen = {}
+    for st, co, ti, lo in db.iter_job_names(max_age_days):
+        if (k := _posting_key(st, co, ti, lo)) is not None:
+            seen[k] = seen.get(k, 0) + 1
+    groups = {}
+    for st, co, ti, lo, id_, url, first_seen, sources, described in db.iter_job_links(max_age_days):
+        k = _posting_key(st, co, ti, lo)
+        if k is None or seen.get(k, 0) < 2:
+            continue
+        host = urlsplit((url or "").lower()).netloc.removeprefix("www.")
+        # the copy to keep: a link to the employer's own site, then one with a description, then the first one found
+        groups.setdefault(k, []).append((_on(host, RELAYS), not described, first_seen or 0, id_, url or "", st, sources or ""))
+    del seen
+    drop, merged = set(), {}
+    for rows in groups.values():
+        rows.sort()
+        postings = []  # [([links], [rows])]
+        for row in rows:
+            link = _link(row[4])
+            if not link[0]:  # no link at all: the same posting as the best copy
+                postings[0][1].append(row) if postings else postings.append(([], [row]))
+                continue
+            same_number = [p for p in postings if link[1] and any(link[1] & other[1] for other in p[0])]
+            fits = [p for p in same_number or postings if not any(_different(link, other) for other in p[0])]
+            if fits:
+                fits[0][0].append(link)
+                fits[0][1].append(row)
+            else:
+                postings.append(([link], [row]))
+        for _, copies in postings:
+            if len(copies) < 2:
+                continue
+            kept, others = copies[0], copies[1:]
+            drop.update(o[3] for o in others)
+            names = list(dict.fromkeys(s for c in copies for s in c[6].split("|") if s))
+            types = sorted({c[5] for c in copies})
+            found = [c[2] for c in copies if c[2]]
+            merged[kept[3]] = ([o[3] for o in others], "|".join(names), min(found) if found else None, types if len(types) > 1 else None)
+    return drop, merged
+
+
 def _build_jobs():
     """Write one gzipped JSON list per tab (plus a slim copy for guests, and the home page's board), streaming:
     each job is read, enriched, encoded once and written straight into its tabs' files, so memory stays flat
-    however many jobs there are."""
+    however many jobs there are. A posting listed under several links is written once (see _duplicates)."""
     import heapq
     now = int(time.time())
+    max_age = int(load_sources().get("max_age_days", 45))
+    drop, merged = _duplicates(max_age)
     files = [(r, False) for r in REGIONS] + [(r, True) for r in GUEST_REGIONS]
     name = lambda r, guest: f"jobs_cache_{r}{'_guest' if guest else ''}"
     out, first = {}, {}
@@ -926,9 +1019,14 @@ def _build_jobs():
             out[r, guest] = gzip.open(DATA_DIR / f"{name(r, guest)}.tmp", "wb", 5)
             out[r, guest].write(json.dumps({"now": now, "region": r, "guest": guest})[:-1].encode() + b',"jobs":[')
             first[r, guest] = True
-        for row in _enrich_iter(db.iter_jobs(int(load_sources().get("max_age_days", 45)))):
+        for row in _enrich_iter(r for r in db.iter_jobs(max_age) if r["id"] not in drop):
             for k in ("status", "notes", "applied_at"):  # pre-accounts columns: each user's marks come from /api/jobs/mine
                 row.pop(k, None)
+            if row["id"] in merged:  # the page maps your marks on the other copies to this one (static/app.js)
+                row["alt_ids"], row["sources"], first_seen, types = merged.pop(row["id"])
+                row["first_seen"] = first_seen or row["first_seen"]  # found when the first copy was
+                if types:
+                    row["stypes"] = types
             regions = ["handshake"] if row["source_type"] == "handshake" else row["regions"]
             data = json.dumps(row, separators=(",", ":")).encode()
             for r in regions:
