@@ -35,7 +35,7 @@ github:
   # India Tech Jobs (sidtiwari98): employers' own career pages, rebuilt every morning; one page per city
   - name: India Tech Jobs · early career (sidtiwari98)
     url: https://github.com/sidtiwari98/india-tech-jobs
-    path: early-career/README.md
+    path: early-career-0-to-2-years/README.md
     level: early_career
   - name: India Tech Jobs · Bengaluru (sidtiwari98)
     url: https://github.com/sidtiwari98/india-tech-jobs
