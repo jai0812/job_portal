@@ -212,6 +212,8 @@ desktop/                 macOS Desktop launcher
 
 More detail on every feature is in **[docs/GUIDE.md](docs/GUIDE.md)**.
 
+**Want to change the code?** Start with **[CONTRIBUTING.md](CONTRIBUTING.md)**: how the portal works end to end, how to run it locally, where things live and how changes get reviewed and deployed.
+
 ## 🔒 Privacy
 
 Your API keys and password hash (`.env`) and your personal data (`data/`: job database, applied history, notes) are listed in `.gitignore` and never leave your computer. The live snapshot above contains only public job-market numbers.
