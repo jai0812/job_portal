@@ -136,7 +136,10 @@ The page picks up the new lists on its next reload.
 4. **Commit messages** say what changed for someone using the site, in one line, e.g.
    *"Show each posting once when several lists link it under different URLs"*. Add a short body if the reason
    isn't obvious.
-5. **Open a pull request into `main`** and describe what you checked and how. Jai reviews and deploys.
+5. **Open a pull request into `main`** and describe what you checked and how. `main` is protected: nobody but
+   Jai can push to it directly, and a pull request can only be merged after Jai approves it (he's the code owner
+   for every file, see `.github/CODEOWNERS`). Jai merges and deploys. If he asks for changes, push more commits
+   to the same branch.
 
 ### Common tasks
 
