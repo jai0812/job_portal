@@ -47,6 +47,9 @@
     <button data-tab="today" class="member-only">Today</button>
     <span class="nav-h">Jobs</span>
     <button data-tab="jobs" class="active">United States</button>
+    <button data-tab="biz" title="Investment banking, trading, research, consulting, accounting, product and marketing roles">Business &amp; Finance</button>
+    <button data-tab="trading" title="Market makers, prop shops and hedge funds, by tier">Trading firms</button>
+    <button data-tab="ai" title="AI labs and AI companies, by field and tier">AI companies</button>
     <button data-tab="top">Top companies</button>
     <button data-tab="citizen" class="feat-citizen">US citizen jobs</button>
     <button data-tab="india">India</button>
@@ -56,6 +59,7 @@
     <button data-tab="handshake" class="admin-only">Handshake</button>
     <button data-tab="opt" class="admin-only">Part-time / Contract</button>
     <span class="nav-h">Explore</span>
+    <button data-tab="companies" title="Search 1,200+ companies by sector and tier, with their career sites">Companies</button>
     <button data-tab="startups" class="lockable">Startups</button>
     <button data-tab="unis" class="lockable">Universities</button>
     <button data-tab="analytics" class="lockable">Your analytics</button>
@@ -200,6 +204,30 @@
       <tbody></tbody>
     </table>
     <button id="more" class="hidden">Show more</button>
+  </div>
+</section>
+
+<!-- ============================ COMPANIES ============================ -->
+<section id="tab-companies" class="tab">
+  <div class="xco-head">
+    <div>
+      <h2>Companies</h2>
+      <p class="muted" id="co-stats"></p>
+    </div>
+    <button id="co-monitor-btn" class="hidden" title="Every employer site the portal reads, and how the last read went">Site monitor</button>
+  </div>
+  <div class="toolbar xco-tools">
+    <input id="co-q" type="search" placeholder="Search a company, role or city: Citadel, actuarial, quant, Boston…" aria-label="Search companies">
+    <label>Tier <select id="co-tier"><option value="">All</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select></label>
+    <label>Model <select id="co-m"><option value="">Any</option><option value="product">Product</option><option value="service">Service</option><option value="both">Product &amp; service</option></select></label>
+    <label>Sells to <select id="co-mk"><option value="">Anyone</option><option value="b2b">Businesses (B2B)</option><option value="b2c">Consumers (B2C)</option><option value="b2g">Government (B2G)</option></select></label>
+    <label class="check"><input type="checkbox" id="co-jobs"> Has open jobs here</label>
+    <label class="check" title="The portal reads this company's own job site every few hours"><input type="checkbox" id="co-live"> Site read by the portal</label>
+    <span id="co-count" class="muted"></span>
+  </div>
+  <div class="xco-layout">
+    <nav id="co-sectors" class="xco-rail" aria-label="Sectors"></nav>
+    <div id="companies-body" class="xco-body"></div>
   </div>
 </section>
 
@@ -443,6 +471,7 @@
 </dialog>
 <div id="fit-pop" class="fit-pop" role="dialog" aria-label="How well you match"></div>
 <div id="toast"></div>
+<script src="explore.js"></script>
 <script src="app.js"></script>
 <script src="me.js"></script>
 <script src="today.js"></script>

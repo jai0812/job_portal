@@ -46,7 +46,7 @@ from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import alerts, auth, citizen, classify, db, finance, geo, google_login, h1b, patterns, readme, refresh, startups, user_alerts
+from . import alerts, auth, citizen, classify, db, directory, finance, geo, google_login, h1b, patterns, readme, refresh, startups, user_alerts
 from .config import DATA_DIR, ROOT, env, load_more_companies, load_sources, load_universities, save_sources
 
 app = FastAPI(title="Job Portal", docs_url=None, redoc_url=None, openapi_url=None)
@@ -68,6 +68,7 @@ def me(request: Request) -> dict:
 # What a visitor who isn't signed in may use. Pages and their files (home, docs, the job list, the sign-in page) are
 # public; of the API only these. A guest's job list has no apply links (see _build_jobs).
 GUEST_API = {("GET", "/api/status"), ("GET", "/api/jobs"), ("GET", "/api/patterns"), ("GET", "/api/public/board"),
+             ("GET", "/api/directory"),
              ("GET", "/api/auth/options"), ("POST", "/api/login"), ("POST", "/api/signup")}
 CACHED = ("/fonts/", "/img/")  # fonts and documentation pictures don't change: let browsers keep them for a month
 HEADERS = {
@@ -95,7 +96,7 @@ def _is_https(request: Request) -> bool:
 
 # Only the admin may use these (everyone else gets the job tabs and their own Analytics). Checked on the server,
 # not just hidden in the page.
-ADMIN_PATHS = ("/api/alerts", "/api/sources", "/api/apify", "/api/users", "/api/handshake")
+ADMIN_PATHS = ("/api/alerts", "/api/sources", "/api/apify", "/api/users", "/api/handshake", "/api/directory/monitor")
 ADMIN_WRITES = {"/api/refresh", "/api/jobs", "/api/startups/refresh"}
 
 
@@ -824,7 +825,7 @@ def _enrich_iter(rows):
     def company_info(company: str):
         if company not in by_company:
             firm = finance.firm_for(company)
-            by_company[company] = (
+            by_company[company] = (directory.match(company, firm and firm["name"]),
                 next((short for short, rx in unis if rx.search(company)), None),
                 firm and {k: firm[k] for k in ("name", "segment", "segment_label")},
                 # USCIS FY2026 H-1B approvals: exact entity list for known finance firms, name match for everyone else
@@ -841,7 +842,9 @@ def _enrich_iter(rows):
         desc = r.pop("description", "") or ""
         r["has_description"] = bool(desc)
         r["immediate"] = classify.immediate(r.get("title", ""), desc)
-        uni, r["fin"], r["h1b_count"] = company_info(r["company"] or "")
+        dir_id, uni, r["fin"], r["h1b_count"] = company_info(r["company"] or "")
+        if dir_id:
+            r["dir"] = dir_id  # the company in the directory (config/directory), for the Companies / AI / Trading tabs
         if r.get("h1b") != "citizen" and citizen.citizen_only(r.get("title", ""), desc):
             r["h1b"] = "citizen"  # the posting's own words: citizenship / clearance required
         if cz := citizen.tags(r["company"] or ""):
@@ -877,7 +880,7 @@ _jobs_lock = threading.Lock()
 # Guests (not signed in) get their own copy of each list: no apply links, no H-1B / finance / source columns.
 GUEST_REGIONS = ("us", "india", "canada", "other")
 GUEST_FIELDS = ("id", "company", "title", "location", "posted_at", "posted_precision", "first_seen", "categories",
-                "level", "regions", "countries", "immediate", "top_company", "salary", "source_type")
+                "level", "regions", "countries", "immediate", "top_company", "salary", "source_type", "dir")
 BOARD_SIZE, BOARD_POOL = 60, 600  # jobs on the home page's board, picked from this many newest finds
 
 
@@ -1014,6 +1017,7 @@ def _build_jobs():
     name = lambda r, guest: f"jobs_cache_{r}{'_guest' if guest else ''}"
     out, first = {}, {}
     counts, companies, board, distinct, fresh = dict.fromkeys(REGIONS, 0), set(), [], 0, 0
+    per_company = {}  # {directory id: {region: jobs}}, for the Companies tab
     try:
         for r, guest in files:
             out[r, guest] = gzip.open(DATA_DIR / f"{name(r, guest)}.tmp", "wb", 5)
@@ -1036,6 +1040,10 @@ def _build_jobs():
             if row["source_type"] in ("handshake", "university", "manual"):
                 continue
             companies.add((row["company"] or "").lower())
+            if row.get("dir"):
+                tally = per_company.setdefault(row["dir"], {})
+                for r in regions:
+                    tally[r] = tally.get(r, 0) + 1
             distinct += 1  # each job once, even when it's listed in two countries
             fresh += (row["first_seen"] or 0) > now - 86400
             slim = json.dumps({k: row.get(k) for k in GUEST_FIELDS}, separators=(",", ":")).encode()
@@ -1057,6 +1065,7 @@ def _build_jobs():
     finally:
         for f in out.values():
             f.close()
+    directory.save_counts(per_company)
     public = {"jobs": _board(board), "stats": _public_stats(counts, companies, now, distinct, fresh)}
     tmp = DATA_DIR / "public_board.tmp"
     tmp.write_text(json.dumps(public, separators=(",", ":")))
@@ -1211,6 +1220,25 @@ def finance_firms():
             "firms": [{"name": f["name"], "segment": f["segment"], "segment_label": f["segment_label"],
                        "h1b_count": f["h1b_count"], "careers": f.get("careers", ""), "feed": bool(f.get("feeds")),
                        "log": log.get(f"Company: {f['name']}")} for f in cfg["firms"]]}
+
+
+@app.get("/api/directory")
+def company_directory(request: Request):
+    """The Companies tab: every company in config/directory by sector and tier, with its career links, open jobs per
+    list, and whether the portal reads its site. Open to guests (the read errors are the admin's only)."""
+    user = me(request)
+    data = json.dumps(directory.payload({l["source"]: l for l in db.fetch_log()}, bool(user and user["role"] == "admin")),
+                      separators=(",", ":")).encode()
+    if "gzip" in request.headers.get("accept-encoding", ""):  # ~600 KB of JSON, ~90 KB gzipped
+        return Response(gzip.compress(data, 6), media_type="application/json",
+                        headers={"Content-Encoding": "gzip", "Cache-Control": "no-store", "Vary": "Accept-Encoding"})
+    return Response(data, media_type="application/json", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/directory/monitor")
+def site_monitor():
+    """Admin's site monitor: every employer site the portal reads, its sector and how the last read went."""
+    return directory.monitor({l["source"]: l for l in db.fetch_log()})
 
 
 @app.get("/api/universities")

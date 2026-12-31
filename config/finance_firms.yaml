@@ -32,7 +32,7 @@ firms:
   - {name: JPMorgan Chase, segment: broad_banks, match: [JPMorgan, JP Morgan, J.P. Morgan, JPMorganChase, =Chase],
      uscis: [JPMORGAN CHASE], feeds: [{type: oracle, host: jpmc.fa.oraclecloud.com, site_number: CX_1001, site: CX_1001}],
      careers: https://careers.jpmorgan.com}
-  - {name: Bank of America, segment: broad_banks, match: [Bank of America, BofA, Merrill Lynch, Merrill],
+  - {name: Bank of America, segment: broad_banks, match: [Bank of America, BofA, Merrill Lynch, Merrill], exclude: [Skidmore],
      uscis: [BANK OF AMERICA, MERRILL LYNCH], feeds: [{type: workday, tenant: ghr, wd: wd1, site: Lateral-US}],
      careers: https://careers.bankofamerica.com}
   - {name: Citi, segment: broad_banks, match: [Citi, Citigroup, Citibank],
@@ -61,7 +61,8 @@ firms:
      uscis: [NAVY FEDERAL], feeds: [{type: oracle, host: fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com, site_number: nfcu, site: nfcu}], careers: https://www.navyfederal.org/about/careers.html}
   - {name: KeyBank, segment: broad_banks, match: [KeyBank, KeyCorp], uscis: [KEYBANK], careers: https://www.key.com/about/careers.html}
   - {name: Huntington Bank, segment: broad_banks, match: [Huntington National Bank, Huntington Bank, Huntington Bancshares], careers: https://www.huntington.com/careers}
-  - {name: Regions Bank, segment: broad_banks, match: [Regions Bank, Regions Financial], uscis: [REGIONS BANK], careers: https://careers.regions.com}
+  - {name: Regions Bank, segment: broad_banks, match: [Regions Bank, Regions Financial], uscis: [REGIONS BANK], roles: finance, every_hours: 3,
+     feeds: [{type: phenom, host: careers.regions.com}], careers: https://careers.regions.com}
   - {name: First Citizens Bank, segment: broad_banks, match: [First Citizens], uscis: [FIRST CITIZENS], careers: https://www.firstcitizens.com/careers}
 
   # ---------------- Global banks
@@ -76,7 +77,7 @@ firms:
      uscis: [MUFG], feeds: [{type: workday, tenant: mufgub, wd: wd3, site: MUFG-Careers}], careers: https://careers.mufgamericas.com}
   - {name: Mizuho, segment: global_banks, match: [Mizuho], exclude: [Mizuho Orthopedic], uscis: [MIZUHO SERVICES, MIZUHO SECURITIES, MIZUHO BANK], careers: https://www.mizuhogroup.com/americas/careers}
   - {name: Nomura, segment: global_banks, match: [Nomura], uscis: [NOMURA], careers: https://www.nomura.com/americas/careers}
-  - {name: RBC, segment: global_banks, match: [RBC, Royal Bank of Canada], uscis: [RBC CAPITAL MARKETS, ROYAL BANK OF CANADA], every_hours: 2, feeds: [{type: workday, tenant: rbc, wd: wd3, site: RBCGLOBAL1}], careers: https://jobs.rbc.com}
+  - {name: RBC, segment: global_banks, match: [RBC, Royal Bank of Canada], exclude: [RBC Bearings, RBC Lubron], uscis: [RBC CAPITAL MARKETS, ROYAL BANK OF CANADA], every_hours: 2, feeds: [{type: workday, tenant: rbc, wd: wd3, site: RBCGLOBAL1}], careers: https://jobs.rbc.com}
   - {name: TD, segment: global_banks, match: [TD Bank, TD Securities, Toronto-Dominion],
      uscis: [TD BANK, TD SECURITIES, TORONTO DOMINION], feeds: [{type: workday, tenant: td, wd: wd3, site: TD_Bank_Careers}], careers: https://jobs.td.com}
   - {name: BMO, segment: global_banks, match: [BMO, Bank of Montreal],
@@ -102,13 +103,13 @@ firms:
      uscis: [RAYMOND JAMES], feeds: [{type: workday, tenant: raymondjames, wd: wd1, site: RaymondJamesCareers}], careers: https://www.raymondjames.com/careers}
 
   # ---------------- Asset managers
-  - {name: BlackRock, segment: asset_managers, match: [BlackRock],
+  - {name: BlackRock, segment: asset_managers, match: [BlackRock], exclude: [Neurotech],
      uscis: [BLACKROCK], feeds: [{type: workday, tenant: blackrock, wd: wd1, site: BlackRock_Professional}], careers: https://careers.blackrock.com}
   - {name: Vanguard, segment: asset_managers, match: [=Vanguard, Vanguard Group, The Vanguard Group],
      uscis: [THE VANGUARD GROUP], feeds: [{type: workday, tenant: vanguard, wd: wd5, site: vanguard_external}], careers: https://www.vanguardjobs.com}
   - {name: Fidelity Investments, segment: asset_managers, match: [Fidelity Investments, =Fidelity, =FMR],
      uscis: [FIDELITY INVESTMENTS, FMR, FIDELITY TECHNOLOGY GROUP, FIDELITY BROKERAGE SERVICES, FIDELITY WORKPLACE INVESTING, FIDELITY MANAGEMENT], feeds: [{type: workday, tenant: fmr, wd: wd1, site: FidelityCareers}], careers: https://jobs.fidelity.com}
-  - {name: State Street, segment: asset_managers, match: [State Street],
+  - {name: State Street, segment: asset_managers, match: [State Street], exclude: [West State Street],
      uscis: [STATE STREET], feeds: [{type: workday, tenant: statestreet, wd: wd1, site: Global}], careers: https://careers.statestreet.com}
   - {name: Capital Group, segment: asset_managers, match: [=Capital Group, Capital Group Companies, American Funds],
      uscis: [CAPITAL GROUP COMPANIES, CAPITAL RESEARCH AND MANAGEMENT], feeds: [{type: workday, tenant: capgroup, wd: wd1, site: capitalgroupcareers}],
@@ -123,10 +124,10 @@ firms:
      uscis: [PACIFIC INVESTMENT MANAGEMENT], feeds: [{type: workday, tenant: pimco, wd: wd1, site: pimco-careers}], careers: https://www.pimco.com/careers}
   - {name: Northern Trust, segment: asset_managers, match: [Northern Trust],
      uscis: [NORTHERN TRUST, THE NORTHERN TRUST], feeds: [{type: workday, tenant: ntrs, wd: wd1, site: northerntrust}], careers: https://careers.northerntrust.com}
-  - {name: Charles Schwab, segment: asset_managers, match: [Charles Schwab, Schwab], uscis: [CHARLES SCHWAB], careers: https://www.schwabjobs.com}
+  - {name: Charles Schwab, segment: asset_managers, match: [Charles Schwab, Schwab], exclude: [Les Schwab], uscis: [CHARLES SCHWAB], careers: https://www.schwabjobs.com}
 
   # ---------------- Private markets
-  - {name: Blackstone, segment: private_markets, match: [Blackstone],
+  - {name: Blackstone, segment: private_markets, match: [Blackstone], exclude: [Blackstone Medical, Blackstone Talent],
      uscis: [BLACKSTONE], feeds: [{type: workday, tenant: blackstone, wd: wd1, site: Blackstone_Careers}, {type: workday, tenant: blackstone, wd: wd1, site: Blackstone_Campus_Careers}],
      careers: https://www.blackstone.com/careers}
   - {name: KKR, segment: private_markets, match: [KKR], uscis: [KKR], careers: https://www.kkr.com/careers}
@@ -138,7 +139,8 @@ firms:
      uscis: [BROOKFIELD ASSET MANAGEMENT], feeds: [{type: workday, tenant: brookfield, wd: wd5, site: brookfield}], careers: https://www.brookfield.com/careers}
   - {name: Ares Management, segment: private_markets, match: [Ares Management, Ares Capital],
      uscis: [ARES OPERATIONS, ARES MANAGEMENT], feeds: [{type: workday, tenant: aresmgmt, wd: wd1, site: External}], careers: https://www.aresmgmt.com/careers}
-  - {name: TPG, segment: private_markets, match: [TPG], exclude: [TPG Telecom], uscis: [TPG GLOBAL], careers: https://www.tpg.com/careers}
+  - {name: TPG, segment: private_markets, match: [TPG], exclude: [TPG Telecom], uscis: [TPG GLOBAL], every_hours: 2,
+     feeds: [{type: greenhouse, board: tpgcareers}], careers: https://www.tpg.com/careers}
   - {name: Bain Capital, segment: private_markets, match: [Bain Capital], uscis: [BAIN CAPITAL], careers: https://www.baincapital.com/careers}
 
   # ---------------- Hedge funds / quant
@@ -147,11 +149,13 @@ firms:
   - {name: Two Sigma, segment: hedge_quant, match: [Two Sigma], uscis: [TWO SIGMA], careers: https://www.twosigma.com/careers}
   - {name: D. E. Shaw, segment: hedge_quant, match: [D. E. Shaw, D.E. Shaw, DE Shaw], uscis: [D E SHAW], careers: https://www.deshaw.com/careers}
   - {name: Renaissance Technologies, segment: hedge_quant, match: [Renaissance Technologies], uscis: [RENAISSANCE TECHNOLOGIES], careers: https://www.rentec.com}
-  - {name: Millennium, segment: hedge_quant, match: [Millennium Management, Millennium Partners], uscis: [MILLENNIUM MANAGEMENT], careers: https://www.mlp.com/careers}
+  - {name: Millennium, segment: hedge_quant, match: [Millennium Management, Millennium Partners], uscis: [MILLENNIUM MANAGEMENT], every_hours: 2,
+     feeds: [{type: eightfold, host: mlp.eightfold.ai, domain: mlp.com}], careers: https://www.mlp.com/careers}
   - {name: Point72, segment: hedge_quant, match: [Point72], uscis: [POINT72], feeds: [{type: greenhouse, board: point72}], careers: https://careers.point72.com}
   - {name: Bridgewater, segment: hedge_quant, match: [Bridgewater Associates, Bridgewater], exclude: [Bridgewater College],
      uscis: [BRIDGEWATER ASSOCIATES], feeds: [{type: greenhouse, board: bridgewater89}], careers: https://www.bridgewater.com/working-at-bridgewater}
-  - {name: AQR, segment: hedge_quant, match: [AQR], uscis: [AQR CAPITAL], careers: https://careers.aqr.com}
+  - {name: AQR, segment: hedge_quant, match: [AQR], uscis: [AQR CAPITAL], every_hours: 2,
+     feeds: [{type: greenhouse, board: aqr}], careers: https://careers.aqr.com}
   - {name: Balyasny, segment: hedge_quant, match: [Balyasny], uscis: [BALYASNY], careers: https://www.bamfunds.com/careers}
   - {name: Man Group, segment: hedge_quant, match: [Man Group], uscis: [MAN INVESTMENTS], feeds: [{type: greenhouse, board: mangroup}], careers: https://www.man.com/careers}
 
@@ -163,7 +167,7 @@ firms:
   - {name: Optiver, segment: market_makers, match: [Optiver], uscis: [OPTIVER], feeds: [{type: greenhouse, board: optiverus}], careers: https://optiver.com/working-at-optiver}
   - {name: IMC Trading, segment: market_makers, match: [IMC Trading, IMC Financial Markets, =IMC],
      uscis: [IMC AMERICAS], feeds: [{type: greenhouse, board: imc}], careers: https://www.imc.com/careers}
-  - {name: Susquehanna (SIG), segment: market_makers, match: [Susquehanna International, Susquehanna, SIG], exclude: [Susquehanna Health, Susquehanna Physician, Susquehanna Bank],
+  - {name: Susquehanna (SIG), segment: market_makers, match: [Susquehanna International, Susquehanna, SIG], exclude: [Susquehanna Health, Susquehanna Physician, Susquehanna Bank, SIG SAUER, Sig Sauer],
      uscis: [SUSQUEHANNA INTERNATIONAL], careers: https://careers.sig.com}
   - {name: Jump Trading, segment: market_makers, match: [Jump Trading], uscis: [JUMP OPERATIONS, JUMP TRADING], feeds: [{type: greenhouse, board: jumptrading}], careers: https://www.jumptrading.com/careers}
   - {name: DRW, segment: market_makers, match: [DRW], uscis: [DRW], feeds: [{type: greenhouse, board: drweng}], careers: https://drw.com/work-at-drw}
@@ -176,9 +180,9 @@ firms:
   - {name: Clear Street, segment: market_makers, match: [Clear Street], uscis: [CLEAR STREET], feeds: [{type: greenhouse, board: clearstreet}], careers: https://clearstreet.io/careers}
 
   # ---------------- Exchanges & market infrastructure
-  - {name: ICE / NYSE, segment: exchanges, match: [Intercontinental Exchange, NYSE, ICE], exclude: [ICE Mortgage],
+  - {name: ICE / NYSE, segment: exchanges, match: [Intercontinental Exchange, NYSE, ICE], exclude: [ICE Mortgage, "NYSE:", "NYSE :"],
      uscis: [INTERCONTINENTAL EXCHANGE, NEW YORK STOCK EXCHANGE], careers: https://careers.ice.com}
-  - {name: Nasdaq, segment: exchanges, match: [Nasdaq], uscis: [NASDAQ], feeds: [{type: workday, tenant: nasdaq, wd: wd1, site: Global_External_Site}], careers: https://www.nasdaq.com/about/careers}
+  - {name: Nasdaq, segment: exchanges, match: [Nasdaq], exclude: ["NASDAQ:", "Nasdaq :"], uscis: [NASDAQ], feeds: [{type: workday, tenant: nasdaq, wd: wd1, site: Global_External_Site}], careers: https://www.nasdaq.com/about/careers}
   - {name: CME Group, segment: exchanges, match: [CME Group, Chicago Mercantile Exchange],
      uscis: [CHICAGO MERCANTILE, CME GROUP], feeds: [{type: workday, tenant: cmegroup, wd: wd1, site: cme_careers}], careers: https://www.cmegroup.com/careers.html}
   - {name: Cboe, segment: exchanges, match: [Cboe], uscis: [CBOE], feeds: [{type: workday, tenant: cboe, wd: wd1, site: External_Career_CBOE}], careers: https://www.cboe.com/about/careers}

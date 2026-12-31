@@ -1,0 +1,113 @@
+# Consumer, retail & brands, and media, entertainment & gaming, best first inside each sub-segment
+# (fields: see _sectors.yaml).
+blocks:
+  - sector: consumer
+    companies:
+      # ---------------- Retail & restaurants
+      - {n: Walmart, t: 1, s: retail, hq: Bentonville AR, a: [Walmart Global Tech, Walmart Canada, Sam's Club], also: {"software.marketplaces": {t: 2, r: "Software Engineer, Data Scientist (Walmart Global Tech)"}}, c: [https://careers.walmart.com]}
+      - {n: Costco, t: 1, s: retail, hq: Issaquah WA, a: [Costco Wholesale], c: [https://www.costco.com/jobs.html]}
+      - {n: Target, t: 1, s: retail, hq: Minneapolis, c: [https://corporate.target.com/careers]}
+      - {n: The Home Depot, t: 1, s: retail, hq: Atlanta, a: [Home Depot], c: [https://careers.homedepot.com]}
+      - {n: Lowe's, t: 2, s: retail, hq: Mooresville NC, a: [Lowes], c: [https://talent.lowes.com]}
+      - {n: Kroger, t: 2, s: retail, hq: Cincinnati, c: [https://www.krogerfamilycareers.com]}
+      - {n: Best Buy, t: 2, s: retail, hq: Richfield MN, c: [https://jobs.bestbuy.com]}
+      - {n: Starbucks, t: 2, s: retail, hq: Seattle, c: [https://careers.starbucks.com]}
+      - {n: McDonald's, t: 2, s: retail, hq: Chicago, a: [McDonalds], c: [https://careers.mcdonalds.com]}
+      - {n: Sephora, t: 3, s: retail, hq: San Francisco / Paris, c: [https://jobs.sephora.com]}
+      - {n: Ulta Beauty, t: 3, s: retail, hq: Bolingbrook IL, a: [Ulta], c: [https://careers.ulta.com]}
+      - {n: TJX, t: 3, s: retail, hq: Framingham MA, a: [TJX Companies, TJ Maxx], c: [https://jobs.tjx.com]}
+      - {n: Nordstrom, t: 3, s: retail, hq: Seattle, c: [https://careers.nordstrom.com]}
+      - {n: Macy's, t: 3, s: retail, hq: New York, c: [https://www.macysjobs.com]}
+      - {n: Chipotle, t: 3, s: retail, hq: Newport Beach, a: [Chipotle Mexican Grill], c: [https://jobs.chipotle.com]}
+      - {n: Albertsons, t: 3, s: retail, hq: Boise, c: [https://www.albertsonscompanies.com/careers/]}
+      - {n: Dollar General, t: 3, s: retail, hq: Goodlettsville TN, c: [https://careers.dollargeneral.com]}
+      - {n: IKEA, t: 3, s: retail, hq: Delft / Conshohocken PA, c: [https://www.ikea.com/us/en/this-is-ikea/work-with-us/]}
+      - {n: 7-Eleven, t: 3, s: retail, hq: Irving TX, c: [https://careers.7-eleven.com]}
+      - {n: Loblaw, t: 3, s: retail, hq: Brampton ON, a: [Loblaw Companies], c: [https://careers.loblaw.ca]}
+      - {n: Canadian Tire, t: 3, s: retail, hq: Toronto, c: [https://corp.canadiantire.ca/English/careers/default.aspx]}
+      # ---------------- Consumer goods, food & fashion
+      - {n: Procter & Gamble, t: 1, s: cpg, hq: Cincinnati, a: [P&G, Procter and Gamble], c: [https://www.pgcareers.com]}
+      - {n: PepsiCo, t: 1, s: cpg, hq: Purchase NY, a: [Pepsi], c: [https://www.pepsicojobs.com]}
+      - {n: Coca-Cola, t: 1, s: cpg, hq: Atlanta, a: [The Coca-Cola Company, Coca Cola], c: [https://careers.coca-colacompany.com]}
+      - {n: Unilever, t: 1, s: cpg, hq: London, c: [https://careers.unilever.com]}
+      - {n: Nestlé, t: 1, s: cpg, hq: Vevey, a: [Nestle], c: [https://www.nestle.com/jobs]}
+      - {n: L'Oréal, t: 1, s: cpg, hq: Paris, a: [L'Oreal, Loreal], c: [https://careers.loreal.com]}
+      - {n: Nike, t: 1, s: cpg, hq: Beaverton OR, c: [https://careers.nike.com]}
+      - {n: LVMH, t: 1, s: cpg, hq: Paris, a: [Louis Vuitton, Moët Hennessy], c: [https://www.lvmh.com/join-us]}
+      - {n: Mars, t: 1, s: cpg, hq: McLean VA, a: [Mars Inc, Mars Wrigley], c: [https://careers.mars.com]}
+      - {n: Colgate-Palmolive, t: 2, s: cpg, hq: New York, a: [Colgate], c: [https://jobs.colgate.com]}
+      - {n: Mondelez, t: 2, s: cpg, hq: Chicago, a: [Mondelez International], c: [https://www.mondelezinternational.com/careers/]}
+      - {n: Kraft Heinz, t: 2, s: cpg, hq: Chicago / Pittsburgh, c: [https://careers.kraftheinz.com]}
+      - {n: General Mills, t: 2, s: cpg, hq: Minneapolis, c: [https://careers.generalmills.com]}
+      - {n: Estée Lauder, t: 2, s: cpg, hq: New York, a: [Estee Lauder, The Estée Lauder Companies], c: [https://careers.elcompanies.com]}
+      - {n: Kimberly-Clark, t: 2, s: cpg, hq: Irving TX, c: [https://careers.kimberly-clark.com]}
+      - {n: Anheuser-Busch InBev, t: 2, s: cpg, hq: Leuven / New York, a: [AB InBev, Anheuser-Busch], c: [https://www.ab-inbev.com/careers/]}
+      - {n: Diageo, t: 2, s: cpg, hq: London, c: [https://www.diageo.com/en/careers]}
+      - {n: Adidas, t: 2, s: cpg, hq: Herzogenaurach, c: [https://careers.adidas-group.com]}
+      - {n: Lululemon, t: 2, s: cpg, hq: Vancouver, a: [lululemon athletica], c: [https://careers.lululemon.com]}
+      - {n: Hershey, t: 3, s: cpg, hq: Hershey PA, a: [The Hershey Company], c: [https://careers.thehersheycompany.com]}
+      - {n: Clorox, t: 3, s: cpg, hq: Oakland, c: [https://www.thecloroxcompany.com/careers/]}
+      - {n: Tyson Foods, t: 3, s: cpg, hq: Springdale AR, a: [Tyson], c: [https://www.tysonfoods.com/careers]}
+      - {n: Levi Strauss & Co, t: 3, s: cpg, hq: San Francisco, a: [Levi's, Levi Strauss], c: [https://www.levistrauss.com/work-with-us/]}
+      - {n: Under Armour, t: 3, s: cpg, hq: Baltimore, c: [https://careers.underarmour.com]}
+      - {n: Red Bull, t: 3, s: cpg, hq: Fuschl am See, c: [https://jobs.redbull.com]}
+      - {n: Haleon, t: 3, s: cpg, hq: Weybridge, c: [https://careers.haleon.com]}
+      - {n: Aritzia, t: 3, s: cpg, hq: Vancouver, c: [https://www.aritzia.com/us/en/careers]}
+
+  - sector: media
+    companies:
+      # ---------------- Streaming, studios & TV
+      - {n: Disney, t: 1, s: streaming, hq: Burbank, a: [The Walt Disney Company, Walt Disney, ESPN, Hulu], c: [https://jobs.disneycareers.com]}
+      - {n: Warner Bros. Discovery, t: 2, s: streaming, hq: New York, a: [Warner Bros, HBO], c: [https://careers.wbd.com]}
+      - {n: NBCUniversal, t: 2, s: streaming, hq: New York, a: [NBCU, Peacock], c: [https://www.nbcunicareers.com]}
+      - {n: Comcast, t: 2, s: streaming, hq: Philadelphia, also: {"industrial.telecom": {t: 1, r: "Software Engineer, Network Engineer, Finance Analyst"}}, c: [https://jobs.comcast.com]}
+      - {n: Paramount, t: 3, s: streaming, hq: New York, a: [Paramount Global, Paramount Skydance], c: [https://careers.paramount.com]}
+      - {n: Fox, t: 3, s: streaming, hq: New York, a: [Fox Corporation], c: [https://www.foxcareers.com]}
+      - {n: Roku, t: 3, s: streaming, hq: San Jose, c: [https://www.weareroku.com/jobs]}
+      - {n: A24, t: 3, s: streaming, hq: New York, c: [https://a24films.com/jobs]}
+      # ---------------- Gaming
+      - {n: Riot Games, t: 1, s: gaming, hq: Los Angeles, a: [Riot], c: [https://www.riotgames.com/en/work-with-us]}
+      - {n: Epic Games, t: 1, s: gaming, hq: Cary NC, c: [https://www.epicgames.com/site/en-US/careers]}
+      - {n: Roblox, t: 1, s: gaming, hq: San Mateo, c: [https://careers.roblox.com]}
+      - {n: Valve, t: 2, s: gaming, hq: Bellevue WA, c: [https://www.valvesoftware.com/en/jobs]}
+      - {n: Nintendo, t: 2, s: gaming, hq: Kyoto / Redmond, a: [Nintendo of America], c: [https://careers.nintendo.com]}
+      - {n: Electronic Arts, t: 2, s: gaming, hq: Redwood City, a: [EA], c: [https://www.ea.com/careers]}
+      - {n: Activision Blizzard, t: 2, s: gaming, hq: Santa Monica, a: [Blizzard Entertainment, Activision], note: "Part of Microsoft Gaming.", c: [https://careers.activisionblizzard.com]}
+      - {n: Take-Two Interactive, t: 2, s: gaming, hq: New York, a: [Take-Two, Rockstar Games, 2K], c: [https://careers.take2games.com]}
+      - {n: Unity, t: 3, s: gaming, hq: San Francisco, a: [Unity Technologies], c: [https://careers.unity.com]}
+      - {n: Ubisoft, t: 3, s: gaming, hq: Paris / Montreal, c: [https://www.ubisoft.com/en-us/company/careers]}
+      - {n: Bungie, t: 3, s: gaming, hq: Bellevue WA, c: [https://careers.bungie.com]}
+      - {n: Niantic, t: 3, s: gaming, hq: San Francisco, c: [https://nianticlabs.com/careers]}
+      - {n: Supercell, t: 3, s: gaming, hq: Helsinki, c: [https://supercell.com/en/careers/]}
+      - {n: Scopely, t: 3, s: gaming, hq: Culver City, c: [https://scopely.com/careers]}
+      - {n: Twitch, t: 3, s: gaming, hq: San Francisco, note: "Part of Amazon.", c: [https://www.twitch.tv/jobs/]}
+      # ---------------- Music, audio & live events
+      - {n: Spotify, t: 1, s: music, hq: Stockholm / New York, c: [https://www.lifeatspotify.com/jobs]}
+      - {n: Universal Music Group, t: 2, s: music, hq: Hilversum / Santa Monica, a: [UMG], c: [https://www.universalmusic.com/careers/]}
+      - {n: Sony Music, t: 2, s: music, hq: New York, a: [Sony Music Entertainment], c: [https://www.sonymusic.com/careers/]}
+      - {n: Warner Music Group, t: 2, s: music, hq: New York, c: [https://www.wmg.com/careers]}
+      - {n: Live Nation, t: 2, s: music, hq: Beverly Hills, a: [Live Nation Entertainment, Ticketmaster], c: [https://www.livenationentertainment.com/careers/]}
+      - {n: SiriusXM, t: 3, s: music, hq: New York, a: [Sirius XM, Pandora], c: [https://careers.siriusxm.com]}
+      - {n: SoundCloud, t: 3, s: music, hq: Berlin, c: [https://careers.soundcloud.com]}
+      - {n: Pocket FM, t: 3, s: music, hq: Bengaluru, c: [https://www.pocketfm.com/careers]}
+      # ---------------- News, publishing & information
+      - {n: The New York Times, t: 1, s: news, hq: New York, a: [New York Times, NYT], c: [https://www.nytco.com/careers/]}
+      - {n: Thomson Reuters, t: 1, s: news, hq: Toronto, a: [Reuters], also: {"findata.data": {t: 2, r: "Data Analyst, Software Engineer"}}, c: [https://careers.thomsonreuters.com]}
+      - {n: Dow Jones, t: 2, s: news, hq: New York, a: [The Wall Street Journal, WSJ, News Corp], c: [https://dowjones.jobs]}
+      - {n: RELX, t: 2, s: news, hq: London, a: [LexisNexis, Elsevier, LexisNexis Risk Solutions], c: [https://www.relx.com/careers]}
+      - {n: The Washington Post, t: 3, s: news, hq: Washington DC, a: [Washington Post], c: [https://www.washingtonpost.com/careers/]}
+      - {n: Condé Nast, t: 3, s: news, hq: New York, a: [Conde Nast], c: [https://www.condenast.com/careers]}
+      - {n: Hearst, t: 3, s: news, hq: New York, c: [https://www.hearst.com/careers]}
+      - {n: Axios, t: 3, s: news, hq: Arlington VA, c: [https://www.axios.com/careers]}
+      - {n: Penguin Random House, t: 3, s: news, hq: New York, c: [https://careers.penguinrandomhouse.com]}
+      - {n: Wattpad, t: 3, s: news, hq: Toronto, c: [https://www.wattpad.com/jobs]}
+      # ---------------- Sports, betting & fan businesses
+      - {n: NBA, t: 1, s: sports, hq: New York, a: [National Basketball Association], c: [https://careers.nba.com]}
+      - {n: NFL, t: 1, s: sports, hq: New York, a: [National Football League], c: [https://www.nfl.com/careers/]}
+      - {n: MLB, t: 2, s: sports, hq: New York, a: [Major League Baseball], c: [https://www.mlb.com/careers]}
+      - {n: DraftKings, t: 2, s: sports, hq: Boston, also: {"trading.mm": {t: 3, r: "Sports Trading Analyst, Quant Analyst"}}, c: [https://careers.draftkings.com]}
+      - {n: FanDuel, t: 2, s: sports, hq: New York, also: {"trading.mm": {t: 3, r: "Trading Analyst, Pricing / Quant Analyst"}}, c: [https://www.fanduel.careers]}
+      - {n: Fanatics, t: 2, s: sports, hq: Jacksonville / New York, c: [https://www.fanaticsinc.com/careers]}
+      - {n: TKO Group, t: 3, s: sports, hq: New York, a: [TKO, WWE, UFC], c: [https://www.tkogrp.com/]}
+      - {n: NHL, t: 3, s: sports, hq: New York, a: [National Hockey League], c: [https://www.nhl.com/info/careers]}
+      - {n: Maple Leaf Sports & Entertainment, t: 3, s: sports, hq: Toronto, a: [MLSE], c: [https://www.mlse.com/careers]}

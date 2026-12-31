@@ -785,3 +785,73 @@ button.primary, a.btn.primary { background: var(--chip-on); color: var(--chip-on
 
 /* Playfair Display defaults to old-style figures; headings use lining figures (kept last: the font shorthand resets it). */
 h1, h2, h3, .appbar .brand, .td-hello h1, .sec-h h2, .panel h3, .rv-co, .rv-title, .rv-empty b { font-variant-numeric: lining-nums; }
+
+/* ===== Explore views (Business & Finance, Trading firms, AI companies) and the Companies tab ===== */
+.xhead h2 { font-family: var(--display); font-weight: 700; font-size: 26px; margin: 0 0 4px; letter-spacing: -.01em; }
+.xhead > p { margin: 0 0 12px; max-width: 920px; }
+.xrow { display: grid; grid-template-columns: 82px 1fr; gap: 10px; align-items: start; margin: 7px 0; }
+.xlabel { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding-top: 6px; font-weight: 600; }
+#region-head .xrow .chips { margin: 0; }
+.xhint { font-size: 13px; margin: 10px 0 4px; }
+.xco-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 9px 12px; margin: 0 0 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+.tag.xt { font-variant-numeric: lining-nums; }
+.tag.xt.t1 { background: var(--chip-on); color: var(--chip-on-ink); }
+.tag.xt.t2 { background: var(--mark); color: var(--ink); }
+.tag.xt.t3 { background: var(--chip); color: var(--muted); }
+
+.xco-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin: 4px 0 10px; }
+.xco-head h2 { font-family: var(--display); font-size: 30px; margin: 0; letter-spacing: -.015em; }
+.xco-head p { margin: 2px 0 0; }
+.xco-tools { flex-wrap: wrap; gap: 10px; }
+.xco-tools #co-q { flex: 1 1 320px; min-width: 240px; }
+.xco-tools label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.xco-layout { display: grid; grid-template-columns: 236px 1fr; gap: 24px; align-items: start; margin-top: 8px; }
+.xco-rail { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 2px; max-height: calc(100vh - 90px); overflow: auto; }
+.xco-rail button { display: flex; justify-content: space-between; gap: 8px; border: 0; background: none; text-align: left; padding: 6px 10px; border-radius: 7px; color: var(--ink); font-size: 13px; white-space: normal; }
+.xco-rail button small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.xco-rail button:hover { background: var(--chip); }
+.xco-rail button.on { background: var(--chip-on); color: var(--chip-on-ink); }
+.xco-rail button.on small { color: inherit; opacity: .75; }
+.xsec { margin: 0 0 34px; }
+.xsec > header { border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 14px; }
+.xsec h3 { font-family: var(--display); font-size: 24px; margin: 0; letter-spacing: -.01em; }
+.xsec header p { margin: 2px 0 0; font-size: 13px; }
+.xsub { margin: 0 0 22px; }
+.xsub h4 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: var(--accent); }
+.xsub h4 small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.xdefault { font-size: 12px; margin: 2px 0 6px; }
+.xlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.xco { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 10px 4px 10px 0; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
+.xco.t1 { border-left-color: var(--chip-on); }
+.xco.t2 { border-left-color: var(--mark); }
+.xrank { font-family: var(--display); font-size: 22px; line-height: 1.1; text-align: right; color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
+.xco.t1 .xrank { color: var(--ink); font-weight: 700; }
+.xname { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.xname b { font-size: 15px; }
+.xhq { font-size: 12px; }
+.xroles, .xnote, .xalso { font-size: 13px; margin-top: 2px; }
+.xalso { color: var(--muted); }
+.xalso b { color: var(--ink); font-weight: 600; }
+.xfoot { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 5px; font-size: 12px; }
+.xlinks { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.xlinks a { padding: 1px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); }
+.xlinks a.board { border-style: dashed; }
+.xjobs .link-btn { font-size: 12px; font-weight: 600; color: var(--good); }
+.xfeed { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); }
+.xfeed i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.xfeed.good { color: var(--good); } .xfeed.bad { color: var(--bad); } .xfeed.warn { color: var(--warn); }
+.xmore { margin-top: 6px; }
+.xmon-chips { margin: 0 0 10px; }
+.xmon td { vertical-align: top; }
+.xmon .xerr { max-width: 340px; font-size: 12px; }
+@media (max-width: 860px) {
+  .xco-layout { grid-template-columns: 1fr; }
+  .xco-rail { position: static; flex-direction: row; flex-wrap: wrap; max-height: none; }
+  .xco-rail button { background: var(--chip); border-radius: 99px; padding: 4px 11px; }
+  .xrow { grid-template-columns: 1fr; gap: 2px; }
+  .xlabel { padding-top: 0; }
+  .xco { grid-template-columns: 30px 1fr; }
+  .xrank { font-size: 17px; }
+}
+.xco-layout.mon { grid-template-columns: 1fr; }
+.xco-layout.mon .xco-rail { display: none; }

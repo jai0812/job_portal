@@ -109,7 +109,7 @@
       <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>Feature</th><th>Guest</th><th>Free account</th></tr></thead>
         <tbody>
-          <tr><td>Job tabs: US, Top companies, India, Canada, Canada HR, Other countries</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><td>Job tabs: US, Business &amp; Finance, Trading firms, AI companies, Top companies, India, Canada, Canada HR, Other countries, and the Companies directory</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
           <tr><td>Filters: field, level, posted within, city, immediate start, search</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
           <tr><td>When top companies usually post</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
           <tr><td>Apply links to the employer's posting</td><td class="no">—</td><td class="yes">Yes</td></tr>
@@ -208,6 +208,36 @@
       <h3 id="tab-us">🇺🇸 Jobs (United States)</h3>
       <p>Every US posting, newest first: software, data and machine learning, finance and banking, IT support and more. This
         is where the H-1B column, finance-firm filters and cap-exempt filter matter most.</p>
+
+      <h3 id="tab-biz">💼 Business &amp; Finance</h3>
+      <p>For economics, business, BBA and MBA students. The US list, picked by job title into tracks: investment banking,
+        sales &amp; trading, equity research, asset &amp; wealth management, private equity &amp; venture, corporate finance
+        &amp; FP&amp;A, accounting &amp; tax, consulting &amp; strategy, risk &amp; compliance, business operations, economics
+        &amp; policy, product, marketing, sales and rotational programs. Then pick a stage (internship, MBA, analyst &amp; new
+        grad, experienced) and a kind of firm (investment banks, banks, asset managers, PE, trading firms, consulting, data
+        &amp; exchanges, insurers, fintech, or in-house roles at any company). Engineering titles are left out.</p>
+
+      <h3 id="tab-trading">📈 Trading firms</h3>
+      <p>Jobs at market makers and prop shops (Jane Street, Citadel Securities, HRT, Jump, Optiver, IMC, SIG…), quant and
+        multi-strategy funds, crypto and commodity traders. Filter by kind of firm, tier, role (quant trader, quant
+        researcher, software &amp; quant dev, FPGA &amp; hardware, trading ops) or firm. These firms keep roles open for months,
+        so every role still on their own site is listed, not only the last 30 days. Banks show here only for trading roles.</p>
+
+      <h3 id="tab-ai">🤖 AI companies</h3>
+      <p>Jobs at AI companies, grouped by field: frontier labs, chips &amp; AI cloud, coding tools, agents, enterprise AI, AI
+        data &amp; safety, and AI in health, finance &amp; legal, robotics, voice &amp; video and defense. Each company has a
+        tier inside its field (1 = the leaders: OpenAI, Anthropic, Google DeepMind…). Big tech shows here only for its AI roles.</p>
+
+      <h3 id="tab-companies">🏢 Companies</h3>
+      <p>A directory of 1,200+ companies in 17 sectors (AI, trading, investment banks, asset managers, PE &amp; VC, banks,
+        fintech, financial data, insurance, consulting, software, hardware, health, consumer, media &amp; gaming, industrial,
+        public sector), best first inside each field. Each company shows its tier, headquarters, whether it sells a product or
+        a service and to whom (B2B, B2C, government), the roles students usually apply for, every career site link, how many
+        of its jobs are in the portal right now (click to see them) and whether the portal reads its site itself. A company
+        that works in two sectors is listed in both, with the roles for each. Search by name, short name (HRT, MBB), role
+        (actuarial, quant) or city.</p>
+      <p>Tiers are an editorial call that weighs reputation, selectivity, pay, growth and hype. They live in
+        <code>config/directory/</code> and anyone can suggest a change.</p>
 
       <h3 id="tab-top">⭐ Top companies</h3>
       <p>FAANG / MAANG, big tech, the main AI labs and the largest banks and trading firms. Their career sites are checked
@@ -360,9 +390,12 @@
         hour, with a full pass through every search every 6 hours, keeping to the 5 seconds between requests the site asks
         for.</p>
       <h3>What isn't read</h3>
-      <p>A few sites refuse automated requests (some defense contractors and a regional hiring system used in India). The
-        portal respects that and doesn't try to get around it; those employers' jobs still appear when a job list carries
-        them.</p>
+      <p>Some sites refuse automated requests: Citadel, Bloomberg and UBS answer "forbidden". The portal respects that and
+        doesn't try to get around it. Workday sites answer with a security check ("Enable JavaScript and cookies") when
+        they get more requests than they like. The portal then leaves that one site alone for 6 hours (longer if it keeps
+        refusing, up to 3 days), reads the other Workday sites as usual, and pages through each site slowly. Those
+        employers' jobs still appear when a job list carries them, and the Companies tab links straight to their career
+        sites.</p>
     </section>
 
     <!-- ================================================================ schedule -->

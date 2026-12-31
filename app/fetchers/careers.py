@@ -147,8 +147,53 @@ def _workday_refused() -> None:
                         f"{datetime.fromtimestamp(until).strftime('%b %d %H:%M')}")
 
 
+class WorkdayBlocked(Exception):
+    """This one Workday site answered with its "Security Check" page (429, Cloudflare): it wants fewer requests from
+    us. Only that site is affected (the others keep answering), so the portal backs off from it alone and keeps
+    reading the rest. It never tries to get past the check."""
+
+
+# Sites that asked us to slow down, {"tenant/site": {"until": unix, "n": times in a row}}: left alone for 6 hours,
+# then 12, 24, up to 3 days while they keep refusing; forgotten as soon as a read works again.
+_WORKDAY_BLOCKED = DATA_DIR / "workday_blocked.json"
+_BACKOFF_HOURS = (6, 12, 24, 48, 72)
+
+
+def workday_blocked_until(key: str) -> float:
+    v = _read_json(_WORKDAY_BLOCKED).get(key)
+    return (v.get("until", 0) if isinstance(v, dict) else v or 0) if v else 0
+# When each Workday site was last read in full, {"tenant/site": {"ok": unix, "hr": unix}}: later visits only read
+# postings newer than that (plus 2 days of slack), which cuts the requests per refresh by about ten times.
+_WORKDAY_SEEN = DATA_DIR / "workday_seen.json"
+_WORKDAY_FILE_LOCK = threading.Lock()
+
+
+def _read_json(path) -> dict:
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _update_json(path, key: str, value) -> None:
+    with _WORKDAY_FILE_LOCK:
+        d = _read_json(path)
+        if value is None:
+            d.pop(key, None)
+        else:
+            d[key] = value
+        path.write_text(json.dumps(d))
+
+
+def _security_check(r: httpx.Response) -> bool:
+    return r.status_code in (403, 429) and "Security Check" in r.text[:100000]  # after a long <style> block
+
+
 def _workday_post(c: httpx.Client, api: str, body: dict) -> dict:
     r = c.post(api, json=body)
+    if _security_check(r):
+        raise WorkdayBlocked("This Workday site asked the portal to slow down (429 security check). The portal leaves it "
+                             "alone for a few hours and tries again; its jobs still come in from the GitHub lists.")
     if r.status_code == 429 or (r.status_code == 200 and "json" not in r.headers.get("content-type", "")):
         _workday_refused()
     r.raise_for_status()
@@ -165,15 +210,36 @@ def _workday_check() -> None:
 
 
 def workday(f: dict, sink: Sink) -> None:
+    key = f"{f['tenant']}/{f['site']}"
+    prev = _read_json(_WORKDAY_BLOCKED).get(key)
+    until = workday_blocked_until(key)
+    if time.time() < until:
+        raise WorkdayBlocked(f"This Workday site asked the portal to slow down (security check); next try "
+                             f"{datetime.fromtimestamp(until).strftime('%b %d %H:%M')}")
     _workday_check()
     with _WORKDAY_LOCK:
         _workday_check()  # the site ahead in the queue may have been refused while this one waited
-        _workday(f, sink)
+        try:
+            _workday(f, sink, key)
+        except WorkdayBlocked:
+            n = (prev.get("n", 0) if isinstance(prev, dict) else 0) + 1
+            hours = _BACKOFF_HOURS[min(n, len(_BACKOFF_HOURS)) - 1]
+            _update_json(_WORKDAY_BLOCKED, key, {"until": time.time() + hours * 3600, "n": n})
+            raise
+        finally:
+            time.sleep(1)  # a short gap between sites: they all share one front door
+        if prev:
+            _update_json(_WORKDAY_BLOCKED, key, None)  # answering again
 
 
-def _workday(f: dict, sink: Sink) -> None:
+def _workday(f: dict, sink: Sink, key: str) -> None:
     base = f"https://{f['tenant']}.{f['wd']}.myworkdayjobs.com"
     api = f"{base}/wday/cxs/{f['tenant']}/{f['site']}/jobs"
+    seen = _read_json(_WORKDAY_SEEN).get(key) or {}
+    started = time.time()
+    # Read back to the last full read (minus 2 days), not the whole 30 days, when there was one in the last week.
+    recent = seen.get("ok", 0) - 2 * 86400 if started - seen.get("ok", 0) < 7 * 86400 else 0
+    hr_due = started - seen.get("hr", 0) > 20 * 3600  # the Canada HR searches read to the end, so once a day is plenty
     with _client() as c:
         first = _workday_post(c, api, {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
         # Most Workday sites have a country filter, so fetch the US, India and Canada separately; then one unfiltered
@@ -188,8 +254,10 @@ def _workday(f: dict, sink: Sink) -> None:
         done = {r for r, _ in passes}
         if (sink.regions - done):
             passes.append((None, {}))
+        hr_done = False
         for region, facet in passes:
-            if region == "canada":  # HR openings first, so they are in before the per-employer cap fills up
+            if region == "canada" and hr_due:  # HR openings first, so they are in before the per-employer cap fills up
+                hr_done = True
                 for text in CANADA_HR_SEARCHES:
                     try:
                         _workday_pass(c, base, api, f["site"], facet, region, sink, cap=200, text=text, title=classify.HR_TITLE)
@@ -197,11 +265,14 @@ def _workday(f: dict, sink: Sink) -> None:
                         break  # a site that can't search still gets its normal pass below
             # In the unfiltered pass, skip places we can't place ("2 Locations"): the country passes covered those.
             _workday_pass(c, base, api, f["site"], facet, region, sink, known_only=region is None and bool(done),
-                          cap=f.get("max"))
+                          cap=f.get("max"), recent=recent)
+    _update_json(_WORKDAY_SEEN, key, {"ok": started, "hr": started if hr_done else seen.get("hr", 0)})
 
 
-def _workday_pass(c, base, api, site, facets, region, sink, known_only=False, cap=None, text="", title=None) -> None:
-    """text: search words; title: keep only postings whose title matches this pattern (used with text)."""
+def _workday_pass(c, base, api, site, facets, region, sink, known_only=False, cap=None, text="", title=None,
+                  recent=0) -> None:
+    """text: search words; title: keep only postings whose title matches this pattern (used with text);
+    recent: stop at postings older than this (unix seconds), as everything before it was read last time."""
     offset, total, old_pages = 0, MAX_PER_FEED, 0
     limit = cap or MAX_PER_FEED * (2 if sink.only else 1)  # look further when most rows will be filtered out
     while offset < min(total, limit):
@@ -215,16 +286,21 @@ def _workday_pass(c, base, api, site, facets, region, sink, known_only=False, ca
         posts = data.get("jobPostings") or []
         if not posts:
             break
-        fresh = [sink.add(p.get("title", ""), p.get("locationsText", ""), f"{base}/en-US/{site}{p.get('externalPath', '')}",
-                          _workday_age(p.get("postedOn", "")), "day", region=region, known_only=known_only)
-                 for p in posts if not title or title.search(p.get("title", ""))]
-        # Results are roughly newest-first; stop after three pages with nothing new enough. (Searches come back
-        # best-match first, with old and new mixed, so those are read to the end.)
+        fresh = []
+        for p in posts:
+            if title and not title.search(p.get("title", "")):
+                continue
+            posted = _workday_age(p.get("postedOn", ""))
+            kept = sink.add(p.get("title", ""), p.get("locationsText", ""), f"{base}/en-US/{site}{p.get('externalPath', '')}",
+                            posted, "day", region=region, known_only=known_only)
+            fresh.append(kept and posted >= recent)
+        # Results are roughly newest-first; stop after three pages with nothing new enough (one page when this site
+        # was read recently). Searches come back best-match first, with old and new mixed, so those are read to the end.
         old_pages = 0 if any(fresh) or text else old_pages + 1
-        if old_pages >= 3:
+        if old_pages >= (1 if recent else 3):
             break
         offset += 20
-        time.sleep(0.3)  # Workday throttles rapid paging
+        time.sleep(1)  # Workday sites refuse rapid paging (429 "Security Check"), so page gently
 
 def _workday_facet(facets: list, names) -> dict:
     """Find the country filter value (e.g. "India") in a Workday site's facet list."""
@@ -498,13 +574,21 @@ FETCHERS = {"workable": workable, "amazon": amazon, "microsoft": microsoft, "eig
             "lever": lever, "ashby": ashby, "phenom": phenom}
 
 
+# Career sites that hand over every open posting in one reply. For "evergreen" employers (trading firms, quant funds,
+# AI labs), whose roles stay open for months, every posting still on the site is kept whatever its age: if the firm
+# still lists it, it's still open. The page shows the real posted date.
+ONE_SHOT = {"greenhouse", "lever", "ashby", "workable"}
+
+
 def fetch(feeds: list[dict], owner: dict, max_age_days: int, regions=("us", "india", "other"), tech_only=False,
-          roles: str | None = None) -> list[dict]:
+          roles: str | None = None, evergreen=False) -> list[dict]:
     """owner = {source_type, source_name, company}. Fetches every feed; one retry on timeouts.
     tech_only keeps IT / software / data roles; roles="finance" keeps those plus finance and investment roles."""
     only = TECH_ROLES if tech_only else FINANCE_ROLES if roles == "finance" else None
-    sink = Sink(owner, time.time() - max_age_days * 86400, regions, only)
+    cutoff = time.time() - max_age_days * 86400
+    sink = Sink(owner, cutoff, regions, only)
     for feed in feeds:
+        sink.cutoff = 0 if evergreen and feed["type"] in ONE_SHOT else cutoff
         fn = FETCHERS[feed["type"]]
         try:
             fn(feed, sink)

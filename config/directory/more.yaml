@@ -1,0 +1,196 @@
+# More employers whose job sites the portal already reads (config/more_companies.yaml, sponsor_companies.yaml,
+# canada_companies.yaml), filed under their sector. Their job-board links are added automatically from those files.
+blocks:
+  - sector: ai
+    companies:
+      - {n: Sarvam AI, t: 3, s: frontier, hq: Bengaluru, note: "India's sovereign LLM lab."}
+      - {n: Composio, t: 3, s: agents, hq: Bengaluru / San Francisco}
+      - {n: Observe.AI, t: 3, s: agents, hq: Bengaluru / San Francisco}
+      - {n: Waabi, t: 2, s: robotics, hq: Toronto, note: "Self-driving trucks."}
+      - {n: Torc Robotics, t: 3, s: robotics, hq: Blacksburg VA, note: "Self-driving trucks (Daimler Truck)."}
+      - {n: Aeva, t: 3, s: robotics, hq: Mountain View, note: "Lidar for self-driving."}
+      - {n: Avride, t: 3, s: robotics, hq: Austin, note: "Robotaxis and delivery robots."}
+      - {n: Outrider, t: 3, s: robotics, hq: Golden CO, note: "Self-driving yard trucks."}
+      - {n: Pronto, t: 3, s: robotics, hq: San Francisco, note: "Self-driving mining and construction trucks."}
+      - {n: Formic, t: 3, s: robotics, hq: Chicago, note: "Factory robots as a service."}
+      - {n: Symbotic, t: 3, s: robotics, hq: Wilmington MA, note: "Warehouse robots."}
+      - {n: Deep Genomics, t: 3, s: health, hq: Toronto}
+  - sector: software
+    companies:
+      - {n: Red Hat, t: 2, s: cloud, hq: Raleigh, note: "Part of IBM."}
+      - {n: The Trade Desk, t: 2, s: enterprise, hq: Ventura CA, note: "Ad-buying software."}
+      - {n: AppLovin, t: 2, s: enterprise, hq: Palo Alto, note: "Mobile ads and app growth."}
+      - {n: Squarespace, t: 3, s: consumer, hq: New York}
+      - {n: Checkr, t: 3, s: enterprise, hq: San Francisco, note: "Background checks."}
+      - {n: OpenText, t: 2, s: enterprise, hq: Waterloo ON}
+      - {n: Geotab, t: 3, s: enterprise, hq: Oakville ON, note: "Fleet telematics."}
+      - {n: Sigma Computing, t: 3, s: cloud, hq: San Francisco}
+      - {n: Momentive, t: 3, s: enterprise, hq: San Mateo, a: [SurveyMonkey]}
+      - {n: Icertis, t: 3, s: enterprise, hq: Bellevue WA / Pune}
+      - {n: HighRadius, t: 3, s: enterprise, hq: Houston / Hyderabad}
+      - {n: Mindtickle, t: 3, s: enterprise, hq: San Francisco / Pune}
+      - {n: Druva, t: 3, s: cloud, hq: Sunnyvale / Pune}
+      - {n: Zenoti, t: 3, s: enterprise, hq: Bellevue WA / Hyderabad}
+      - {n: Atlan, t: 3, s: cloud, hq: Singapore / Delhi}
+      - {n: SpotDraft, t: 3, s: enterprise, hq: Bengaluru / New York}
+      - {n: CCC Intelligent Solutions, t: 3, s: enterprise, hq: Chicago}
+      - {n: CDK Global, t: 3, s: enterprise, hq: Austin}
+      - {n: "PROS Holdings, Inc", t: 3, s: enterprise, hq: Houston, a: [PROS]}
+      - {n: Benevity, t: 3, s: enterprise, hq: Calgary}
+      - {n: D2L, t: 3, s: enterprise, hq: Kitchener ON}
+      - {n: Docebo, t: 3, s: enterprise, hq: Toronto}
+      - {n: Jobber, t: 3, s: enterprise, hq: Edmonton}
+      - {n: Klue, t: 3, s: enterprise, hq: Vancouver}
+      - {n: Later, t: 3, s: enterprise, hq: Vancouver}
+      - {n: Loopio, t: 3, s: enterprise, hq: Toronto}
+      - {n: Thinkific, t: 3, s: enterprise, hq: Vancouver}
+      - {n: Visier, t: 3, s: enterprise, hq: Vancouver}
+      - {n: Hootsuite, t: 3, s: enterprise, hq: Vancouver}
+      - {n: Ada, t: 3, s: enterprise, hq: Toronto, note: "AI customer service."}
+      - {n: SOTI, t: 3, s: enterprise, hq: Mississauga}
+      - {n: BlackBerry, t: 3, s: security, hq: Waterloo ON}
+      - {n: Genetec, t: 3, s: security, hq: Montreal}
+      - {n: InMobi, t: 3, s: consumer, hq: Bengaluru, a: [Glance]}
+      - {n: Glance, t: 3, s: consumer, hq: Bengaluru}
+      - {n: Unacademy, t: 3, s: consumer, hq: Bengaluru}
+      - {n: Apna, t: 3, s: consumer, hq: Bengaluru}
+      - {n: ixigo, t: 3, s: marketplaces, hq: Gurugram}
+      - {n: Plusgrade, t: 3, s: marketplaces, hq: Montreal, mk: b2b}
+      - {n: Copart, t: 3, s: marketplaces, hq: Dallas}
+      - {n: Mejuri, t: 3, s: marketplaces, hq: Toronto}
+      - {n: League, t: 3, s: enterprise, hq: Toronto, note: "Health benefits software."}
+      - {n: OCLC, t: 3, s: enterprise, hq: Dublin OH, note: "Library software (non-profit)."}
+  - sector: fintech
+    companies:
+      - {n: Wave, t: 3, s: b2b, hq: Toronto, a: [Wave Financial]}
+      - {n: Float, t: 3, s: b2b, hq: Toronto}
+      - {n: Plooto, t: 3, s: b2b, hq: Toronto}
+      - {n: Clearco, t: 3, s: b2b, hq: Toronto}
+      - {n: Pipe, t: 3, s: b2b, hq: Miami}
+      - {n: Trulioo, t: 3, s: b2b, hq: Vancouver, note: "Identity checks."}
+      - {n: Alpaca, t: 3, s: b2b, hq: San Mateo, note: "Trading API."}
+      - {n: Neo Financial, t: 3, s: consumer, hq: Calgary}
+      - {n: Shakepay, t: 3, s: crypto, hq: Montreal}
+      - {n: Stash, t: 3, s: consumer, hq: New York}
+      - {n: Navi, t: 3, s: consumer, hq: Bengaluru}
+      - {n: FamPay, t: 3, s: consumer, hq: Bengaluru}
+      - {n: Newrez, t: 3, s: consumer, hq: Fort Washington PA, note: "Mortgages."}
+      - {n: Element Fleet Management, t: 3, s: b2b, hq: Toronto}
+  - sector: insurance
+    companies:
+      - {n: Aviva Canada, t: 3, s: pc, hq: Toronto}
+      - {n: Definity, t: 3, s: pc, hq: Toronto, a: [Definity Financial]}
+      - {n: Alberta Motor Association, t: 3, s: pc, hq: Edmonton, a: [AMA]}
+  - sector: consulting
+    companies:
+      - {n: AHEAD, t: 3, s: tech, hq: Chicago}
+      - {n: ALTEN Technology, t: 3, s: tech, hq: Boulogne / Houston, a: [ALTEN]}
+      - {n: Sigmoid, t: 3, s: tech, hq: San Francisco / Bengaluru}
+      - {n: HNTB, t: 3, s: tech, hq: Kansas City, note: "Infrastructure engineering."}
+  - sector: hardware
+    companies:
+      - {n: Itron, t: 3, s: devices, hq: Liberty Lake WA}
+      - {n: Ingram Micro, t: 3, s: devices, hq: Irvine CA, note: "Tech distributor."}
+      - {n: Schweitzer Engineering Laboratories, t: 3, s: devices, hq: Pullman WA, a: [SEL]}
+  - sector: health
+    companies:
+      - {n: Vizient, t: 3, s: payers, hq: Irving TX}
+  - sector: consumer
+    companies:
+      - {n: Gordon Food Service, t: 3, s: retail, hq: Grand Rapids MI}
+      - {n: Uline, t: 3, s: retail, hq: Pleasant Prairie WI}
+      - {n: Genuine Parts Company, t: 3, s: retail, hq: Atlanta, a: [NAPA]}
+      - {n: Stanley Black & Decker, t: 3, s: cpg, hq: New Britain CT}
+      - {n: Brunswick, t: 3, s: cpg, hq: Mettawa IL}
+      - {n: Chamberlain Group, t: 3, s: cpg, hq: Oak Brook IL}
+      - {n: Intelcom, t: 3, s: retail, hq: Montreal, note: "Parcel delivery."}
+  - sector: media
+    companies:
+      - {n: DIRECTV, t: 3, s: streaming, hq: El Segundo}
+  - sector: industrial
+    companies:
+      - {n: Southwest Airlines, t: 2, s: aerospace, hq: Dallas}
+      - {n: Air Canada, t: 2, s: aerospace, hq: Montreal}
+      - {n: CAE, t: 3, s: aerospace, hq: Montreal, note: "Flight simulators and pilot training."}
+      - {n: Cenovus, t: 3, s: energy, hq: Calgary}
+      - {n: PETRONAS Canada, t: 3, s: energy, hq: Calgary}
+      - {n: Regal Rexnord, t: 3, s: industrial, hq: Milwaukee}
+      - {n: Bird Construction, t: 3, s: industrial, hq: Mississauga}
+      - {n: Dexterra Group, t: 3, s: industrial, hq: Toronto}
+  - sector: public
+    companies:
+      - {n: International Rescue Committee, t: 3, s: intl, hq: New York, a: [IRC]}
+      - {n: University of British Columbia, t: 3, s: think, hq: Vancouver, a: [UBC]}
+  # ---- Large employers that post many jobs in the portal's lists
+  - sector: industrial
+    companies:
+      - {n: Johns Hopkins APL, t: 1, s: defense, hq: Laurel MD, a: [Johns Hopkins Applied Physics Laboratory, Johns Hopkins University Applied Physics Laboratory, Johns Hopkins Applied Physics, JHUAPL], c: [https://www.jhuapl.edu/careers]}
+      - {n: Lawrence Livermore National Laboratory, t: 1, s: defense, hq: Livermore CA, a: [LLNL], c: [https://www.llnl.gov/join-our-team]}
+      - {n: Sandia National Laboratories, t: 1, s: defense, hq: Albuquerque, a: [Sandia], c: [https://www.sandia.gov/careers/]}
+      - {n: Los Alamos National Laboratory, t: 1, s: defense, hq: Los Alamos NM, a: [LANL], c: [https://lanl.jobs]}
+      - {n: MIT Lincoln Laboratory, t: 1, s: defense, hq: Lexington MA, a: [MIT Lincoln Lab], c: [https://www.ll.mit.edu/careers]}
+      - {n: Idaho National Laboratory, t: 2, s: energy, hq: Idaho Falls, a: [INL], c: [https://inl.gov/careers/]}
+      - {n: Oak Ridge National Laboratory, t: 2, s: energy, hq: Oak Ridge TN, a: [ORNL], c: [https://jobs.ornl.gov]}
+      - {n: General Atomics, t: 2, s: defense, hq: San Diego, a: [General Atomics Aeronautical Systems, GA-ASI], c: [https://www.ga.com/careers]}
+      - {n: Amentum, t: 3, s: defense, hq: Chantilly VA, c: [https://www.amentum.com/careers/]}
+      - {n: Peraton, t: 3, s: defense, hq: Reston VA, c: [https://careers.peraton.com]}
+      - {n: Leonardo DRS, t: 3, s: defense, hq: Arlington VA, a: [DRS], c: [https://www.leonardodrs.com/careers/]}
+      - {n: AeroVironment, t: 3, s: defense, hq: Arlington VA, c: [https://www.avinc.com/careers]}
+      - {n: Moog, t: 3, s: aerospace, hq: East Aurora NY, a: [Moog Inc], c: [https://www.moog.com/careers.html]}
+      - {n: Baker Hughes, t: 2, s: energy, hq: Houston, c: [https://careers.bakerhughes.com]}
+      - {n: Constellation, t: 2, s: energy, hq: Baltimore, a: [Constellation Energy], c: [https://www.constellationenergy.com/careers.html]}
+      - {n: Westinghouse Electric Company, t: 3, s: energy, hq: Pittsburgh, a: [Westinghouse], c: [https://www.westinghousenuclear.com/careers]}
+      - {n: Bloom Energy, t: 3, s: energy, hq: San Jose, c: [https://www.bloomenergy.com/careers/]}
+      - {n: Veolia, t: 3, s: energy, hq: Paris, a: [Veolia Environnement], c: [https://www.veolia.com/en/careers]}
+      - {n: Cummins, t: 2, s: industrial, hq: Columbus IN, c: [https://www.cummins.com/careers]}
+      - {n: Parker Hannifin, t: 2, s: industrial, hq: Cleveland, a: [Parker], c: [https://careers.parker.com]}
+      - {n: Vertiv, t: 3, s: industrial, hq: Westerville OH, c: [https://www.vertiv.com/en-us/about/careers/]}
+      - {n: AMETEK, t: 3, s: industrial, hq: Berwyn PA, c: [https://www.ametek.com/careers]}
+      - {n: Oshkosh Corporation, t: 3, s: industrial, hq: Oshkosh WI, a: [Oshkosh], c: [https://www.oshkoshcorp.com/en/careers]}
+      - {n: Generac, t: 3, s: industrial, hq: Waukesha WI, c: [https://www.generac.com/careers/]}
+      - {n: Allegion, t: 3, s: industrial, hq: Dublin, c: [https://careers.allegion.com]}
+      - {n: Crane Co., t: 3, s: industrial, hq: Stamford CT, a: [Crane], c: [https://www.craneco.com/careers]}
+      - {n: UPS, t: 2, s: industrial, hq: Atlanta, a: [United Parcel Service], c: [https://www.jobs-ups.com]}
+      - {n: FedEx, t: 2, s: industrial, hq: Memphis, c: [https://careers.fedex.com]}
+      - {n: Jacobs, t: 2, s: industrial, hq: Dallas, a: [Jacobs Engineering], c: [https://careers.jacobs.com]}
+      - {n: WSP, t: 3, s: industrial, hq: Montreal, a: [WSP in the U.S., WSP USA], c: [https://www.wsp.com/en-us/careers]}
+      - {n: Kimley-Horn, t: 3, s: industrial, hq: Raleigh, c: [https://careers.kimley-horn.com]}
+      - {n: HDR, t: 3, s: industrial, hq: Omaha, a: [HDR Inc], c: [https://www.hdrinc.com/careers]}
+      - {n: Burns & McDonnell, t: 3, s: industrial, hq: Kansas City, c: [https://www.burnsmcd.com/careers]}
+      - {n: Kiewit, t: 3, s: industrial, hq: Omaha, c: [https://www.kiewit.com/careers/]}
+      - {n: Arup, t: 3, s: industrial, hq: London, c: [https://www.arup.com/careers/]}
+      - {n: Sargent & Lundy, t: 3, s: industrial, hq: Chicago, c: [https://www.sargentlundy.com/careers/]}
+      - {n: Thornton Tomasetti, t: 3, s: industrial, hq: New York, c: [https://www.thorntontomasetti.com/careers]}
+      - {n: Mott MacDonald, t: 3, s: industrial, hq: Croydon, c: [https://www.mottmac.com/careers]}
+      - {n: Langan, t: 3, s: industrial, hq: Parsippany NJ, a: [Langan Engineering & Environmental Services], c: [https://www.langan.com/careers/]}
+      - {n: TRC Companies, t: 3, s: industrial, hq: Windsor CT, a: [TRC], c: [https://www.trccompanies.com/careers/]}
+  - sector: hardware
+    companies:
+      - {n: Teradyne, t: 3, s: semis, hq: North Reading MA, c: [https://www.teradyne.com/careers/]}
+      - {n: Entegris, t: 3, s: semis, hq: Billerica MA, c: [https://www.entegris.com/en/home/about-us/careers.html]}
+      - {n: MACOM, t: 3, s: semis, hq: Lowell MA, a: [MACOM Technology Solutions], c: [https://www.macom.com/careers]}
+      - {n: TTM Technologies, t: 3, s: devices, hq: Santa Ana, c: [https://www.ttm.com/en/careers]}
+      - {n: Hitachi, t: 2, s: devices, hq: Tokyo, a: [Hitachi America], c: [https://www.hitachi.com/careers/]}
+      - {n: Formlabs, t: 3, s: devices, hq: Somerville MA, c: [https://formlabs.com/company/careers/]}
+  - sector: health
+    companies:
+      - {n: Labcorp, t: 2, s: providers, hq: Burlington NC, a: [LabCorp, Laboratory Corporation of America], c: [https://careers.labcorp.com]}
+      - {n: Quest Diagnostics, t: 2, s: providers, hq: Secaucus NJ, c: [https://careers.questdiagnostics.com]}
+      - {n: Ascension, t: 3, s: providers, hq: St. Louis, c: [https://jobs.ascension.org]}
+      - {n: Fresenius Medical Care, t: 3, s: providers, hq: Bad Homburg / Waltham MA, c: [https://jobs.fmcna.com]}
+      - {n: Eurofins, t: 3, s: biotech, hq: Luxembourg, a: [Eurofins Scientific], c: [https://careers.eurofins.com]}
+      - {n: STERIS, t: 3, s: medtech, hq: Dublin, c: [https://careers.steris.com]}
+  - sector: consumer
+    companies:
+      - {n: Hilton, t: 2, s: retail, hq: McLean VA, c: [https://jobs.hilton.com]}
+      - {n: Marriott, t: 2, s: retail, hq: Bethesda MD, a: [Marriott International], c: [https://careers.marriott.com]}
+      - {n: AutoZone, t: 3, s: retail, hq: Memphis, c: [https://careers.autozone.com]}
+      - {n: Sherwin-Williams, t: 3, s: retail, hq: Cleveland, c: [https://careers.sherwin-williams.com]}
+      - {n: Avis Budget Group, t: 3, s: retail, hq: Parsippany NJ, a: [Avis], c: [https://careers.avisbudgetgroup.com]}
+      - {n: Conagra Brands, t: 3, s: cpg, hq: Chicago, a: [Conagra], c: [https://www.conagrabrands.com/careers]}
+  - sector: consulting
+    companies:
+      - {n: JLL, t: 2, s: strategy, hq: Chicago, a: [Jones Lang LaSalle], note: "Real estate services.", c: [https://www.us.jll.com/en/careers]}
+      - {n: CBRE, t: 2, s: strategy, hq: Dallas, note: "Real estate services.", c: [https://careers.cbre.com]}
+      - {n: H&R Block, t: 3, s: big4, hq: Kansas City, note: "Tax preparation.", c: [https://www.hrblock.com/corporate/careers/]}
+      - {n: Jackson Hewitt, t: 3, s: big4, hq: Jersey City, a: [Jackson Hewitt Tax Service], note: "Tax preparation.", c: [https://careers.jacksonhewitt.com]}

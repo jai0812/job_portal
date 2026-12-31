@@ -1,0 +1,167 @@
+# Fintech & payments, financial data & exchanges, and insurance, best first inside each sub-segment
+# (fields: see _sectors.yaml).
+blocks:
+  - sector: fintech
+    companies:
+      # ---------------- Payments & cards
+      - {n: Visa, t: 1, s: payments, hq: San Francisco, c: [https://corporate.visa.com/en/jobs/]}
+      - {n: Mastercard, t: 1, s: payments, hq: Purchase NY, c: [https://careers.mastercard.com]}
+      - {n: Stripe, t: 1, s: payments, hq: San Francisco / Dublin, mk: b2b, also: {"software.enterprise": "Software Engineer, Solutions Architect"}, c: [https://stripe.com/jobs]}
+      - {n: American Express, t: 1, s: payments, hq: New York, a: [Amex], c: [https://www.americanexpress.com/en-us/careers/]}
+      - {n: PayPal, t: 2, s: payments, hq: San Jose, a: [Venmo], c: [https://careers.pypl.com]}
+      - {n: "Block (Square, Cash App)", t: 2, s: payments, hq: Oakland, a: [Block, Square, Cash App, Afterpay], c: [https://block.xyz/careers]}
+      - {n: Adyen, t: 2, s: payments, hq: Amsterdam, mk: b2b, c: [https://careers.adyen.com]}
+      - {n: Checkout.com, t: 2, s: payments, hq: London, mk: b2b, c: [https://www.checkout.com/careers]}
+      - {n: Fiserv, t: 3, s: payments, hq: Milwaukee, mk: b2b, c: [https://careers.fiserv.com]}
+      - {n: FIS, t: 3, s: payments, hq: Jacksonville, mk: b2b, a: [Fidelity National Information Services], c: [https://careers.fisglobal.com]}
+      - {n: Global Payments, t: 3, s: payments, hq: Atlanta, mk: b2b, c: [https://jobs.globalpayments.com]}
+      - {n: Synchrony, t: 3, s: payments, hq: Stamford CT, a: [Synchrony Financial], c: [https://www.synchronycareers.com]}
+      - {n: Marqeta, t: 3, s: payments, hq: Oakland, mk: b2b, c: [https://www.marqeta.com/company/careers]}
+      - {n: Payoneer, t: 3, s: payments, hq: New York, mk: b2b, c: [https://www.payoneer.com/careers/]}
+      - {n: Flywire, t: 3, s: payments, hq: Boston, mk: b2b, c: [https://www.flywire.com/careers]}
+      - {n: Interac, t: 3, s: payments, hq: Toronto, c: [https://www.interac.ca/en/about/careers/]}
+      # ---------------- Consumer fintech & brokers
+      - {n: Robinhood, t: 1, s: consumer, hq: Menlo Park, c: [https://careers.robinhood.com]}
+      - {n: Revolut, t: 1, s: consumer, hq: London, c: [https://www.revolut.com/careers/]}
+      - {n: Nubank, t: 2, s: consumer, hq: São Paulo, a: [Nu Holdings], c: [https://international.nubank.com.br/careers/]}
+      - {n: SoFi, t: 2, s: consumer, hq: San Francisco, a: [SoFi Technologies], c: [https://www.sofi.com/careers/]}
+      - {n: Chime, t: 2, s: consumer, hq: San Francisco, c: [https://careers.chime.com]}
+      - {n: Affirm, t: 2, s: consumer, hq: San Francisco, c: [https://www.affirm.com/careers]}
+      - {n: Klarna, t: 2, s: consumer, hq: Stockholm, c: [https://www.klarna.com/careers/]}
+      - {n: Wise, t: 2, s: consumer, hq: London, c: [https://wise.jobs]}
+      - {n: Wealthsimple, t: 2, s: consumer, hq: Toronto, c: [https://www.wealthsimple.com/en-ca/careers]}
+      - {n: Upstart, t: 2, s: consumer, hq: San Mateo, also: {"ai.finance": "ML Engineer, Data Scientist (AI lending)"}, c: [https://www.upstart.com/careers]}
+      - {n: Remitly, t: 3, s: consumer, hq: Seattle, c: [https://careers.remitly.com]}
+      - {n: Betterment, t: 3, s: consumer, hq: New York, c: [https://www.betterment.com/careers]}
+      - {n: Wealthfront, t: 3, s: consumer, hq: Palo Alto, c: [https://www.wealthfront.com/careers]}
+      - {n: Acorns, t: 3, s: consumer, hq: Irvine CA, c: [https://www.acorns.com/careers/]}
+      - {n: Public.com, t: 3, s: consumer, hq: New York, a: [Public], c: [https://public.com/careers]}
+      - {n: Webull, t: 3, s: consumer, hq: St. Petersburg FL, c: [https://www.webull.com/careers]}
+      - {n: tastytrade, t: 3, s: consumer, hq: Chicago, c: [https://tastytrade.com/careers/]}
+      - {n: Upgrade, t: 3, s: consumer, hq: San Francisco, c: [https://www.upgrade.com/careers/]}
+      - {n: Earnest, t: 3, s: consumer, hq: San Francisco, c: [https://www.earnest.com/careers]}
+      - {n: Dave, t: 3, s: consumer, hq: Los Angeles, c: [https://dave.com/careers]}
+      - {n: Greenlight, t: 3, s: consumer, hq: Atlanta, c: [https://greenlight.com/careers]}
+      - {n: Oportun, t: 3, s: consumer, hq: San Carlos, c: [https://oportun.com/careers/]}
+      - {n: Monzo, t: 3, s: consumer, hq: London, c: [https://monzo.com/careers]}
+      - {n: KOHO, t: 3, s: consumer, hq: Toronto, c: [https://www.koho.ca/careers]}
+      - {n: Groww, t: 3, s: consumer, hq: Bengaluru, c: [https://groww.in/careers]}
+      - {n: CRED, t: 3, s: consumer, hq: Bengaluru, c: [https://careers.cred.club]}
+      - {n: Paytm, t: 3, s: consumer, hq: Noida, c: [https://paytm.com/careers]}
+      # ---------------- B2B fintech & financial infrastructure
+      - {n: Ramp, t: 1, s: b2b, hq: New York, also: {"ai.finance": "Applied AI Engineer, Software Engineer"}, c: [https://ramp.com/careers]}
+      - {n: Plaid, t: 1, s: b2b, hq: San Francisco, c: [https://plaid.com/careers/]}
+      - {n: Brex, t: 2, s: b2b, hq: San Francisco, c: [https://www.brex.com/careers]}
+      - {n: Mercury, t: 2, s: b2b, hq: San Francisco, c: [https://mercury.com/jobs]}
+      - {n: Carta, t: 2, s: b2b, hq: San Francisco, c: [https://carta.com/careers/]}
+      - {n: Airwallex, t: 2, s: b2b, hq: Singapore / San Francisco, c: [https://www.airwallex.com/careers]}
+      - {n: Bilt Rewards, t: 2, s: b2b, hq: New York, mk: b2c, a: [Bilt], c: [https://www.biltrewards.com/careers]}
+      - {n: Razorpay, t: 2, s: b2b, hq: Bengaluru, c: [https://razorpay.com/jobs/]}
+      - {n: Modern Treasury, t: 3, s: b2b, hq: San Francisco, c: [https://www.moderntreasury.com/careers]}
+      - {n: Column, t: 3, s: b2b, hq: San Francisco, a: [Column Bank], c: [https://column.com/careers]}
+      - {n: Lithic, t: 3, s: b2b, hq: New York, c: [https://www.lithic.com/careers]}
+      - {n: Highnote, t: 3, s: b2b, hq: San Francisco, c: [https://highnote.com/careers]}
+      - {n: Alloy, t: 3, s: b2b, hq: New York, c: [https://www.alloy.com/jobs]}
+      - {n: Socure, t: 3, s: b2b, hq: Incline Village NV, c: [https://www.socure.com/careers]}
+      - {n: Sardine, t: 3, s: b2b, hq: San Francisco, c: [https://www.sardine.ai/careers]}
+      - {n: Finix, t: 3, s: b2b, hq: San Francisco, a: [Finix Payments], c: [https://finix.com/careers]}
+      - {n: Rho, t: 3, s: b2b, hq: New York, c: [https://www.rho.co/careers]}
+      - {n: Blend, t: 3, s: b2b, hq: San Francisco, a: [Blend Labs], c: [https://blend.com/company/careers/]}
+      - {n: BILL, t: 3, s: b2b, hq: San Jose, a: [Bill.com, Bill Holdings], c: [https://www.bill.com/careers]}
+      - {n: Tipalti, t: 3, s: b2b, hq: San Mateo, c: [https://tipalti.com/careers/]}
+      - {n: Clear Street, t: 3, s: b2b, hq: New York, note: "Cloud-native prime broker.", c: [https://clearstreet.io/careers]}
+      - {n: Zeta, t: 3, s: b2b, hq: Bengaluru, c: [https://www.zeta.tech/careers]}
+      # ---------------- Crypto & digital assets
+      - {n: Coinbase, t: 1, s: crypto, hq: Remote (US), c: [https://www.coinbase.com/careers]}
+      - {n: Circle, t: 1, s: crypto, hq: New York, note: "USDC stablecoin.", c: [https://www.circle.com/careers]}
+      - {n: Kraken, t: 2, s: crypto, hq: Remote, also: {"findata.exchanges": "Software Engineer, Market Operations"}, c: [https://www.kraken.com/careers]}
+      - {n: Ripple, t: 2, s: crypto, hq: San Francisco, c: [https://ripple.com/careers/]}
+      - {n: Fireblocks, t: 2, s: crypto, hq: New York, c: [https://www.fireblocks.com/careers/]}
+      - {n: Chainalysis, t: 2, s: crypto, hq: New York, c: [https://www.chainalysis.com/careers/]}
+      - {n: Galaxy Digital, t: 2, s: crypto, hq: New York, a: [Galaxy], also: {"trading.crypto": "Trader, Quant Developer"}, c: [https://www.galaxy.com/careers]}
+      - {n: Paxos, t: 3, s: crypto, hq: New York, c: [https://paxos.com/careers/]}
+      - {n: Anchorage Digital, t: 3, s: crypto, hq: San Francisco, c: [https://www.anchorage.com/careers]}
+      - {n: Gemini, t: 3, s: crypto, hq: New York, c: [https://www.gemini.com/careers]}
+      - {n: Consensys, t: 3, s: crypto, hq: Fort Worth, a: [ConsenSys], c: [https://consensys.io/careers]}
+      - {n: Uniswap Labs, t: 3, s: crypto, hq: New York, c: [https://jobs.ashbyhq.com/uniswap]}
+      - {n: Alchemy, t: 3, s: crypto, hq: San Francisco, c: [https://www.alchemy.com/careers]}
+      - {n: Ondo Finance, t: 3, s: crypto, hq: New York, c: [https://ondo.finance/]}
+      - {n: Phantom, t: 3, s: crypto, hq: San Francisco, c: [https://phantom.com/careers]}
+
+  - sector: findata
+    companies:
+      # ---------------- Financial data & analytics
+      - {n: Bloomberg, t: 1, s: data, hq: New York, a: [Bloomberg LP, Bloomberg L.P.], also: {"software.enterprise": "Software Engineer (C++, Python), Data Engineer", "media.news": "Reporter, Data Journalist"}, c: [https://www.bloomberg.com/company/what-we-do/careers/, https://bloomberg.avature.net/careers]}
+      - {n: S&P Global, t: 1, s: data, hq: New York, a: [S&P Global Market Intelligence, S&P Global Ratings], also: {"findata.ratings": "Ratings Analyst"}, c: [https://careers.spglobal.com]}
+      - {n: LSEG, t: 1, s: data, hq: London, a: [London Stock Exchange Group, Refinitiv], also: {"findata.exchanges": "Market Operations, Software Engineer"}, c: [https://www.lseg.com/en/careers]}
+      - {n: MSCI, t: 2, s: data, hq: New York, note: "Its jobs site (iCIMS) has no public feed; use the link.", c: [https://careers.msci.com]}
+      - {n: FactSet, t: 2, s: data, hq: Norwalk CT, c: [https://www.factset.com/careers]}
+      - {n: Morningstar, t: 2, s: data, hq: Chicago, c: [https://www.morningstar.com/careers]}
+      - {n: Arcesium, t: 2, s: data, hq: New York, note: "Spun out of D. E. Shaw.", c: [https://www.arcesium.com/careers]}
+      - {n: Addepar, t: 2, s: data, hq: Mountain View, c: [https://addepar.com/careers]}
+      - {n: PitchBook, t: 3, s: data, hq: Seattle, c: [https://pitchbook.com/about/careers]}
+      - {n: Databento, t: 3, s: data, hq: Salt Lake City, c: [https://databento.com/careers]}
+      - {n: Kpler, t: 3, s: data, hq: Paris, c: [https://www.kpler.com/careers]}
+      - {n: Clearwater Analytics, t: 3, s: data, hq: Boise, c: [https://clearwateranalytics.com/careers/]}
+      - {n: Broadridge, t: 3, s: data, hq: Lake Success NY, a: [Broadridge Financial], c: [https://www.broadridge.com/about/careers]}
+      - {n: SS&C Technologies, t: 3, s: data, hq: Windsor CT, a: [SS&C], c: [https://www.ssctech.com/]}
+      - {n: iCapital, t: 3, s: data, hq: New York, c: [https://icapital.com/careers/]}
+      - {n: Verisk, t: 3, s: data, hq: Jersey City, c: [https://www.verisk.com/company/careers/]}
+      # ---------------- Exchanges & market infrastructure
+      - {n: CME Group, t: 1, s: exchanges, hq: Chicago, a: [CME], c: [https://www.cmegroup.com/careers.html]}
+      - {n: ICE / NYSE, t: 1, s: exchanges, hq: Atlanta / New York, a: [Intercontinental Exchange, ICE, NYSE], c: [https://careers.ice.com]}
+      - {n: Nasdaq, t: 1, s: exchanges, hq: New York, c: [https://www.nasdaq.com/about/careers]}
+      - {n: Cboe, t: 2, s: exchanges, hq: Chicago, a: [Cboe Global Markets], c: [https://www.cboe.com/about/careers/]}
+      - {n: DTCC, t: 2, s: exchanges, hq: New York, c: [https://www.dtcc.com/careers]}
+      - {n: Tradeweb, t: 2, s: exchanges, hq: New York, a: [Tradeweb Markets], c: [https://www.tradeweb.com/careers/]}
+      - {n: Kalshi, t: 2, s: exchanges, hq: New York, mk: b2c, note: "Regulated prediction market.", c: [https://kalshi.com/careers]}
+      - {n: Polymarket, t: 2, s: exchanges, hq: New York, mk: b2c, note: "Prediction market.", c: [https://polymarket.com/careers]}
+      - {n: MarketAxess, t: 3, s: exchanges, hq: New York, c: [https://www.marketaxess.com/careers]}
+      - {n: MEMX, t: 3, s: exchanges, hq: Jersey City, c: [https://memx.com/careers/]}
+      - {n: IEX, t: 3, s: exchanges, hq: New York, c: [https://www.iex.io/careers]}
+      - {n: TMX Group, t: 3, s: exchanges, hq: Toronto, c: [https://www.tmx.com/en/careers]}
+      - {n: Deutsche Börse, t: 3, s: exchanges, hq: Frankfurt, a: [Deutsche Borse], c: [https://www.deutsche-boerse.com/dbg-en/careers]}
+      # ---------------- Ratings, credit bureaus & housing finance
+      - {n: Moody's, t: 1, s: ratings, hq: New York, a: [Moodys, Moody's Analytics, Moody's Investors Service], c: [https://careers.moodys.com]}
+      - {n: Fitch Ratings, t: 2, s: ratings, hq: New York, a: [Fitch, Fitch Group], c: [https://careers.fitch.group]}
+      - {n: Experian, t: 2, s: ratings, hq: Dublin / Costa Mesa, c: [https://jobs.experian.com]}
+      - {n: Equifax, t: 2, s: ratings, hq: Atlanta, c: [https://careers.equifax.com]}
+      - {n: TransUnion, t: 2, s: ratings, hq: Chicago, c: [https://www.transunion.com/careers]}
+      - {n: FICO, t: 2, s: ratings, hq: Bozeman, a: [Fair Isaac], c: [https://www.fico.com/en/careers]}
+      - {n: Fannie Mae, t: 2, s: ratings, hq: Washington DC, c: [https://www.fanniemae.com/careers]}
+      - {n: Freddie Mac, t: 2, s: ratings, hq: McLean VA, c: [https://careers.freddiemac.com]}
+
+  - sector: insurance
+    companies:
+      # ---------------- Property & casualty
+      - {n: Progressive, t: 1, s: pc, hq: Mayfield OH, a: [Progressive Insurance], c: [https://careers.progressive.com]}
+      - {n: Travelers, t: 1, s: pc, hq: New York / Hartford, c: [https://careers.travelers.com]}
+      - {n: State Farm, t: 1, s: pc, hq: Bloomington IL, c: [https://www.statefarm.com/careers]}
+      - {n: Chubb, t: 1, s: pc, hq: Zurich / New York, c: [https://careers.chubb.com]}
+      - {n: Allstate, t: 2, s: pc, hq: Northbrook IL, a: [Allstate Insurance Company], c: [https://www.allstate.jobs]}
+      - {n: Liberty Mutual, t: 2, s: pc, hq: Boston, c: [https://jobs.libertymutualgroup.com]}
+      - {n: The Hartford, t: 2, s: pc, hq: Hartford, a: [Hartford], c: [https://www.thehartford.com/careers]}
+      - {n: GEICO, t: 2, s: pc, hq: Chevy Chase MD, c: [https://www.geico.com/careers/]}
+      - {n: AIG, t: 2, s: pc, hq: New York, a: [American International Group], c: [https://www.aig.com/careers]}
+      - {n: Nationwide, t: 3, s: pc, hq: Columbus, c: [https://www.nationwide.com/personal/about-us/careers/]}
+      - {n: Markel, t: 3, s: pc, hq: Richmond VA, c: [https://www.markel.com/careers]}
+      - {n: Great American Insurance Company, t: 3, s: pc, hq: Cincinnati, a: [Great American Insurance], c: [https://www.greatamericaninsurancegroup.com/careers]}
+      - {n: Intact, t: 3, s: pc, hq: Toronto, a: [Intact Financial], c: [https://careers.intactfc.com]}
+      # ---------------- Life, retirement & annuities
+      - {n: MetLife, t: 1, s: life, hq: New York, c: [https://www.metlifecareers.com]}
+      - {n: Prudential Financial, t: 1, s: life, hq: Newark, a: [Prudential], c: [https://www.prudential.com/careers]}
+      - {n: New York Life, t: 1, s: life, hq: New York, c: [https://www.newyorklife.com/careers]}
+      - {n: MassMutual, t: 2, s: life, hq: Springfield MA, a: [Massachusetts Mutual], c: [https://careers.massmutual.com]}
+      - {n: Northwestern Mutual, t: 2, s: life, hq: Milwaukee, c: [https://www.northwesternmutual.com/careers/]}
+      - {n: Manulife, t: 2, s: life, hq: Toronto, a: [John Hancock], c: [https://www.manulife.com/en/careers.html]}
+      - {n: Sun Life, t: 2, s: life, hq: Toronto, a: [Sun Life Financial], c: [https://www.sunlife.com/en/careers/]}
+      - {n: Pacific Life, t: 3, s: life, hq: Newport Beach, c: [https://www.pacificlife.com/home/careers.html]}
+      - {n: Guardian Life, t: 3, s: life, hq: New York, a: [Guardian], c: [https://www.guardianlife.com/careers]}
+      - {n: Lincoln Financial, t: 3, s: life, hq: Radnor PA, a: [Lincoln Financial Group], c: [https://www.lincolnfinancial.com/public/aboutus/careers]}
+      - {n: Corebridge Financial, t: 3, s: life, hq: Houston, a: [Corebridge], c: [https://www.corebridgefinancial.com/careers]}
+      - {n: Aflac, t: 3, s: life, hq: Columbus GA, c: [https://www.aflac.com/about-aflac/careers/]}
+      # ---------------- Insurtech
+      - {n: Lemonade, t: 3, s: insurtech, hq: New York, c: [https://makers.lemonade.com]}
+      - {n: Root Insurance, t: 3, s: insurtech, hq: Columbus, a: [Root], c: [https://www.joinroot.com/careers/]}
+      - {n: Coalition, t: 3, s: insurtech, hq: San Francisco, mk: b2b, c: [https://www.coalitioninc.com/careers]}
+      - {n: Hippo, t: 3, s: insurtech, hq: Palo Alto, a: [Hippo Insurance], c: [https://www.hippo.com/careers]}

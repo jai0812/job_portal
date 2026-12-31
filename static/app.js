@@ -68,9 +68,9 @@ const isAdmin = () => !isGuest() && (!STATUS.me || STATUS.me.role === "admin");
 const hasFeat = (f) => isAdmin() || ((STATUS.me && STATUS.me.features) || []).includes(f);
 
 // ------------------------------------------------------------------ tabs
-const REGION_TABS = { jobs: "us", top: "us", opt: "us", citizen: "us", india: "india", canada: "canada", canhr: "canada", world: "other", handshake: "handshake" };
+const REGION_TABS = { jobs: "us", biz: "us", trading: "us", ai: "us", top: "us", opt: "us", citizen: "us", india: "india", canada: "canada", canhr: "canada", world: "other", handshake: "handshake" };
 const ADMIN_TABS = new Set(["ask", "users", "settings", "handshake", "opt"]);
-const GUEST_TABS = new Set(["jobs", "top", "india", "canada", "canhr", "world"]);
+const GUEST_TABS = new Set(["jobs", "biz", "trading", "ai", "companies", "top", "india", "canada", "canhr", "world"]);
 const usLike = () => F.region === "us" || F.region === "handshake";  // Handshake jobs are (almost all) American
 function showTab(name) {
   if (ADMIN_TABS.has(name) && !isAdmin()) name = "jobs";
@@ -84,22 +84,30 @@ function showTab(name) {
   if (name in REGION_TABS) {
     const region = REGION_TABS[name], topset = name === "top", opt = name === "opt", cit = name === "citizen";
     const cat = name === "canhr" ? "hr" : F.cat === "hr" ? "" : F.cat;  // the HR tab is the Canada tab with HR picked
-    if (F.region !== region || F.topset !== topset || F.opt !== opt || F.cit !== cit || F.cat !== cat) {
-      Object.assign(F, { region, topset, opt, cit, cat, place: "" });
+    const view = Explore.views.includes(name) ? name : "";  // Business & Finance, Trading firms, AI companies
+    F.dirco = "";  // one company's jobs (from the Companies tab) until another tab is picked
+    if (F.region !== region || F.topset !== topset || F.opt !== opt || F.cit !== cit || F.cat !== cat || F.view !== view) {
+      if (F.view !== view) Object.assign(F, { vt: "", vs: "", vf: "", vtier: "", vco: "" });
+      Object.assign(F, { region, topset, opt, cit, cat, view, place: "" });
+      if (view) Explore.ensure().then(() => F.view === view && STORE[F.region] && renderJobs());
       if (cit) { F.h1b = ""; F.cap = false; $("#f-h1b").value = ""; $("#f-cap").checked = false; loadCitizen(); }  // visa filters don't apply to a citizen
       SHOWN = 200;
       showRegion();
     }
   }
   if (name === "unis") ensureRegion("us").then(renderUnis);
+  if (name === "companies") Explore.renderCompanies();
   if (name === "startups") loadStartups();
   if (name === "settings") loadAlerts();
   if (name === "users") loadUsers();
   if (name === "analytics") loadAnalytics();
+  CUR_TAB = name;
   location.hash = name;
 }
+let CUR_TAB = "";
 $$("#tabs button").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
-window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if ($(`#tab-${t}`) || t in REGION_TABS) showTab(t); });
+// back / forward and typed links; not the hash showTab itself just set (that would clear a company picked on the Companies tab)
+window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (t !== CUR_TAB && ($(`#tab-${t}`) || t in REGION_TABS)) showTab(t); });
 
 // ------------------------------------------------------------------ status
 async function loadStatus() {
@@ -253,7 +261,7 @@ function showWelcome() {
 }
 
 let PATTERNS = [];
-const F = { region: "us", topset: false, opt: false, cit: false, cz: "", jt: "", tier: "", place: "", cat: "", level: "", term: "", age: "", stype: "", fin: "", q: "", h1b: "", cap: false, top: false, source: "", status: "active" };
+const F = { region: "us", view: "", vt: "", vs: "", vf: "", vtier: "", vco: "", dirco: "", topset: false, opt: false, cit: false, cz: "", jt: "", tier: "", place: "", cat: "", level: "", term: "", age: "", stype: "", fin: "", q: "", h1b: "", cap: false, top: false, source: "", status: "active" };
 const REGION_INFO = {
   us: ["🇺🇸 United States", "US jobs from GitHub lists, LinkedIn and employers' own career sites (finance firms, FAANG / MAANG, big tech and top tech companies)."],
   india: ["🇮🇳 India", "Jobs in India from Indian tech & fintech companies, big tech India teams (Amazon, NVIDIA, Salesforce, Adobe, Intel, Target), global banks & finance firms' India offices, and LinkedIn India searches."],
@@ -429,6 +437,8 @@ function matches(j, skip) {
   if (j.source_type === "university") return false; // these live on the Universities tab
   if (F.region === "handshake" ? j.source_type !== "handshake" : !(j.regions || ["us"]).includes(F.region)) return false;
   if (F.topset && !j.top_company) return false;
+  if (F.dirco && j.dir !== F.dirco) return false;
+  if (F.view && !Explore.test(j, skip)) return false;
   if (F.opt && (!optOk(j) || (skip !== "jt" && F.jt && j.jt !== F.jt) || (skip !== "tier" && F.tier && j.tier !== Number(F.tier)))) return false;
   if (F.cit && skip !== "cz" && F.cz && !czTest(F.cz)(j)) return false;
   if (skip !== "place" && F.place && !placesOf(j).includes(F.place)) return false;
@@ -485,9 +495,10 @@ function renderJobs() {
   $("#th-h1b").textContent = F.cit ? "Citizen edge" : "H-1B";
   const sites = $("#region-head .cit-sites");
   if (sites) CIT_OPEN = sites.open;  // keep the links panel open across re-renders
-  $("#region-head").innerHTML = F.topset ? topHead() : F.cit ? citHead(base("cz")) : F.opt ? optHead(base("jt"), base("tier"))
-    : F.region === "us" ? "" : `<h2>${rtitle}</h2><p class="muted">${esc(rdesc)}</p>${F.region === "canada" && F.cat === "hr" ? hrQuick(base("imm")) : ""}`;
+  $("#region-head").innerHTML = Explore.companyBar() + (F.view ? Explore.head(base) : F.topset ? topHead() : F.cit ? citHead(base("cz")) : F.opt ? optHead(base("jt"), base("tier"))
+    : F.region === "us" ? "" : `<h2>${rtitle}</h2><p class="muted">${esc(rdesc)}</p>${F.region === "canada" && F.cat === "hr" ? hrQuick(base("imm")) : ""}`);
   bindTopHead();
+  Explore.bindHead();
   [["#hr-all", false], ["#hr-imm", true]].forEach(([id, on]) => { const b = $(id); if (b) b.onclick = () => { F.imm = on; $("#f-imm").checked = on; SHOWN = 200; renderJobs(); }; });
   $$("#region-head [data-k]").forEach((b) => (b.onclick = () => { F[b.dataset.k] = b.dataset.v; SHOWN = 200; renderJobs(); }));
   if (usLike() && !F.topset) $("#f-place").innerHTML = "";
@@ -524,7 +535,7 @@ function renderJobs() {
     return `<tr class="${rowClass(j)}" data-id="${j.id}">
       ${G ? "" : appliedBox(j)}
       ${postedCell(j)}
-      <td class="company">${esc(j.company)}<br>${badges}${F.opt && j.tier ? `<span class="tag">Tier ${j.tier}</span>` : ""}</td>
+      <td class="company">${esc(j.company)}<br>${badges}${F.view || F.dirco ? Explore.badge(j) : ""}${F.opt && j.tier ? `<span class="tag">Tier ${j.tier}</span>` : ""}</td>
       ${G ? "" : finCell(j)}
       <td>${esc(j.title)}${G ? "" : Me.pill(j)}${j.immediate ? ` <span class="tag imm" title="The posting asks for someone who can start right away">⚡ Immediate start</span>` : ""}${jtTag(j)}${j.salary ? `<br><span class="muted">${esc(j.salary)}</span>` : ""}${F.opt ? contactLine(j) : ""}</td>
       <td class="loc">${esc(j.location)}${F.region === "other" ? `<span class="age-date">${esc(placesOf(j).join(", "))}</span>` : ""}</td>
@@ -1463,7 +1474,7 @@ document.addEventListener("click", (e) => {
 (async () => {
   await loadStatus();
   const start = location.hash.slice(1);
-  if (start in REGION_TABS) Object.assign(F, { region: REGION_TABS[start], topset: start === "top", opt: start === "opt" && isAdmin(), cit: start === "citizen" && hasFeat("citizen"), cat: start === "canhr" ? "hr" : "" });
+  if (start in REGION_TABS) Object.assign(F, { view: Explore.views.includes(start) ? start : "", region: REGION_TABS[start], topset: start === "top", opt: start === "opt" && isAdmin(), cit: start === "citizen" && hasFeat("citizen"), cat: start === "canhr" ? "hr" : "" });
   if (F.cit) loadCitizen();
   if (!isGuest()) try { FIN_SEGMENTS = Object.entries((await api("/api/finance")).segments); } catch {}
   await loadPatterns();

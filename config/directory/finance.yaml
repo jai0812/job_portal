@@ -1,0 +1,179 @@
+# Investment banks, asset & wealth managers, private equity & VC, and banks, best first inside each sub-segment
+# (fields: see _sectors.yaml). The `sector:` line on each block says which sector the block belongs to.
+blocks:
+  - sector: ib
+    companies:
+      # ---------------- Bulge bracket (JPMorgan, Bank of America, Citi, Barclays, Deutsche Bank, UBS… are listed under
+      # Banks with this sub-segment in `also:`, so each company is in the list once)
+      - {n: Goldman Sachs, t: 1, s: bulge, hq: New York, a: [Goldman, Goldman Sachs & Co.], also: {"am.am": "Asset & Wealth Management Analyst", "trading.mm": "Global Markets Strat / Quant"}, c: [https://higher.gs.com, https://www.goldmansachs.com/careers/students/programs-and-internships]}
+      - {n: Morgan Stanley, t: 1, s: bulge, hq: New York, also: {"am.wealth": "Wealth Management Analyst, Financial Advisor Associate"}, c: [https://www.morganstanley.com/careers]}
+      # ---------------- Elite boutiques
+      - {n: Evercore, t: 1, s: elite, hq: New York, c: [https://www.evercore.com/careers/]}
+      - {n: Centerview Partners, t: 1, s: elite, hq: New York, a: [Centerview], c: [https://www.centerviewpartners.com/careers]}
+      - {n: PJT Partners, t: 1, s: elite, hq: New York, a: [PJT], c: [https://www.pjtpartners.com/careers]}
+      - {n: Lazard, t: 1, s: elite, hq: New York / Paris, also: {"am.am": "Asset Management Analyst"}, c: [https://www.lazard.com/careers/]}
+      - {n: Moelis, t: 1, s: elite, hq: New York, a: [Moelis & Company], note: "Its Workday site shows a browser security check, so the portal can't read it; use the links.", c: [https://www.moelis.com/careers/, https://moelis.wd1.myworkdayjobs.com/Experienced-Hires]}
+      - {n: Perella Weinberg Partners, t: 2, s: elite, hq: New York, a: [Perella Weinberg, PWP], c: [https://pwpartners.com/careers/]}
+      - {n: Guggenheim Partners, t: 2, s: elite, hq: New York, a: [Guggenheim Securities, Guggenheim], c: [https://www.guggenheimpartners.com/firm/careers]}
+      - {n: Qatalyst Partners, t: 2, s: elite, hq: San Francisco, a: [Qatalyst], c: [https://www.qatalyst.com/]}
+      - {n: LionTree, t: 2, s: elite, hq: New York, c: [https://www.liontree.com/]}
+      - {n: Rothschild & Co, t: 2, s: elite, hq: Paris / London, a: [Rothschild], c: [https://www.rothschildandco.com/en/careers/]}
+      - {n: Houlihan Lokey, t: 2, s: elite, hq: Los Angeles, note: "No. 1 in restructuring.", c: [https://hl.com/careers/]}
+      - {n: Greenhill (Mizuho), t: 3, s: elite, hq: New York, a: [Greenhill], note: "Now part of Mizuho; apply on Mizuho's site.", c: [https://www.mizuhogroup.com/americas/careers]}
+      # ---------------- Middle market & regional
+      - {n: Jefferies, t: 1, s: middle, hq: New York, a: [Jefferies Group, Jefferies Financial Group], c: [https://www.jefferies.com/careers/]}
+      - {n: William Blair, t: 2, s: middle, hq: Chicago, c: [https://www.williamblair.com/Careers]}
+      - {n: Lincoln International, t: 2, s: middle, hq: Chicago, c: [https://www.lincolninternational.com/careers]}
+      - {n: Harris Williams, t: 2, s: middle, hq: Richmond VA, c: [https://www.harriswilliams.com/careers]}
+      - {n: Piper Sandler, t: 2, s: middle, hq: Minneapolis, c: [https://www.pipersandler.com/careers]}
+      - {n: Baird, t: 2, s: middle, hq: Milwaukee, a: [Robert W. Baird], c: [https://www.rwbaird.com/careers/]}
+      - {n: Raymond James, t: 2, s: middle, hq: St. Petersburg FL, also: {"am.wealth": "Financial Advisor Associate, Wealth Analyst"}, c: [https://www.raymondjames.com/careers]}
+      - {n: Macquarie, t: 2, s: middle, hq: Sydney / New York, a: [Macquarie Group, Macquarie Capital], c: [https://www.macquarie.com/us/en/careers.html]}
+      - {n: Stifel, t: 3, s: middle, hq: St. Louis, a: [Stifel Financial], c: [https://www.stifel.com/careers]}
+      - {n: Cantor Fitzgerald, t: 3, s: middle, hq: New York, a: [Cantor], c: [https://www.cantor.com/careers/]}
+      - {n: Oppenheimer, t: 3, s: middle, hq: New York, a: [Oppenheimer & Co.], c: [https://www.oppenheimer.com/careers]}
+      - {n: BTIG, t: 3, s: middle, hq: New York, c: [https://www.btig.com/careers]}
+      - {n: Canaccord Genuity, t: 3, s: middle, hq: Vancouver, a: [Canaccord], c: [https://www.canaccordgenuity.com/careers/]}
+      - {n: KeyBanc Capital Markets, t: 3, s: middle, hq: Cleveland, note: "KeyBank's investment bank; apply on KeyBank's site.", c: [https://www.key.com/about/careers.html]}
+
+  - sector: am
+    companies:
+      # ---------------- Asset managers
+      - {n: BlackRock, t: 1, s: am, hq: New York, also: {"pe.credit": "Private Credit Analyst (HPS)"}, c: [https://careers.blackrock.com]}
+      - {n: Vanguard, t: 1, s: am, hq: Malvern PA, a: [The Vanguard Group], c: [https://www.vanguardjobs.com]}
+      - {n: Fidelity Investments, t: 1, s: am, hq: Boston, a: [Fidelity], also: {"am.wealth": "Financial Representative, Wealth Associate"}, c: [https://jobs.fidelity.com]}
+      - {n: Capital Group, t: 1, s: am, hq: Los Angeles, a: [American Funds], c: [https://www.capitalgroup.com/about-us/careers]}
+      - {n: PIMCO, t: 1, s: am, hq: Newport Beach, c: [https://www.pimco.com/careers]}
+      - {n: Wellington Management, t: 1, s: am, hq: Boston, a: [Wellington], c: [https://www.wellington.com/careers/]}
+      - {n: T. Rowe Price, t: 2, s: am, hq: Baltimore, c: [https://www.troweprice.com/corporate/us/en/careers.html]}
+      - {n: State Street, t: 2, s: am, hq: Boston, a: [State Street Global Advisors, SSGA], c: [https://careers.statestreet.com]}
+      - {n: Franklin Templeton, t: 2, s: am, hq: San Mateo, c: [https://careers.franklintempleton.com]}
+      - {n: Invesco, t: 2, s: am, hq: Atlanta, c: [https://www.invesco.com/corporate/en/careers.html]}
+      - {n: Northern Trust, t: 2, s: am, hq: Chicago, c: [https://careers.northerntrust.com]}
+      - {n: AllianceBernstein, t: 2, s: am, hq: Nashville, a: [AB, Alliance Bernstein], c: [https://www.alliancebernstein.com/]}
+      - {n: Neuberger Berman, t: 2, s: am, hq: New York, c: [https://www.nb.com/en/global/careers]}
+      - {n: Dimensional Fund Advisors, t: 2, s: am, hq: Austin, a: [Dimensional], c: [https://www.dimensional.com/]}
+      - {n: TIAA / Nuveen, t: 2, s: am, hq: New York, a: [TIAA, Nuveen], also: {"am.wealth": "Retirement / Wealth Analyst"}, c: [https://careers.tiaa.org]}
+      - {n: Principal Financial Group, t: 3, s: am, hq: Des Moines, a: [Principal], c: [https://www.principal.com/about-us/careers]}
+      - {n: MFS Investment Management, t: 3, s: am, hq: Boston, a: [MFS], c: [https://www.mfs.com/en-us/what-we-do/careers.html]}
+      - {n: Janus Henderson, t: 3, s: am, hq: London / Denver, a: [Janus Henderson Investors], c: [https://www.janushenderson.com/en-us/careers/]}
+      - {n: Federated Hermes, t: 3, s: am, hq: Pittsburgh, c: [https://www.federatedhermes.com/us/about/careers.do]}
+      - {n: Lord Abbett, t: 3, s: am, hq: Jersey City, c: [https://www.lordabbett.com/us/en/careers]}
+      - {n: Bessemer Trust, t: 3, s: am, hq: New York, c: [https://www.bessemertrust.com/about-us/careers]}
+      # ---------------- Wealth, brokerage & retirement
+      - {n: Charles Schwab, t: 1, s: wealth, hq: Westlake TX, a: [Schwab], note: "Its jobs site (iCIMS) has no public feed; use the link.", c: [https://www.schwabjobs.com]}
+      - {n: Edward Jones, t: 2, s: wealth, hq: St. Louis, c: [https://careers.edwardjones.com]}
+      - {n: Ameriprise Financial, t: 2, s: wealth, hq: Minneapolis, a: [Ameriprise], c: [https://www.ameriprise.com/careers]}
+      - {n: LPL Financial, t: 2, s: wealth, hq: San Diego, a: [LPL Financial Holdings, LPL], c: [https://www.lpl.com/careers.html]}
+      - {n: Empower, t: 3, s: wealth, hq: Greenwood Village CO, c: [https://www.empower.com/careers]}
+      # ---------------- Pension & sovereign funds
+      - {n: GIC, t: 1, s: pension, hq: Singapore, c: [https://www.gic.com.sg/join]}
+      - {n: Norges Bank Investment Management, t: 1, s: pension, hq: Oslo, a: [NBIM], c: [https://www.nbim.no/en/careers/]}
+      - {n: CPP Investments, t: 1, s: pension, hq: Toronto, a: [Canada Pension Plan Investment Board, CPPIB], c: [https://www.cppinvestments.com/careers/]}
+      - {n: Ontario Teachers' Pension Plan, t: 1, s: pension, hq: Toronto, a: [OTPP, Ontario Teachers], c: [https://www.otpp.com/en-ca/careers/]}
+      - {n: Temasek, t: 1, s: pension, hq: Singapore, c: [https://www.temasek.com.sg/en/careers]}
+      - {n: ADIA, t: 1, s: pension, hq: Abu Dhabi, a: [Abu Dhabi Investment Authority], c: [https://www.adia.ae/en/careers]}
+      - {n: Mubadala, t: 2, s: pension, hq: Abu Dhabi, c: [https://www.mubadala.com/en/careers]}
+      - {n: CDPQ, t: 2, s: pension, hq: Montreal, a: [La Caisse], c: [https://www.cdpq.com/en/careers]}
+      - {n: OMERS, t: 2, s: pension, hq: Toronto, c: [https://www.omers.com/careers]}
+      - {n: CalPERS, t: 3, s: pension, hq: Sacramento, c: [https://www.calpers.ca.gov/careers]}
+
+  - sector: pe
+    companies:
+      # ---------------- Mega funds
+      - {n: Blackstone, t: 1, s: mega, hq: New York, also: {"pe.credit": "Credit Analyst (Blackstone Credit & Insurance)"}, c: [https://www.blackstone.com/careers/]}
+      - {n: KKR, t: 1, s: mega, hq: New York, a: [Kohlberg Kravis Roberts], c: [https://www.kkr.com/careers]}
+      - {n: Apollo, t: 1, s: mega, hq: New York, a: [Apollo Global Management], note: "Its Workday site shows a browser security check; use the links.", also: {"pe.credit": "Credit Analyst, Private Credit Associate"}, c: [https://www.apollo.com/careers, https://athene.wd5.myworkdayjobs.com/Apollo_Careers]}
+      - {n: Carlyle, t: 1, s: mega, hq: Washington DC, a: [The Carlyle Group], c: [https://www.carlyle.com/careers]}
+      - {n: TPG, t: 1, s: mega, hq: Fort Worth / San Francisco, a: [TPG Capital], c: [https://www.tpg.com/careers, https://job-boards.greenhouse.io/tpgcareers]}
+      - {n: Bain Capital, t: 1, s: mega, hq: Boston, note: "Its Workday site shows a browser security check; use the links.", c: [https://www.baincapital.com/careers, https://baincapital.wd1.myworkdayjobs.com/External_Public]}
+      - {n: Brookfield, t: 1, s: mega, hq: Toronto / New York, a: [Brookfield Asset Management], c: [https://www.brookfield.com/careers]}
+      - {n: Silver Lake, t: 1, s: mega, hq: Menlo Park, c: [https://www.silverlake.com/]}
+      - {n: Warburg Pincus, t: 2, s: mega, hq: New York, c: [https://warburgpincus.com/careers/]}
+      - {n: EQT, t: 2, s: mega, hq: Stockholm, a: [EQT Group], c: [https://eqtgroup.com/about/careers]}
+      - {n: CVC Capital Partners, t: 2, s: mega, hq: Luxembourg / London, a: [CVC], c: [https://www.cvc.com/]}
+      - {n: Hellman & Friedman, t: 2, s: mega, hq: San Francisco, c: [https://hf.com/]}
+      - {n: Thoma Bravo, t: 2, s: mega, hq: Chicago / San Francisco, c: [https://www.thomabravo.com/about/careers]}
+      - {n: Vista Equity Partners, t: 2, s: mega, hq: Austin, a: [Vista Equity], c: [https://www.vistaequitypartners.com/careers/]}
+      - {n: Advent International, t: 2, s: mega, hq: Boston, a: [Advent], c: [https://www.adventinternational.com/]}
+      - {n: Clayton Dubilier & Rice, t: 2, s: mega, hq: New York, a: [CD&R], c: [https://www.cdr-inc.com/careers/]}
+      # ---------------- Growth & mid-market
+      - {n: General Atlantic, t: 1, s: pe, hq: New York, c: [https://www.generalatlantic.com/careers/]}
+      - {n: Leonard Green & Partners, t: 2, s: pe, hq: Los Angeles, a: [Leonard Green], c: [https://www.leonardgreen.com/]}
+      - {n: Permira, t: 2, s: pe, hq: London, c: [https://www.permira.com/]}
+      - {n: Summit Partners, t: 2, s: pe, hq: Boston, c: [https://www.summitpartners.com/]}
+      - {n: TA Associates, t: 2, s: pe, hq: Boston, c: [https://www.ta.com/careers/]}
+      - {n: Francisco Partners, t: 3, s: pe, hq: San Francisco, c: [https://www.franciscopartners.com/]}
+      - {n: Genstar Capital, t: 3, s: pe, hq: San Francisco, c: [https://www.gencap.com/]}
+      - {n: StepStone Group, t: 3, s: pe, hq: New York, a: [StepStone], c: [https://www.stepstonegroup.com/careers/]}
+      - {n: Hamilton Lane, t: 3, s: pe, hq: Conshohocken PA, c: [https://www.hamiltonlane.com/en-us/careers]}
+      # ---------------- Private credit & alternatives
+      - {n: Ares Management, t: 1, s: credit, hq: Los Angeles, a: [Ares], c: [https://www.aresmgmt.com/careers]}
+      - {n: Blue Owl, t: 2, s: credit, hq: New York, a: [Blue Owl Capital], c: [https://www.blueowl.com/careers]}
+      - {n: Sixth Street, t: 2, s: credit, hq: San Francisco, a: [Sixth Street Partners], c: [https://sixthstreet.com/careers/]}
+      - {n: Oaktree Capital, t: 2, s: credit, hq: Los Angeles, a: [Oaktree], c: [https://www.oaktreecapital.com/careers]}
+      - {n: HPS Investment Partners, t: 2, s: credit, hq: New York, a: [HPS], note: "Part of BlackRock.", c: [https://www.hpspartners.com/careers]}
+      - {n: Golub Capital, t: 3, s: credit, hq: Chicago / New York, a: [Golub], c: [https://golubcapital.com/careers/]}
+      # ---------------- Venture capital & accelerators (their portfolio job boards list thousands of startup roles)
+      - {n: Y Combinator, t: 1, s: vc, hq: San Francisco, a: [YC], c: [https://www.ycombinator.com/careers, https://www.workatastartup.com]}
+      - {n: Andreessen Horowitz, t: 1, s: vc, hq: Menlo Park, a: [a16z], c: [https://a16z.com/about/jobs/, https://jobs.a16z.com]}
+      - {n: Sequoia Capital, t: 1, s: vc, hq: Menlo Park, a: [Sequoia], c: [https://www.sequoiacap.com/jobs, https://jobs.sequoiacap.com/jobs]}
+      - {n: General Catalyst, t: 1, s: vc, hq: Cambridge MA, c: [https://www.generalcatalyst.com/, https://jobs.generalcatalyst.com]}
+      - {n: Founders Fund, t: 2, s: vc, hq: San Francisco, c: [https://foundersfund.com/]}
+      - {n: Accel, t: 2, s: vc, hq: Palo Alto, c: [https://www.accel.com/careers, https://jobs.accel.com]}
+      - {n: Lightspeed Venture Partners, t: 2, s: vc, hq: Menlo Park, a: [Lightspeed], c: [https://lsvp.com/, https://jobs.lsvp.com]}
+      - {n: Kleiner Perkins, t: 2, s: vc, hq: Menlo Park, c: [https://www.kleinerperkins.com/, https://jobs.kleinerperkins.com]}
+      - {n: Index Ventures, t: 2, s: vc, hq: San Francisco / London, c: [https://www.indexventures.com/]}
+      - {n: Thrive Capital, t: 2, s: vc, hq: New York, c: [https://thrivecap.com]}
+      - {n: Benchmark, t: 2, s: vc, hq: San Francisco, c: [https://www.benchmark.com]}
+      - {n: Greylock, t: 2, s: vc, hq: Menlo Park, c: [https://greylock.com/jobs]}
+      - {n: Insight Partners, t: 2, s: vc, hq: New York, c: [https://www.insightpartners.com/jobs]}
+      - {n: Bessemer Venture Partners, t: 2, s: vc, hq: San Francisco, a: [BVP], c: [https://www.bvp.com/jobs]}
+      - {n: Khosla Ventures, t: 2, s: vc, hq: Menlo Park, c: [https://www.khoslaventures.com/]}
+      - {n: GV, t: 2, s: vc, hq: Mountain View, a: [Google Ventures], c: [https://www.gv.com/jobs]}
+      - {n: Coatue, t: 2, s: vc, hq: New York, a: [Coatue Management], also: {"trading.multi": "Investment Analyst (public equities)"}, c: [https://www.coatue.com/]}
+      - {n: Tiger Global, t: 3, s: vc, hq: New York, a: [Tiger Global Management], c: [https://www.tigerglobal.com]}
+      - {n: NEA, t: 3, s: vc, hq: Menlo Park, a: [New Enterprise Associates], c: [https://www.nea.com/]}
+
+  - sector: banks
+    companies:
+      # ---------------- US banks
+      - {n: JPMorgan Chase, t: 1, s: us, hq: New York, a: [JPMorgan, JP Morgan, J.P. Morgan Chase, JPMorganChase, Chase], also: {"ib.bulge": "Investment Banking Analyst, Markets Analyst, Research", "am.am": "Asset Management Analyst"}, c: [https://careers.jpmorgan.com]}
+      - {n: Bank of America, t: 1, s: us, hq: Charlotte, a: [BofA, Merrill, Merrill Lynch], also: {"ib.bulge": "Investment Banking Analyst, Global Markets Analyst", "am.wealth": "Merrill Financial Solutions Advisor"}, c: [https://careers.bankofamerica.com]}
+      - {n: Citi, t: 1, s: us, hq: New York, a: [Citigroup, Citibank], also: {"ib.bulge": {t: 2, r: "Banking Analyst, Markets Analyst"}}, c: [https://jobs.citi.com]}
+      - {n: Wells Fargo, t: 1, s: us, hq: San Francisco, also: {"ib.middle": {t: 1, r: "Investment Banking Analyst, Markets Analyst"}}, c: [https://www.wellsfargojobs.com]}
+      - {n: Capital One, t: 1, s: us, hq: McLean VA, a: [Discover Financial], also: {"fintech.payments": "Business Analyst, Data Analyst, Software Engineer"}, note: "Bought Discover in 2025.", c: [https://www.capitalonecareers.com]}
+      - {n: U.S. Bank, t: 2, s: us, hq: Minneapolis, a: [US Bank, U.S. Bancorp], c: [https://careers.usbank.com]}
+      - {n: PNC, t: 2, s: us, hq: Pittsburgh, a: [PNC Bank, PNC Financial Services], c: [https://careers.pnc.com]}
+      - {n: Truist, t: 2, s: us, hq: Charlotte, a: [Truist Financial], c: [https://careers.truist.com]}
+      - {n: BNY, t: 2, s: us, hq: New York, a: [BNY Mellon, Bank of New York Mellon], also: {"am.am": "Investment Management Analyst"}, c: [https://www.bny.com/corporate/global/en/careers.html]}
+      - {n: Citizens, t: 3, s: us, hq: Providence, a: [Citizens Financial Group, Citizens Bank], c: [https://jobs.citizensbank.com]}
+      - {n: M&T Bank, t: 3, s: us, hq: Buffalo, a: [M&T], c: [https://www.mtb.com/careers]}
+      - {n: Fifth Third, t: 3, s: us, hq: Cincinnati, a: [Fifth Third Bank], c: [https://www.53.com/content/fifth-third/en/careers.html]}
+      - {n: KeyBank, t: 3, s: us, hq: Cleveland, a: [KeyCorp], c: [https://www.key.com/about/careers.html]}
+      - {n: Huntington Bank, t: 3, s: us, hq: Columbus, a: [Huntington, Huntington National Bank], c: [https://www.huntington.com/careers]}
+      - {n: Regions Bank, t: 3, s: us, hq: Birmingham AL, a: [Regions Financial, Regions], c: [https://careers.regions.com]}
+      - {n: First Citizens Bank, t: 3, s: us, hq: Raleigh, a: [First Citizens], c: [https://www.firstcitizens.com/about-us/careers]}
+      - {n: USAA, t: 3, s: us, hq: San Antonio, also: {"insurance.pc": "Actuarial Analyst, Underwriting Analyst"}, c: [https://www.usaajobs.com]}
+      - {n: Navy Federal Credit Union, t: 3, s: us, hq: Vienna VA, a: [Navy Federal], c: [https://www.navyfederal.org/careers/]}
+      - {n: Ally Financial, t: 3, s: us, hq: Charlotte / Detroit, a: [Ally], note: "Its Workday site shows a browser security check; use the link.", c: [https://www.ally.com/about/careers]}
+      # ---------------- Global banks
+      - {n: HSBC, t: 1, s: global, hq: London, also: {"ib.bulge": {t: 3, r: "Global Banking & Markets Analyst"}}, c: [https://www.hsbc.com/careers]}
+      - {n: Barclays, t: 1, s: global, hq: London, also: {"ib.bulge": {t: 2, r: "Investment Banking Analyst, Markets Analyst"}}, c: [https://search.jobs.barclays]}
+      - {n: Deutsche Bank, t: 1, s: global, hq: Frankfurt, also: {"ib.bulge": {t: 3, r: "Investment Banking Analyst, Markets Analyst"}}, c: [https://careers.db.com]}
+      - {n: UBS, t: 1, s: global, hq: Zurich, also: {"ib.bulge": {t: 3, r: "Investment Banking Analyst"}, "am.wealth": {t: 1, r: "Wealth Management Analyst"}}, c: [https://www.ubs.com/global/en/careers.html]}
+      - {n: RBC, t: 1, s: global, hq: Toronto, a: [Royal Bank of Canada, RBC Capital Markets], also: {"ib.middle": "Capital Markets Analyst"}, c: [https://jobs.rbc.com]}
+      - {n: BNP Paribas, t: 2, s: global, hq: Paris, also: {"ib.bulge": {t: 3, r: "Global Markets Analyst"}}, c: [https://group.bnpparibas/en/careers]}
+      - {n: MUFG, t: 2, s: global, hq: Tokyo / New York, a: [MUFG Bank, Mitsubishi UFJ], also: {"ib.middle": "Investment Banking Analyst"}, c: [https://careers.mufgamericas.com]}
+      - {n: Mizuho, t: 2, s: global, hq: Tokyo / New York, a: [Mizuho Americas, Mizuho Financial Group], note: "Its Workday site shows a browser security check; use the link.", also: {"ib.middle": "Investment Banking Analyst"}, c: [https://www.mizuhogroup.com/americas/careers]}
+      - {n: Nomura, t: 2, s: global, hq: Tokyo / New York, also: {"ib.middle": "Investment Banking Analyst, Global Markets"}, c: [https://www.nomura.com/americas/careers/]}
+      - {n: TD, t: 2, s: global, hq: Toronto, a: [TD Bank, TD Securities, Toronto-Dominion], c: [https://jobs.td.com]}
+      - {n: BMO, t: 2, s: global, hq: Toronto / Chicago, a: [BMO Capital Markets, Bank of Montreal], c: [https://jobs.bmo.com]}
+      - {n: Santander, t: 2, s: global, hq: Madrid / Boston, a: [Banco Santander, Santander US], c: [https://www.santandercareers.com]}
+      - {n: SMBC, t: 3, s: global, hq: Tokyo / New York, a: [Sumitomo Mitsui Banking], c: [https://www.smbcgroup.com/americas/careers]}
+      - {n: Société Générale, t: 3, s: global, hq: Paris, a: [Societe Generale, SocGen], c: [https://careers.societegenerale.com]}
+      - {n: Standard Chartered, t: 3, s: global, hq: London, c: [https://www.sc.com/en/careers/]}
+      - {n: ING, t: 3, s: global, hq: Amsterdam, c: [https://www.ing.jobs]}
+      - {n: CIBC, t: 3, s: global, hq: Toronto, c: [https://www.cibc.com/en/about-cibc/careers.html]}
+      - {n: Scotiabank, t: 3, s: global, hq: Toronto, a: [Bank of Nova Scotia], c: [https://jobs.scotiabank.com]}
+      - {n: Desjardins, t: 3, s: global, hq: Montreal, c: [https://www.desjardins.com/en/careers.html]}

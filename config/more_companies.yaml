@@ -110,7 +110,7 @@ companies:
   - {name: Box, group: Top tech, uscis: [BOX INC], feeds: [{type: greenhouse, board: boxinc}]}
   - {name: Discord, group: Top tech, feeds: [{type: greenhouse, board: discord}]}
   - {name: Duolingo, group: Top tech, feeds: [{type: greenhouse, board: duolingo}]}
-  - {name: Coursera, group: Top tech, feeds: [{type: greenhouse, board: coursera}]}
+  # Coursera (now Coursera + Udemy) moved its jobs to careers.coursera.com, which has no public job feed (Dec 2026).
   - {name: Twitch, group: Top tech, feeds: [{type: greenhouse, board: twitch}]}
   - {name: Epic Games, group: Top tech, feeds: [{type: greenhouse, board: epicgames}]}
   - {name: Zscaler, group: Top tech, feeds: [{type: greenhouse, board: zscaler}]}
@@ -154,9 +154,9 @@ companies:
   # ---------------- Newer AI labs: no USCIS record when added (most barely existed then), so sponsorship is NOT verified.
   # They show as "Unknown" in the H-1B column unless the posting itself says they sponsor.
   - {name: OpenAI, group: AI labs (H-1B not verified), regions: [us, canada], feeds: [{type: ashby, board: openai}]}
-  - {name: xAI, group: AI labs (H-1B not verified), regions: [us, canada], feeds: [{type: greenhouse, board: xai}]}
+  # xAI and Cursor now hire through SpaceX ("SpaceXAI"): x.ai/careers forwards to spacex.com/careers, Cursor's
+  # Ashby board is empty and its roles are on SpaceX's Greenhouse boards (Dec 2026). SpaceX below reads both boards.
   - {name: Perplexity, group: AI labs (H-1B not verified), regions: [us, canada], feeds: [{type: ashby, board: perplexity}]}
-  - {name: Cursor, group: AI labs (H-1B not verified), regions: [us, canada], feeds: [{type: ashby, board: cursor}]}
   - {name: CoreWeave, group: AI labs (H-1B not verified), regions: [us, canada], feeds: [{type: greenhouse, board: coreweave}]}
   - {name: ElevenLabs, group: AI labs (H-1B not verified), regions: [us, canada], feeds: [{type: ashby, board: elevenlabs}]}
   - {name: Cognition, group: AI labs (H-1B not verified), regions: [us, canada], feeds: [{type: ashby, board: cognition}]}
@@ -197,10 +197,10 @@ companies:
   - {name: Lightmatter, group: Self-driving & robotics, feeds: [{type: greenhouse, board: lightmatter}]}
   - {name: d-Matrix, group: Self-driving & robotics, feeds: [{type: ashby, board: d-matrix}]}
   - {name: Anduril, group: Self-driving & robotics, tech_only: true, feeds: [{type: greenhouse, board: andurilindustries}]}
-  - {name: Shield AI, group: Self-driving & robotics, tech_only: true, feeds: [{type: lever, company: shieldai}]}
+  - {name: Shield AI, group: Self-driving & robotics, tech_only: true, feeds: [{type: ashby, board: shield}]}
   - {name: Saronic, group: Self-driving & robotics, tech_only: true, feeds: [{type: ashby, board: saronic}]}
   - {name: Zipline, group: Self-driving & robotics, tech_only: true, feeds: [{type: greenhouse, board: flyzipline}]}
-  - {name: SpaceX, group: Self-driving & robotics, tech_only: true, feeds: [{type: greenhouse, board: spacex}]}
+  - {name: SpaceX, group: Self-driving & robotics, tech_only: true, feeds: [{type: greenhouse, board: spacex}, {type: greenhouse, board: spacexglobal}]}
   - {name: Rocket Lab, group: Self-driving & robotics, tech_only: true, feeds: [{type: greenhouse, board: rocketlab}]}
 
   # ---------------- IT staffing agencies: they fill the contract roles at banks and big tech (JPMorgan, Capital One...)

@@ -72,7 +72,8 @@ CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
 UPDATABLE = ["source_type", "source_name", "company", "title", "location", "url", "posted_at", "posted_precision",
              "categories", "level", "h1b", "cap_exempt", "top_company", "salary", "description", "job_type"]
 NEW_COLUMNS = {"posted_precision": "TEXT DEFAULT 'exact'", "sources": "TEXT", "applied_at": "INTEGER",
-               "job_type": "TEXT DEFAULT ''"}  # job_type: contract | part_time | temp, as the career site labels it
+               "job_type": "TEXT DEFAULT ''",
+               "seen_at": "INTEGER"}  # seen_at: when an employer's own site last listed the job  # job_type: contract | part_time | temp, as the career site labels it
 STATUSES = ("new", "saved", "waiting", "declined", "applied", "interviewing", "offer", "rejected", "hidden")
 APPLIED_STAGES = ("applied", "interviewing", "offer", "rejected")
 
@@ -159,7 +160,7 @@ def upsert_jobs(jobs: list[dict]) -> list[dict]:
     now = int(time.time())
     if not jobs:
         return []
-    cols = ["id", "first_seen", "sources"] + UPDATABLE
+    cols = ["id", "first_seen", "sources", "seen_at"] + UPDATABLE
     placeholders = ",".join("?" for _ in cols)
 
     def rule(f):
@@ -172,7 +173,8 @@ def upsert_jobs(jobs: list[dict]) -> list[dict]:
         return f"{f}=excluded.{f}"
     updates = ",".join(rule(f) for f in UPDATABLE) + (
         ",sources=CASE WHEN instr('|' || COALESCE(jobs.sources, '') || '|', '|' || excluded.source_name || '|') > 0"
-        " THEN jobs.sources ELSE COALESCE(jobs.sources || '|', '') || excluded.source_name END")
+        " THEN jobs.sources ELSE COALESCE(jobs.sources || '|', '') || excluded.source_name END"
+        ",seen_at=COALESCE(excluded.seen_at, jobs.seen_at)")
     sql = f"INSERT INTO jobs ({','.join(cols)}) VALUES ({placeholders}) ON CONFLICT(id) DO UPDATE SET {updates}"
     ids = list({j["id"] for j in jobs})
     existing = set()
@@ -180,7 +182,9 @@ def upsert_jobs(jobs: list[dict]) -> list[dict]:
         for i in range(0, len(ids), 500):
             chunk = ids[i:i + 500]
             existing |= {r[0] for r in c.execute(f"SELECT id FROM jobs WHERE id IN ({','.join('?' * len(chunk))})", chunk)}
-    rows = [[j["id"], now, j["source_name"]] + [j.get(f) for f in UPDATABLE] for j in jobs]
+    # seen_at: an employer's own site listed it just now (other sources keep old postings around, so only these count)
+    rows = [[j["id"], now, j["source_name"], now if j.get("source_type") == "company" else None]
+            + [j.get(f) for f in UPDATABLE] for j in jobs]
     for i in range(0, len(rows), 300):  # short write transactions, one at a time
         with WRITE_LOCK, conn() as c:
             c.executemany(sql, rows[i:i + 300])
@@ -203,12 +207,19 @@ def log_fetch(source: str, count: int, error: str = "") -> None:
         c.execute("INSERT OR REPLACE INTO fetch_log VALUES (?,?,?,?)", (source, int(time.time()), count, error))
 
 
+def prune_fetch_log(days: int) -> None:
+    with WRITE_LOCK, conn() as c:
+        c.execute("DELETE FROM fetch_log WHERE last_run < ?", (int(time.time()) - days * 86400,))
+
+
 def fetch_log() -> list[dict]:
     with conn() as c:
         return [dict(r) for r in c.execute("SELECT * FROM fetch_log ORDER BY source")]
 
 
-_LISTED = ("COALESCE(posted_at, first_seen) >= ? "
+# A job is listed while it is recent, or while the employer's own site still lists it (seen in the last 3 days:
+# trading firms and AI labs keep roles open for months), or when someone has saved or applied to it.
+_LISTED = ("COALESCE(posted_at, first_seen) >= ? OR seen_at >= ? "
            "OR id IN (SELECT job_id FROM marks WHERE status NOT IN ('new', 'hidden'))")  # the jobs the lists show
 
 
@@ -217,7 +228,7 @@ def iter_jobs(max_age_days: int):
     descriptions of ~130k jobs are never all in memory together (the server has 1 GB)."""
     cutoff = int(time.time()) - max_age_days * 86400
     with conn() as c:
-        for r in c.execute(f"SELECT * FROM jobs WHERE {_LISTED} ORDER BY COALESCE(posted_at, first_seen) DESC", (cutoff,)):
+        for r in c.execute(f"SELECT * FROM jobs WHERE {_LISTED} ORDER BY COALESCE(posted_at, first_seen) DESC", (cutoff, int(time.time()) - 3 * 86400)):
             yield dict(r)
 
 
@@ -226,7 +237,7 @@ def iter_job_names(max_age_days: int):
     before the description in each row, so SQLite never reads the descriptions."""
     cutoff = int(time.time()) - max_age_days * 86400
     with conn() as c:
-        yield from c.execute(f"SELECT source_type, company, title, location FROM jobs WHERE {_LISTED}", (cutoff,))
+        yield from c.execute(f"SELECT source_type, company, title, location FROM jobs WHERE {_LISTED}", (cutoff, int(time.time()) - 3 * 86400))
 
 
 def iter_job_links(max_age_days: int):
@@ -235,7 +246,7 @@ def iter_job_links(max_age_days: int):
     with conn() as c:
         yield from c.execute(
             "SELECT source_type, company, title, location, id, url, first_seen, COALESCE(sources, source_name), "
-            f"COALESCE(description, '') != '' FROM jobs WHERE {_LISTED}", (cutoff,))
+            f"COALESCE(description, '') != '' FROM jobs WHERE {_LISTED}", (cutoff, int(time.time()) - 3 * 86400))
 
 
 def list_jobs(max_age_days: int) -> list[dict]:

@@ -1,0 +1,178 @@
+# Company directory: the Companies tab, and the AI / Trading / Business & Finance tabs.
+#
+# This file lists the sectors and their sub-segments. Each other file in this folder lists the companies of one
+# sector, best first within each sub-segment. Company fields (short names keep the lists readable):
+#   n:  name, as job posts usually write it
+#   t:  tier inside its sub-segment: 1 = the top names, 2 = strong, 3 = good / niche. An editorial call that weighs
+#       reputation, selectivity, pay, growth and hype (for AI: model quality, funding and talent pull). Change freely.
+#   s:  sub-segment key (from the list below)
+#   hq: headquarters
+#   m:  product | service | both          (defaults to the sub-segment's m)
+#   mk: who it sells to: b2b, b2c, b2g    (joined with +, defaults to the sub-segment's mk)
+#   r:  the roles students usually apply for there (defaults to the sub-segment's roles)
+#   c:  career page link(s); can be left out when the portal reads the company's job board. Links to the employer's job board (Greenhouse, Workday…) are added automatically when the
+#       portal reads that board (config/more_companies.yaml, sponsor_companies.yaml, canada_companies.yaml,
+#       finance_firms.yaml), together with whether the last read worked.
+#   a:  other names the company appears under in job posts (matching ignores case, punctuation, Inc / LLC / Corp…)
+#   also: other sectors it belongs to, with the roles there: {"health.payers": "Data Analyst, Actuarial Analyst"}
+#   note: anything worth knowing (merged, hires through another company…)
+
+sectors:
+  ai:
+    label: AI companies
+    blurb: Frontier labs, AI infrastructure and the companies building on top of them, ranked by tier inside each field.
+    subs:
+      frontier: {label: Frontier labs, m: product, mk: b2b+b2c, roles: "Research Scientist, Research Engineer, Member of Technical Staff, Software Engineer, Applied AI Engineer, Product Manager, Policy"}
+      infra: {label: Chips, compute & AI cloud, m: product, mk: b2b, roles: "ML Systems Engineer, Inference Engineer, Hardware / ASIC Engineer, Infrastructure Engineer, Solutions Architect"}
+      devtools: {label: AI coding & developer tools, m: product, mk: b2b+b2c, roles: "Software Engineer, ML Engineer, Product Engineer, Developer Advocate"}
+      agents: {label: AI agents & apps, m: product, mk: b2b+b2c, roles: "Software Engineer, Applied AI Engineer, Forward Deployed Engineer, Product Manager, Agent Engineer"}
+      enterprise: {label: Enterprise AI, data & search, m: product, mk: b2b, roles: "Software Engineer, ML Engineer, Data Engineer, Solutions Engineer, Forward Deployed Engineer"}
+      safety: {label: AI data, evaluation & safety, m: both, mk: b2b, roles: "ML Engineer, Research Engineer, Data Operations, Strategy & Operations, AI Trainer"}
+      health: {label: AI + health & biology, m: product, mk: b2b, roles: "ML Scientist, Computational Biologist, Software Engineer, Data Scientist, Clinical Data Analyst"}
+      finance: {label: AI + finance & legal, m: product, mk: b2b, roles: "Software Engineer, ML Engineer, Forward Deployed Engineer, Finance / Legal Domain Expert, Analyst"}
+      robotics: {label: AI + robotics & autonomy, m: product, mk: b2b+b2c, roles: "Robotics Engineer, Perception / ML Engineer, Controls Engineer, Embedded Software Engineer, Simulation Engineer"}
+      creative: {label: AI + voice, video & creative, m: product, mk: b2b+b2c, roles: "Research Engineer, ML Engineer, Software Engineer, Product Designer, Growth"}
+      defense: {label: AI + defense, m: product, mk: b2g, roles: "Software Engineer, Autonomy Engineer, Hardware Engineer, Forward Deployed Engineer, Program Manager"}
+
+  trading:
+    label: Trading firms & hedge funds
+    blurb: Market makers, prop shops, quant and multi-strategy funds. These firms keep roles open for months, so every posting still on their site is shown.
+    subs:
+      mm: {label: Market makers & prop trading, m: product, mk: b2b, roles: "Quant Trader, Quant Researcher, Software Engineer, FPGA / Hardware Engineer, Trading Operations"}
+      quant: {label: Quant hedge funds, m: service, mk: b2b, roles: "Quant Researcher, Quant Developer, Software Engineer, Data Scientist, Investment Analyst"}
+      multi: {label: Multi-strategy & macro funds, m: service, mk: b2b, roles: "Investment Analyst, Quant Researcher, Software Engineer, Risk Analyst, Business Operations"}
+      crypto: {label: Crypto trading, m: product, mk: b2b, roles: "Quant Trader, Quant Developer, Software Engineer, Trading Operations"}
+      commodities: {label: Energy & commodity trading, m: service, mk: b2b, roles: "Commodity Trader, Trading Analyst, Market Analyst, Risk Analyst, Graduate Program"}
+
+  ib:
+    label: Investment banks
+    blurb: Where investment banking analysts and associates start. Bulge brackets also hire for sales & trading, research and markets.
+    subs:
+      bulge: {label: Bulge bracket, m: service, mk: b2b, roles: "Investment Banking Analyst, Sales & Trading Analyst, Equity Research, Global Markets, Summer Analyst / Associate"}
+      elite: {label: Elite boutiques, m: service, mk: b2b, roles: "Investment Banking Analyst (M&A, restructuring), Summer Analyst, MBA Associate"}
+      middle: {label: Middle market & regional, m: service, mk: b2b, roles: "Investment Banking Analyst, Capital Markets Analyst, Equity Research Associate, Summer Analyst"}
+
+  am:
+    label: Asset & wealth management
+    blurb: Firms that invest other people's money, plus the big pension and sovereign funds.
+    subs:
+      am: {label: Asset managers, m: service, mk: b2b+b2c, roles: "Investment Analyst, Portfolio Analyst, Research Associate, Client Service, Rotational Analyst"}
+      wealth: {label: Wealth, brokerage & retirement, m: service, mk: b2c, roles: "Financial Advisor Associate, Wealth Management Analyst, Client Associate, Operations Analyst"}
+      pension: {label: Pension & sovereign funds, m: service, mk: b2g, roles: "Investment Analyst, Portfolio Analyst, Risk Analyst, Graduate Program"}
+
+  pe:
+    label: Private equity & venture capital
+    blurb: Buyout funds, private credit and venture firms. Most hire analysts after a few years in banking or consulting; some take new grads and summer interns.
+    subs:
+      mega: {label: Private equity · mega funds, m: service, mk: b2b, roles: "Private Equity Analyst / Associate, Capital Markets, Portfolio Operations, Investor Relations"}
+      pe: {label: Private equity · growth & mid-market, m: service, mk: b2b, roles: "Private Equity Analyst / Associate, Growth Equity Associate, Portfolio Operations"}
+      credit: {label: Private credit & alternatives, m: service, mk: b2b, roles: "Credit Analyst, Investment Analyst, Underwriting Associate, Portfolio Monitoring"}
+      vc: {label: Venture capital & accelerators, m: service, mk: b2b, roles: "Investment Analyst, Venture Associate, Platform / Talent, Scout. Their portfolio job boards list thousands of startup roles."}
+
+  banks:
+    label: Banks
+    blurb: Commercial and retail banks. Many run analyst programs in finance, risk, technology and operations.
+    subs:
+      us: {label: US banks, m: service, mk: b2b+b2c, roles: "Financial Analyst, Credit Analyst, Risk Analyst, Technology Analyst, Leadership Development Program"}
+      global: {label: Global banks, m: service, mk: b2b+b2c, roles: "Investment Banking Analyst, Markets Analyst, Risk Analyst, Technology Analyst, Graduate Program"}
+
+  fintech:
+    label: Fintech & payments
+    blurb: Payments networks, consumer fintech, B2B financial software and crypto.
+    subs:
+      payments: {label: Payments & cards, m: product, mk: b2b+b2c, roles: "Software Engineer, Data Analyst, Product Manager, Risk / Fraud Analyst, Finance Associate"}
+      consumer: {label: Consumer fintech & brokers, m: product, mk: b2c, roles: "Software Engineer, Product Manager, Data Analyst, Strategy & Operations, Risk Analyst"}
+      b2b: {label: B2B fintech & financial infrastructure, m: product, mk: b2b, roles: "Software Engineer, Product Manager, Strategy & Operations, Account Executive, Risk Analyst"}
+      crypto: {label: Crypto & digital assets, m: product, mk: b2b+b2c, roles: "Software Engineer, Blockchain Engineer, Quant Analyst, Compliance Analyst, Product Manager"}
+
+  findata:
+    label: Financial data, exchanges & ratings
+    blurb: The data, terminals, exchanges and ratings the markets run on.
+    subs:
+      data: {label: Financial data & analytics, m: product, mk: b2b, roles: "Financial Data Analyst, Software Engineer, Research Analyst, Product Specialist, Sales Analyst"}
+      exchanges: {label: Exchanges & market infrastructure, m: product, mk: b2b, roles: "Software Engineer, Market Operations Analyst, Quant Analyst, Product Analyst"}
+      ratings: {label: Ratings, credit bureaus & housing finance, m: service, mk: b2b, roles: "Credit / Ratings Analyst, Data Scientist, Financial Analyst, Risk Analyst"}
+
+  insurance:
+    label: Insurance
+    blurb: Insurers hire actuaries, underwriters, analysts and data scientists, with many rotational programs.
+    subs:
+      pc: {label: Property & casualty, m: product, mk: b2b+b2c, roles: "Actuarial Analyst, Underwriting Analyst, Data Scientist, Claims Analyst, Leadership Program"}
+      life: {label: Life, retirement & annuities, m: product, mk: b2c, roles: "Actuarial Analyst, Investment Analyst, Financial Analyst, Rotational Program"}
+      insurtech: {label: Insurtech, m: product, mk: b2c, roles: "Software Engineer, Data Scientist, Actuarial Analyst, Product Manager"}
+
+  consulting:
+    label: Consulting & professional services
+    blurb: Strategy, accounting, economic and technology consulting. The classic path for business, economics and MBA students.
+    subs:
+      mbb: {label: Strategy consulting · MBB, m: service, mk: b2b, roles: "Business Analyst, Associate Consultant, Summer Associate (MBA), Data Scientist"}
+      strategy: {label: Strategy & management consulting, m: service, mk: b2b, roles: "Consultant, Business Analyst, Associate, Summer Consultant"}
+      big4: {label: Big 4 & accounting firms, m: service, mk: b2b, roles: "Audit / Assurance Associate, Tax Associate, Advisory / Consulting Analyst, Deal Advisory, Risk Consulting"}
+      econ: {label: Economic & litigation consulting, m: service, mk: b2b, roles: "Research Analyst, Economic Analyst, Associate (PhD), Data Scientist"}
+      tech: {label: Tech & IT services, m: service, mk: b2b, roles: "Technology Analyst, Software Engineer, Business Analyst, Data Analyst, Consultant"}
+
+  software:
+    label: Software & internet
+    blurb: Big tech, enterprise software, cloud, security and consumer apps.
+    subs:
+      bigtech: {label: Big tech, m: product, mk: b2b+b2c, roles: "Software Engineer, Product Manager, Data Scientist, Business / Finance Analyst, Rotational Program"}
+      enterprise: {label: Enterprise software & SaaS, m: product, mk: b2b, roles: "Software Engineer, Product Manager, Solutions Engineer, Business Analyst, Account Executive"}
+      cloud: {label: Cloud, data & infrastructure, m: product, mk: b2b, roles: "Software Engineer, Infrastructure Engineer, Solutions Architect, Data Engineer"}
+      security: {label: Cybersecurity, m: product, mk: b2b, roles: "Security Engineer, Software Engineer, Threat Analyst, Solutions Engineer"}
+      consumer: {label: Consumer internet & social, m: product, mk: b2c, roles: "Software Engineer, Product Manager, Data Scientist, Product Designer, Growth Marketing"}
+      marketplaces: {label: E-commerce, marketplaces & travel, m: product, mk: b2c, roles: "Software Engineer, Product Manager, Data Scientist, Strategy & Operations, Business Analyst"}
+      devtools: {label: Developer tools, m: product, mk: b2b, roles: "Software Engineer, Developer Advocate, Solutions Engineer, Product Manager"}
+
+  hardware:
+    label: Semiconductors & hardware
+    blurb: Chip designers, chip makers, chip tools and device makers.
+    subs:
+      semis: {label: Semiconductors & chip tools, m: product, mk: b2b, roles: "Hardware / ASIC Engineer, Design Verification, Embedded Software, Process Engineer, Product Engineer"}
+      devices: {label: Devices, networking & electronics, m: product, mk: b2b+b2c, roles: "Hardware Engineer, Firmware Engineer, Software Engineer, Product Manager, Supply Chain Analyst"}
+
+  health:
+    label: Health & life sciences
+    blurb: Health insurers and care companies, pharma, biotech, medical devices, health tech and hospitals.
+    subs:
+      payers: {label: Health insurers, pharmacy & care services, m: service, mk: b2b+b2c, roles: "Data Analyst, Actuarial Analyst, Software Engineer, Healthcare Consultant, Leadership Development Program"}
+      pharma: {label: Pharma, m: product, mk: b2b, roles: "Data Scientist, Biostatistician, Research Associate, Commercial / Marketing Analyst, Finance Rotational Program"}
+      biotech: {label: Biotech & genomics, m: product, mk: b2b, roles: "Research Associate, Computational Biologist, Data Scientist, Software Engineer"}
+      medtech: {label: Medical devices & lab tools, m: product, mk: b2b, roles: "R&D Engineer, Quality Engineer, Software Engineer, Field Clinical Engineer, Sales Associate"}
+      healthtech: {label: Health tech, m: product, mk: b2b+b2c, roles: "Software Engineer, Data Scientist, Product Manager, Clinical Operations, Strategy & Operations"}
+      providers: {label: Hospitals & research centers, m: service, mk: b2c, roles: "Data Analyst, Research Assistant, Software Engineer, Clinical Research Coordinator, Financial Analyst"}
+
+  consumer:
+    label: Consumer, retail & brands
+    blurb: Retailers, restaurants and the big consumer brands. Strong for marketing, brand management, supply chain and finance.
+    subs:
+      retail: {label: Retail & restaurants, m: both, mk: b2c, roles: "Merchandising Analyst, Supply Chain Analyst, Data Analyst, Software Engineer, Store Leadership Program"}
+      cpg: {label: Consumer goods, food & fashion, m: product, mk: b2c, roles: "Brand / Marketing Associate, Sales Analyst, Supply Chain Analyst, Finance Analyst, Data Scientist"}
+
+  media:
+    label: Media, entertainment & gaming
+    blurb: Streaming, studios, games, music, news and sports.
+    subs:
+      streaming: {label: Streaming, studios & TV, m: product, mk: b2c, roles: "Software Engineer, Data Scientist, Content Strategy Analyst, Marketing Associate, Finance Analyst"}
+      gaming: {label: Gaming, m: product, mk: b2c, roles: "Game Engineer, Software Engineer, Game Designer, Data Analyst, Product Manager"}
+      music: {label: Music, audio & live events, m: product, mk: b2c, roles: "Software Engineer, Data Scientist, Marketing Associate, Business Analyst"}
+      news: {label: News, publishing & information, m: product, mk: b2b+b2c, roles: "Software Engineer, Data Journalist, Product Manager, Audience Analyst"}
+      sports: {label: Sports, betting & fan businesses, m: product, mk: b2c, roles: "Data Analyst, Software Engineer, Business Strategy Analyst, Partnerships, Trading Analyst (betting)"}
+
+  industrial:
+    label: Auto, aerospace, defense & energy
+    blurb: Cars and EVs, rockets and aircraft, defense, energy and the industrial giants.
+    subs:
+      auto: {label: Automotive & EV, m: product, mk: b2c, roles: "Software Engineer, Autonomy / ADAS Engineer, Mechanical Engineer, Supply Chain Analyst, Finance Rotational Program"}
+      aerospace: {label: Aerospace & space, m: product, mk: b2b+b2g, roles: "Software Engineer, Avionics / GNC Engineer, Mechanical Engineer, Manufacturing Engineer"}
+      defense: {label: Defense & government services, m: both, mk: b2g, roles: "Software Engineer, Systems Engineer, Cyber Analyst, Program Analyst (many need US citizenship)"}
+      energy: {label: Energy, utilities & climate, m: product, mk: b2b+b2c, roles: "Energy Analyst, Trading Analyst, Data Scientist, Engineer, Graduate Program"}
+      industrial: {label: Industrials & manufacturing, m: product, mk: b2b, roles: "Software Engineer, Data Analyst, Supply Chain Analyst, Finance Leadership Program, Engineer"}
+      telecom: {label: Telecom & connectivity, m: service, mk: b2b+b2c, roles: "Software Engineer, Network Engineer, Data Analyst, Finance / Strategy Analyst"}
+
+  public:
+    label: Economics, policy & public sector
+    blurb: Central banks, regulators, international organizations and think tanks. The main path for economics majors who want research or policy work.
+    subs:
+      central: {label: Central banks & regulators, m: service, mk: b2g, roles: "Research Assistant (economics), Financial Analyst, Bank Examiner, Data Scientist"}
+      intl: {label: International organizations, m: service, mk: b2g, roles: "Young Professionals Program, Research Analyst, Economist, Internship"}
+      think: {label: Think tanks & research institutes, m: service, mk: b2g, roles: "Research Assistant, Research Analyst, Data Analyst, Policy Analyst"}

@@ -37,7 +37,7 @@ companies:
   - {name: Ada, group: Canada tech, regions: [canada], every_hours: 2, feeds: [{type: greenhouse, board: ada18}]}
   - {name: League, group: Canada tech, regions: [canada], every_hours: 2, feeds: [{type: greenhouse, board: leagueinc}]}
   - {name: Tailscale, group: Canada tech, regions: [canada], every_hours: 2, feeds: [{type: greenhouse, board: tailscale}]}
-  - {name: Hootsuite, group: Canada tech, regions: [canada], every_hours: 2, feeds: [{type: smartrecruiters, company: hootsuite}]}
+  - {name: Hootsuite, group: Canada tech, regions: [canada], every_hours: 2, feeds: [{type: greenhouse, board: hootsuite}]}
   - {name: Ubisoft, group: Canada tech, regions: [canada], every_hours: 2, feeds: [{type: smartrecruiters, company: Ubisoft2}]}
   - {name: BlackBerry, group: Canada tech, regions: [canada], every_hours: 2, feeds: [{type: workday, tenant: bb, wd: wd3, site: BlackBerry}]}
   - {name: Arctic Wolf, group: Canada tech, regions: [canada], every_hours: 2, feeds: [{type: workday, tenant: arcticwolf, wd: wd1, site: External}]}

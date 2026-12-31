@@ -1,0 +1,200 @@
+# Software & internet, and semiconductors & hardware, best first inside each sub-segment (fields: see _sectors.yaml).
+blocks:
+  - sector: software
+    companies:
+      # ---------------- Big tech
+      - {n: Google, t: 1, s: bigtech, hq: Mountain View, a: [Alphabet, Google LLC, YouTube], also: {"ai.frontier": {t: 1, r: "Research Scientist, Software Engineer (Gemini)"}}, c: [https://www.google.com/about/careers/applications/]}
+      - {n: Meta, t: 1, s: bigtech, hq: Menlo Park, a: [Meta Platforms, Facebook, Instagram, WhatsApp], also: {"ai.frontier": {t: 1, r: "Research Scientist, AI Research Engineer"}}, c: [https://www.metacareers.com]}
+      - {n: Apple, t: 1, s: bigtech, hq: Cupertino, also: {"hardware.devices": {t: 1, r: "Hardware Engineer, Silicon Engineer"}}, c: [https://jobs.apple.com]}
+      - {n: Microsoft, t: 1, s: bigtech, hq: Redmond, also: {"ai.frontier": {t: 2, r: "Applied Scientist, AI Engineer"}, "software.cloud": {t: 1, r: "Software Engineer (Azure)"}}, c: [https://careers.microsoft.com]}
+      - {n: Amazon, t: 1, s: bigtech, hq: Seattle, a: [Amazon Web Services, AWS, Amazon.com], also: {"software.cloud": {t: 1, r: "Software Development Engineer (AWS), Solutions Architect"}, "consumer.retail": {t: 1, r: "Area Manager, Supply Chain Analyst, Pathways Operations"}}, c: [https://www.amazon.jobs]}
+      - {n: Netflix, t: 1, s: bigtech, hq: Los Gatos, also: {"media.streaming": {t: 1, r: "Software Engineer, Data Scientist, Content Analyst"}}, c: [https://explore.jobs.netflix.net/careers]}
+      - {n: TikTok, t: 1, s: bigtech, hq: Los Angeles / Singapore, a: [ByteDance], also: {"software.consumer": {t: 1, r: "Software Engineer, Product Manager, Data Scientist"}}, c: [https://lifeattiktok.com, https://jobs.bytedance.com/en/]}
+      - {n: Oracle, t: 2, s: bigtech, hq: Austin, also: {"software.cloud": {t: 2, r: "Software Engineer (OCI)"}}, c: [https://careers.oracle.com]}
+      - {n: Salesforce, t: 2, s: bigtech, hq: San Francisco, c: [https://careers.salesforce.com]}
+      - {n: Adobe, t: 2, s: bigtech, hq: San Jose, c: [https://careers.adobe.com]}
+      - {n: IBM, t: 2, s: bigtech, hq: Armonk NY, c: [https://www.ibm.com/careers]}
+      - {n: Uber, t: 2, s: bigtech, hq: San Francisco, also: {"software.marketplaces": {t: 1, r: "Software Engineer, Data Scientist, Operations"}}, c: [https://www.uber.com/us/en/careers/]}
+      - {n: LinkedIn, t: 2, s: bigtech, hq: Sunnyvale, note: "Part of Microsoft.", c: [https://careers.linkedin.com]}
+      - {n: Cisco, t: 2, s: bigtech, hq: San Jose, also: {"hardware.devices": {t: 2, r: "Network / Hardware Engineer"}}, c: [https://jobs.cisco.com]}
+      # ---------------- Enterprise software & SaaS
+      - {n: ServiceNow, t: 1, s: enterprise, hq: Santa Clara, c: [https://careers.servicenow.com]}
+      - {n: Intuit, t: 1, s: enterprise, hq: Mountain View, a: [TurboTax, Credit Karma, QuickBooks], also: {"fintech.consumer": {t: 2, r: "Software Engineer, Data Scientist, Product Manager"}}, c: [https://jobs.intuit.com]}
+      - {n: Figma, t: 1, s: enterprise, hq: San Francisco, c: [https://www.figma.com/careers/]}
+      - {n: Workday, t: 2, s: enterprise, hq: Pleasanton, c: [https://www.workday.com/en-us/company/careers/overview.html]}
+      - {n: Atlassian, t: 2, s: enterprise, hq: Sydney / San Francisco, c: [https://www.atlassian.com/company/careers]}
+      - {n: HubSpot, t: 2, s: enterprise, hq: Cambridge MA, c: [https://www.hubspot.com/careers]}
+      - {n: SAP, t: 2, s: enterprise, hq: Walldorf, c: [https://jobs.sap.com]}
+      - {n: Autodesk, t: 2, s: enterprise, hq: San Francisco, c: [https://www.autodesk.com/careers]}
+      - {n: Notion, t: 2, s: enterprise, hq: San Francisco, c: [https://www.notion.com/careers]}
+      - {n: Canva, t: 2, s: enterprise, hq: Sydney, mk: b2b+b2c, c: [https://www.canva.com/careers/]}
+      - {n: Rippling, t: 2, s: enterprise, hq: San Francisco, c: [https://www.rippling.com/careers]}
+      - {n: Deel, t: 2, s: enterprise, hq: San Francisco, c: [https://www.deel.com/careers]}
+      - {n: Samsara, t: 2, s: enterprise, hq: San Francisco, c: [https://www.samsara.com/company/careers]}
+      - {n: Epic Systems, t: 2, s: enterprise, hq: Verona WI, a: [Epic], also: {"health.healthtech": {t: 1, r: "Software Developer, Technical Solutions Engineer, Project Manager"}}, c: [https://careers.epic.com]}
+      - {n: Veeva Systems, t: 2, s: enterprise, hq: Pleasanton, a: [Veeva], also: {"health.healthtech": {t: 2, r: "Software Engineer, Associate Consultant"}}, c: [https://careers.veeva.com]}
+      - {n: Zoom, t: 3, s: enterprise, hq: San Jose, a: [Zoom Video Communications], c: [https://careers.zoom.us]}
+      - {n: Asana, t: 3, s: enterprise, hq: San Francisco, c: [https://asana.com/jobs]}
+      - {n: Airtable, t: 3, s: enterprise, hq: San Francisco, c: [https://airtable.com/careers]}
+      - {n: monday.com, t: 3, s: enterprise, hq: Tel Aviv / New York, c: [https://monday.com/careers]}
+      - {n: Dropbox, t: 3, s: enterprise, hq: San Francisco, c: [https://jobs.dropbox.com]}
+      - {n: Box, t: 3, s: enterprise, hq: Redwood City, c: [https://careers.box.com]}
+      - {n: DocuSign, t: 3, s: enterprise, hq: San Francisco, c: [https://careers.docusign.com]}
+      - {n: Twilio, t: 3, s: enterprise, hq: San Francisco, c: [https://www.twilio.com/en-us/company/jobs]}
+      - {n: Klaviyo, t: 3, s: enterprise, hq: Boston, c: [https://www.klaviyo.com/careers]}
+      - {n: Gusto, t: 3, s: enterprise, hq: San Francisco, c: [https://gusto.com/about/careers]}
+      - {n: Toast, t: 3, s: enterprise, hq: Boston, c: [https://careers.toasttab.com]}
+      - {n: Procore, t: 3, s: enterprise, hq: Carpinteria CA, c: [https://careers.procore.com]}
+      - {n: Verkada, t: 3, s: enterprise, hq: San Mateo, c: [https://www.verkada.com/careers/]}
+      - {n: Navan, t: 3, s: enterprise, hq: Palo Alto, c: [https://navan.com/careers]}
+      - {n: Ironclad, t: 3, s: enterprise, hq: San Francisco, c: [https://ironcladapp.com/careers/]}
+      - {n: Benchling, t: 3, s: enterprise, hq: San Francisco, c: [https://www.benchling.com/careers]}
+      - {n: Retool, t: 3, s: enterprise, hq: San Francisco, c: [https://retool.com/careers]}
+      - {n: Linear, t: 3, s: enterprise, hq: San Francisco, c: [https://linear.app/careers]}
+      - {n: Appian, t: 3, s: enterprise, hq: McLean VA, c: [https://appian.com/]}
+      - {n: Guidewire, t: 3, s: enterprise, hq: San Mateo, c: [https://careers.guidewire.com]}
+      - {n: Manhattan Associates, t: 3, s: enterprise, hq: Atlanta, c: [https://www.manh.com/careers]}
+      - {n: Tyler Technologies, t: 3, s: enterprise, hq: Plano TX, mk: b2g, c: [https://www.tylertech.com/careers]}
+      - {n: Clio, t: 3, s: enterprise, hq: Vancouver, c: [https://www.clio.com/about/careers/]}
+      - {n: Freshworks, t: 3, s: enterprise, hq: San Mateo / Chennai, c: [https://www.freshworks.com/company/careers/]}
+      - {n: Zoho, t: 3, s: enterprise, hq: Chennai, c: [https://www.zoho.com/careers/]}
+      - {n: Sprinklr, t: 3, s: enterprise, hq: New York, c: [https://www.sprinklr.com/careers/]}
+      # ---------------- Cloud, data & infrastructure
+      - {n: Datadog, t: 1, s: cloud, hq: New York, c: [https://careers.datadoghq.com]}
+      - {n: Cloudflare, t: 1, s: cloud, hq: San Francisco, c: [https://www.cloudflare.com/careers/]}
+      - {n: MongoDB, t: 2, s: cloud, hq: New York, c: [https://www.mongodb.com/company/careers]}
+      - {n: Supabase, t: 2, s: cloud, hq: Remote, c: [https://supabase.com/careers]}
+      - {n: ClickHouse, t: 2, s: cloud, hq: San Francisco, c: [https://clickhouse.com/company/careers]}
+      - {n: Pure Storage, t: 2, s: cloud, hq: Santa Clara, c: [https://www.purestorage.com/company/careers.html]}
+      - {n: Rubrik, t: 2, s: cloud, hq: Palo Alto, c: [https://www.rubrik.com/company/careers]}
+      - {n: Confluent, t: 3, s: cloud, hq: Mountain View, c: [https://careers.confluent.io]}
+      - {n: Elastic, t: 3, s: cloud, hq: San Francisco / Amsterdam, c: [https://www.elastic.co/careers/]}
+      - {n: Fastly, t: 3, s: cloud, hq: San Francisco, c: [https://www.fastly.com/about/careers]}
+      - {n: DigitalOcean, t: 3, s: cloud, hq: New York, c: [https://www.digitalocean.com/careers]}
+      - {n: New Relic, t: 3, s: cloud, hq: San Francisco, c: [https://newrelic.careers]}
+      - {n: PagerDuty, t: 3, s: cloud, hq: San Francisco, c: [https://careers.pagerduty.com]}
+      - {n: Grafana Labs, t: 3, s: cloud, hq: Remote, c: [https://grafana.com/about/careers/]}
+      - {n: Cockroach Labs, t: 3, s: cloud, hq: New York, a: [CockroachDB], c: [https://www.cockroachlabs.com/careers/]}
+      - {n: Temporal, t: 3, s: cloud, hq: Seattle, a: [Temporal Technologies], c: [https://temporal.io/careers]}
+      - {n: Fivetran, t: 3, s: cloud, hq: Oakland, c: [https://www.fivetran.com/careers]}
+      - {n: dbt Labs, t: 3, s: cloud, hq: Philadelphia, c: [https://www.getdbt.com/dbt-labs/open-roles]}
+      - {n: Nutanix, t: 3, s: cloud, hq: San Jose, c: [https://www.nutanix.com/company/careers]}
+      - {n: NetApp, t: 3, s: cloud, hq: San Jose, c: [https://careers.netapp.com]}
+      - {n: Equinix, t: 3, s: cloud, hq: Redwood City, c: [https://careers.equinix.com]}
+      - {n: Cohesity, t: 3, s: cloud, hq: San Jose, c: [https://www.cohesity.com/company/careers/]}
+      # ---------------- Cybersecurity
+      - {n: CrowdStrike, t: 1, s: security, hq: Austin, a: [Crowdstrike], c: [https://www.crowdstrike.com/careers/]}
+      - {n: Palo Alto Networks, t: 1, s: security, hq: Santa Clara, c: [https://jobs.paloaltonetworks.com]}
+      - {n: Wiz, t: 1, s: security, hq: New York / Tel Aviv, note: "Being bought by Google.", c: [https://www.wiz.io/careers]}
+      - {n: Zscaler, t: 2, s: security, hq: San Jose, c: [https://www.zscaler.com/careers]}
+      - {n: Okta, t: 2, s: security, hq: San Francisco, c: [https://www.okta.com/company/careers/]}
+      - {n: Fortinet, t: 2, s: security, hq: Sunnyvale, c: [https://www.fortinet.com/corporate/careers]}
+      - {n: SentinelOne, t: 3, s: security, hq: Mountain View, c: [https://www.sentinelone.com/careers/]}
+      - {n: Abnormal Security, t: 3, s: security, hq: San Francisco, a: [Abnormal AI], c: [https://abnormal.ai/careers]}
+      - {n: Cyera, t: 3, s: security, hq: New York, c: [https://www.cyera.com/careers]}
+      - {n: Snyk, t: 3, s: security, hq: Boston, c: [https://snyk.io/careers/]}
+      - {n: 1Password, t: 3, s: security, hq: Toronto, c: [https://1password.com/careers]}
+      - {n: Arctic Wolf, t: 3, s: security, hq: Eden Prairie MN, c: [https://arcticwolf.com/company/careers/]}
+      - {n: Vanta, t: 3, s: security, hq: San Francisco, c: [https://www.vanta.com/company/careers]}
+      - {n: Tailscale, t: 3, s: security, hq: Toronto, c: [https://tailscale.com/careers]}
+      - {n: Proofpoint, t: 3, s: security, hq: Sunnyvale, c: [https://www.proofpoint.com/us/company/careers]}
+      - {n: Illumio, t: 3, s: security, hq: Sunnyvale, c: [https://www.illumio.com/careers]}
+      - {n: Chainguard, t: 3, s: security, hq: Kirkland WA, c: [https://www.chainguard.dev/careers]}
+      - {n: Rapid7, t: 3, s: security, hq: Boston, c: [https://careers.rapid7.com]}
+      - {n: Tenable, t: 3, s: security, hq: Columbia MD, c: [https://careers.tenable.com]}
+      # ---------------- Consumer internet & social
+      - {n: Snap, t: 2, s: consumer, hq: Santa Monica, a: [Snap Inc, Snapchat], c: [https://careers.snap.com]}
+      - {n: Pinterest, t: 2, s: consumer, hq: San Francisco, c: [https://www.pinterestcareers.com]}
+      - {n: Reddit, t: 2, s: consumer, hq: San Francisco, c: [https://www.redditinc.com/careers]}
+      - {n: Discord, t: 2, s: consumer, hq: San Francisco, c: [https://discord.com/careers]}
+      - {n: Duolingo, t: 2, s: consumer, hq: Pittsburgh, c: [https://careers.duolingo.com]}
+      - {n: Grammarly, t: 3, s: consumer, hq: San Francisco, c: [https://www.grammarly.com/jobs]}
+      - {n: Nextdoor, t: 3, s: consumer, hq: San Francisco, c: [https://about.nextdoor.com/careers/]}
+      - {n: Match Group, t: 3, s: consumer, hq: Dallas, a: [Tinder, Hinge], c: [https://mtch.com/careers]}
+      - {n: Bumble, t: 3, s: consumer, hq: Austin, c: [https://bumble.com/]}
+      - {n: Yelp, t: 3, s: consumer, hq: San Francisco, c: [https://www.yelp.careers]}
+      - {n: Strava, t: 3, s: consumer, hq: San Francisco, c: [https://www.strava.com/careers]}
+      - {n: Coursera, t: 3, s: consumer, hq: Mountain View, a: [Coursera + Udemy, Udemy], note: "Merged with Udemy; jobs are on careers.coursera.com, which has no public feed.", c: [https://careers.coursera.com]}
+      # ---------------- E-commerce, marketplaces & travel
+      - {n: Airbnb, t: 1, s: marketplaces, hq: San Francisco, c: [https://careers.airbnb.com]}
+      - {n: DoorDash, t: 1, s: marketplaces, hq: San Francisco, c: [https://careers.doordash.com]}
+      - {n: Shopify, t: 1, s: marketplaces, hq: Ottawa, mk: b2b, c: [https://www.shopify.com/careers]}
+      - {n: Instacart, t: 2, s: marketplaces, hq: San Francisco, a: [Maplebear], c: [https://instacart.careers]}
+      - {n: Lyft, t: 2, s: marketplaces, hq: San Francisco, c: [https://www.lyft.com/careers]}
+      - {n: Booking Holdings, t: 2, s: marketplaces, hq: Norwalk CT, a: [Booking.com, Priceline, Kayak], c: [https://www.bookingholdings.com/careers]}
+      - {n: Expedia, t: 2, s: marketplaces, hq: Seattle, a: [Expedia Group], c: [https://careers.expediagroup.com]}
+      - {n: eBay, t: 2, s: marketplaces, hq: San Jose, c: [https://jobs.ebayinc.com]}
+      - {n: Zillow, t: 2, s: marketplaces, hq: Seattle, c: [https://www.zillow.com/careers/]}
+      - {n: Coupang, t: 2, s: marketplaces, hq: Seattle / Seoul, c: [https://www.coupang.jobs]}
+      - {n: MercadoLibre, t: 2, s: marketplaces, hq: Montevideo / Buenos Aires, a: [Mercado Libre], c: [https://careers-meli.mercadolibre.com]}
+      - {n: Flipkart, t: 2, s: marketplaces, hq: Bengaluru, c: [https://www.flipkartcareers.com]}
+      - {n: Etsy, t: 3, s: marketplaces, hq: Brooklyn, c: [https://careers.etsy.com]}
+      - {n: Wayfair, t: 3, s: marketplaces, hq: Boston, c: [https://www.aboutwayfair.com/careers]}
+      - {n: Chewy, t: 3, s: marketplaces, hq: Dania Beach FL, c: [https://careers.chewy.com]}
+      - {n: TripAdvisor, t: 3, s: marketplaces, hq: Needham MA, a: [Tripadvisor], c: [https://careers.tripadvisor.com]}
+      - {n: Hopper, t: 3, s: marketplaces, hq: Montreal, c: [https://hopper.com/careers]}
+      - {n: Faire, t: 3, s: marketplaces, hq: San Francisco, mk: b2b, c: [https://www.faire.com/careers]}
+      - {n: Flexport, t: 3, s: marketplaces, hq: San Francisco, mk: b2b, c: [https://www.flexport.com/careers/]}
+      - {n: Opendoor, t: 3, s: marketplaces, hq: San Francisco, c: [https://www.opendoor.com/careers]}
+      - {n: Carvana, t: 3, s: marketplaces, hq: Tempe AZ, c: [https://www.carvana.com/careers]}
+      - {n: CarGurus, t: 3, s: marketplaces, hq: Cambridge MA, c: [https://careers.cargurus.com]}
+      - {n: Swiggy, t: 3, s: marketplaces, hq: Bengaluru, c: [https://careers.swiggy.com]}
+      - {n: Meesho, t: 3, s: marketplaces, hq: Bengaluru, c: [https://www.meesho.io/jobs]}
+      # ---------------- Developer tools
+      - {n: Vercel, t: 2, s: devtools, hq: San Francisco, also: {"ai.devtools": {t: 2, r: "Software Engineer (v0)"}}, c: [https://vercel.com/careers]}
+      - {n: GitLab, t: 3, s: devtools, hq: Remote, c: [https://about.gitlab.com/jobs/]}
+      - {n: JetBrains, t: 3, s: devtools, hq: Prague / Amsterdam, c: [https://www.jetbrains.com/careers/]}
+      - {n: Postman, t: 3, s: devtools, hq: San Francisco / Bengaluru, c: [https://www.postman.com/company/careers/]}
+      - {n: Docker, t: 3, s: devtools, hq: Palo Alto, c: [https://www.docker.com/careers/]}
+      - {n: Sentry, t: 3, s: devtools, hq: San Francisco, c: [https://sentry.io/careers/]}
+      - {n: Netlify, t: 3, s: devtools, hq: San Francisco, c: [https://www.netlify.com/careers/]}
+      - {n: LaunchDarkly, t: 3, s: devtools, hq: Oakland, c: [https://launchdarkly.com/careers/]}
+      - {n: HackerRank, t: 3, s: devtools, hq: Mountain View / Bengaluru, c: [https://www.hackerrank.com/careers/]}
+      - {n: BrowserStack, t: 3, s: devtools, hq: Mumbai / Dublin, c: [https://www.browserstack.com/careers]}
+
+  - sector: hardware
+    companies:
+      # ---------------- Semiconductors & chip tools
+      - {n: TSMC, t: 1, s: semis, hq: Hsinchu / Phoenix, a: [Taiwan Semiconductor], c: [https://careers.tsmc.com]}
+      - {n: AMD, t: 1, s: semis, hq: Santa Clara, a: [Advanced Micro Devices], c: [https://careers.amd.com]}
+      - {n: Qualcomm, t: 1, s: semis, hq: San Diego, c: [https://careers.qualcomm.com]}
+      - {n: Broadcom, t: 1, s: semis, hq: Palo Alto, a: [VMware], c: [https://www.broadcom.com/company/careers]}
+      - {n: ASML, t: 1, s: semis, hq: Veldhoven, c: [https://www.asml.com/en/careers]}
+      - {n: Synopsys, t: 1, s: semis, hq: Sunnyvale, c: [https://careers.synopsys.com]}
+      - {n: Cadence Design Systems, t: 1, s: semis, hq: San Jose, a: [Cadence], c: [https://www.cadence.com/en_US/home/company/careers.html]}
+      - {n: Intel, t: 2, s: semis, hq: Santa Clara, c: [https://jobs.intel.com]}
+      - {n: Applied Materials, t: 2, s: semis, hq: Santa Clara, c: [https://www.appliedmaterials.com/us/en/careers.html]}
+      - {n: Lam Research, t: 2, s: semis, hq: Fremont, c: [https://careers.lamresearch.com]}
+      - {n: KLA, t: 2, s: semis, hq: Milpitas, a: [KLA Corporation], c: [https://www.kla.com/careers]}
+      - {n: Micron, t: 2, s: semis, hq: Boise, a: [Micron Technology], c: [https://careers.micron.com]}
+      - {n: Texas Instruments, t: 2, s: semis, hq: Dallas, a: [TI], c: [https://careers.ti.com]}
+      - {n: Analog Devices, t: 2, s: semis, hq: Wilmington MA, a: [ADI], c: [https://www.analog.com/en/about-adi/careers.html]}
+      - {n: Marvell, t: 2, s: semis, hq: Santa Clara, a: [Marvell Technology], c: [https://www.marvell.com/company/careers.html]}
+      - {n: Arm, t: 2, s: semis, hq: Cambridge UK, a: [Arm Holdings, ARM], c: [https://careers.arm.com]}
+      - {n: SK hynix, t: 2, s: semis, hq: Icheon / San Jose, a: [SK hynix memory solutions America Inc], c: [https://www.skhynix.com/careers]}
+      - {n: NXP, t: 3, s: semis, hq: Eindhoven, a: [NXP Semiconductors], c: [https://www.nxp.com/]}
+      - {n: Microchip Technology, t: 3, s: semis, hq: Chandler AZ, a: [Microchip], c: [https://careers.microchip.com]}
+      - {n: GlobalFoundries, t: 3, s: semis, hq: Malta NY, c: [https://gf.com/careers/]}
+      - {n: Western Digital, t: 3, s: semis, hq: San Jose, c: [https://www.westerndigital.com/careers]}
+      - {n: Astera Labs, t: 3, s: semis, hq: Santa Clara, c: [https://www.asteralabs.com/careers/]}
+      - {n: SiFive, t: 3, s: semis, hq: Santa Clara, c: [https://www.sifive.com/careers]}
+      # ---------------- Devices, networking & electronics
+      - {n: Samsung, t: 1, s: devices, hq: Suwon / San Jose, a: [Samsung Electronics, Samsung Semiconductor, Samsung Research, Samsung Research America, Samsung Electronics America, Samsung AI Research Center], c: [https://www.samsung.com/us/careers/]}
+      - {n: Dell Technologies, t: 2, s: devices, hq: Round Rock TX, a: [Dell], c: [https://jobs.dell.com]}
+      - {n: Arista Networks, t: 2, s: devices, hq: Santa Clara, a: [Arista], c: [https://www.arista.com/en/careers]}
+      - {n: HP, t: 2, s: devices, hq: Palo Alto, a: [HP Inc], c: [https://jobs.hp.com]}
+      - {n: Hewlett Packard Enterprise, t: 2, s: devices, hq: Houston, a: [HPE, Juniper Networks], c: [https://careers.hpe.com]}
+      - {n: Sony, t: 2, s: devices, hq: Tokyo / San Diego, a: [Sony Interactive Entertainment, PlayStation], also: {"media.gaming": {t: 1, r: "Game Engineer (PlayStation)"}}, c: [https://www.sony.com/en/SonyInfo/Careers/]}
+      - {n: Garmin, t: 3, s: devices, hq: Olathe KS, c: [https://careers.garmin.com]}
+      - {n: Logitech, t: 3, s: devices, hq: Lausanne / San Jose, c: [https://www.logitech.com/en-us/careers.html]}
+      - {n: Bose, t: 3, s: devices, hq: Framingham MA, c: [https://www.bose.com/careers]}
+      - {n: Sonos, t: 3, s: devices, hq: Santa Barbara, c: [https://www.sonos.com/]}
+      - {n: Ciena, t: 3, s: devices, hq: Hanover MD, c: [https://www.ciena.com/careers]}
+      - {n: Keysight, t: 3, s: devices, hq: Santa Rosa, a: [Keysight Technologies], c: [https://jobs.keysight.com]}
+      - {n: Zebra Technologies, t: 3, s: devices, hq: Lincolnshire IL, a: [Zebra], c: [https://www.zebra.com/us/en/about-zebra/careers.html]}
+      - {n: Motorola Solutions, t: 3, s: devices, hq: Chicago, c: [https://www.motorolasolutions.com/en_us/about/careers.html]}
+      - {n: Jabil, t: 3, s: devices, hq: St. Petersburg FL, c: [https://careers.jabil.com]}
+      - {n: Trimble, t: 3, s: devices, hq: Westminster CO, c: [https://www.trimble.com/en/careers]}
+      - {n: Lenovo, t: 3, s: devices, hq: Beijing / Morrisville NC, c: [https://jobs.lenovo.com]}
+      - {n: Oura, t: 3, s: devices, hq: Oulu / San Francisco, c: [https://ouraring.com/careers]}
+      - {n: Peloton, t: 3, s: devices, hq: New York, c: [https://careers.onepeloton.com]}

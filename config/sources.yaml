@@ -304,6 +304,12 @@ max_age_days: 45
 company_feeds: true
 company_max_age_days: 30
 company_regions: [us, india, canada, other]
+# Employers whose roles stay open for months: every posting still on their site is kept, not just the last 30 days
+# (only for sites that send all postings in one reply: Greenhouse, Lever, Ashby, Workable). Companies in the AI and
+# trading sectors of config/directory/ count too.
+evergreen_segments: [hedge_quant, market_makers]
+evergreen_sectors: [ai, trading]  # sectors in config/directory
+evergreen_groups: [AI labs (H-1B not verified)]
 
 # Job Bank (jobbank.gc.ca), Canada's government job board: HR, recruiting, payroll, software and data searches.
 # Each search shows the last two days of postings, so it's checked every hour and adds up over time. Each new

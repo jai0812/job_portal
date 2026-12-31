@@ -1,0 +1,101 @@
+# Auto, aerospace, defense, energy, industrials and telecom, best first inside each sub-segment
+# (fields: see _sectors.yaml).
+sector: industrial
+companies:
+  # ---------------- Automotive & EV
+  - {n: Tesla, t: 1, s: auto, hq: Austin, also: {"ai.robotics": {t: 1, r: "Autopilot / Optimus ML Engineer, Robotics Engineer"}, "industrial.energy": {t: 2, r: "Energy Engineer, Supply Chain Analyst"}}, c: [https://www.tesla.com/careers]}
+  - {n: General Motors, t: 1, s: auto, hq: Detroit, a: [GM, Cruise], c: [https://search-careers.gm.com]}
+  - {n: Ford, t: 1, s: auto, hq: Dearborn, a: [Ford Motor Company], c: [https://www.careers.ford.com]}
+  - {n: Rivian, t: 2, s: auto, hq: Irvine CA, c: [https://rivian.com/careers]}
+  - {n: Toyota, t: 2, s: auto, hq: Toyota City / Plano TX, a: [Toyota North America, Woven by Toyota, Toyota Research Institute, Toyota Motor North America], c: [https://careers.toyota.com]}
+  - {n: Lucid Motors, t: 3, s: auto, hq: Newark CA, a: [Lucid], c: [https://lucidmotors.com/careers]}
+  - {n: Hyundai, t: 3, s: auto, hq: Seoul / Fountain Valley CA, a: [Hyundai Motor], c: [https://www.hyundaiusa.com/us/en/careers]}
+  - {n: Honda, t: 3, s: auto, hq: Tokyo / Torrance CA, a: [American Honda], c: [https://careers.honda.com]}
+  - {n: BMW, t: 3, s: auto, hq: Munich, a: [BMW Group], c: [https://www.bmwgroup.jobs]}
+  - {n: Mercedes-Benz, t: 3, s: auto, hq: Stuttgart, c: [https://group.mercedes-benz.com/careers/]}
+  - {n: Stellantis, t: 3, s: auto, hq: Amsterdam / Auburn Hills, c: [https://www.stellantis.com/en/careers]}
+  - {n: Scout Motors, t: 3, s: auto, hq: Columbia SC, c: [https://www.scoutmotors.com/careers]}
+  - {n: Aptiv, t: 3, s: auto, hq: Dublin, c: [https://www.aptiv.com/en/careers]}
+  - {n: Magna, t: 3, s: auto, hq: Aurora ON, a: [Magna International], c: [https://www.magna.com/careers]}
+  # ---------------- Aerospace & space
+  - {n: SpaceX, t: 1, s: aerospace, hq: Starbase TX / Hawthorne, a: [Space Exploration Technologies], also: {"ai.frontier": {t: 1, r: "AI Engineer, Software Engineer (SpaceXAI: Grok, Cursor)"}}, c: [https://www.spacex.com/careers/jobs]}
+  - {n: GE Aerospace, t: 1, s: aerospace, hq: Evendale OH, c: [https://careers.geaerospace.com]}
+  - {n: Boeing, t: 1, s: aerospace, hq: Arlington VA, c: [https://jobs.boeing.com]}
+  - {n: Blue Origin, t: 2, s: aerospace, hq: Kent WA, c: [https://www.blueorigin.com/careers]}
+  - {n: Airbus, t: 2, s: aerospace, hq: Toulouse, c: [https://www.airbus.com/en/careers]}
+  - {n: Rocket Lab, t: 2, s: aerospace, hq: Long Beach, c: [https://www.rocketlabusa.com/careers/]}
+  - {n: Joby Aviation, t: 3, s: aerospace, hq: Santa Cruz, a: [Joby], c: [https://www.jobyaviation.com/careers/]}
+  - {n: Archer Aviation, t: 3, s: aerospace, hq: San Jose, a: [Archer], c: [https://archer.com/careers]}
+  - {n: Relativity Space, t: 3, s: aerospace, hq: Long Beach, c: [https://www.relativityspace.com/careers]}
+  - {n: Sierra Space, t: 3, s: aerospace, hq: Louisville CO, c: [https://www.sierraspace.com/careers/]}
+  - {n: Varda Space Industries, t: 3, s: aerospace, hq: El Segundo, a: [Varda], c: [https://www.varda.com/careers]}
+  - {n: Firefly Aerospace, t: 3, s: aerospace, hq: Cedar Park TX, c: [https://fireflyspace.com/careers/]}
+  - {n: Hermeus, t: 3, s: aerospace, hq: Atlanta, c: [https://www.hermeus.com/careers]}
+  - {n: Zipline, t: 3, s: aerospace, hq: South San Francisco, c: [https://www.flyzipline.com/careers]}
+  - {n: Planet Labs, t: 3, s: aerospace, hq: San Francisco, a: [Planet], c: [https://www.planet.com/company/careers/]}
+  - {n: Hadrian, t: 3, s: aerospace, hq: Torrance, a: [Hadrian Automation], c: [https://www.hadrian.co/careers]}
+  - {n: Divergent, t: 3, s: aerospace, hq: Torrance, a: [Divergent Technologies], c: [https://www.divergent3d.com/careers]}
+  # ---------------- Defense & government services
+  - {n: Lockheed Martin, t: 1, s: defense, hq: Bethesda MD, c: [https://www.lockheedmartinjobs.com]}
+  - {n: RTX, t: 1, s: defense, hq: Arlington VA, a: [Raytheon, Pratt & Whitney, Collins Aerospace], c: [https://careers.rtx.com]}
+  - {n: Northrop Grumman, t: 1, s: defense, hq: Falls Church VA, c: [https://www.northropgrumman.com/careers]}
+  - {n: General Dynamics, t: 1, s: defense, hq: Reston VA, a: [General Dynamics Information Technology, GDIT, Electric Boat], c: [https://www.gd.com/careers]}
+  - {n: L3Harris, t: 2, s: defense, hq: Melbourne FL, a: [L3Harris Technologies], c: [https://careers.l3harris.com]}
+  - {n: BAE Systems, t: 2, s: defense, hq: London / Falls Church VA, c: [https://jobs.baesystems.com]}
+  - {n: Leidos, t: 2, s: defense, hq: Reston VA, c: [https://careers.leidos.com]}
+  - {n: MITRE, t: 2, s: defense, hq: Bedford MA / McLean VA, a: [The MITRE Corporation], c: [https://careers.mitre.org]}
+  - {n: SAIC, t: 3, s: defense, hq: Reston VA, c: [https://jobs.saic.com]}
+  - {n: CACI, t: 3, s: defense, hq: Reston VA, c: [https://careers.caci.com]}
+  - {n: KBR, t: 3, s: defense, hq: Houston, c: [https://careers.kbr.com]}
+  - {n: Parsons, t: 3, s: defense, hq: Centreville VA, c: [https://www.parsons.com/careers/]}
+  - {n: Huntington Ingalls, t: 3, s: defense, hq: Newport News VA, a: [HII], c: [https://www.hii.com/careers]}
+  - {n: Draper, t: 3, s: defense, hq: Cambridge MA, a: [Draper Laboratory], c: [https://www.draper.com/careers]}
+  - {n: The Aerospace Corporation, t: 3, s: defense, hq: El Segundo, c: [https://aerospace.org/careers]}
+  - {n: Sierra Nevada Corporation, t: 3, s: defense, hq: Sparks NV, a: [SNC], c: [https://www.sncorp.com/careers/]}
+  - {n: Maxar, t: 3, s: defense, hq: Westminster CO, a: [Maxar Technologies, Vantor], c: [https://maxar.com/careers]}
+  - {n: ICF, t: 3, s: defense, hq: Reston VA, a: [ICF International], c: [https://www.icf.com/careers]}
+  # ---------------- Energy, utilities & climate
+  - {n: ExxonMobil, t: 1, s: energy, hq: Spring TX, a: [Exxon Mobil, Exxon], c: [https://jobs.exxonmobil.com]}
+  - {n: Chevron, t: 1, s: energy, hq: Houston, c: [https://careers.chevron.com]}
+  - {n: Shell, t: 2, s: energy, hq: London / Houston, also: {"trading.commodities": {t: 2, r: "Trading Analyst (Shell Energy Trading)"}}, c: [https://www.shell.com/careers.html]}
+  - {n: BP, t: 2, s: energy, hq: London / Houston, a: [bp], also: {"trading.commodities": {t: 2, r: "Trading & Shipping Analyst"}}, c: [https://www.bp.com/en/global/corporate/careers.html]}
+  - {n: NextEra Energy, t: 2, s: energy, hq: Juno Beach FL, a: [NextEra, Florida Power & Light], c: [https://www.nexteraenergy.com/careers.html]}
+  - {n: GE Vernova, t: 2, s: energy, hq: Cambridge MA, c: [https://careers.gevernova.com]}
+  - {n: Commonwealth Fusion Systems, t: 3, s: energy, hq: Devens MA, a: [CFS], c: [https://cfs.energy/careers]}
+  - {n: Helion, t: 3, s: energy, hq: Everett WA, a: [Helion Energy], c: [https://www.helionenergy.com/careers/]}
+  - {n: Fluence, t: 3, s: energy, hq: Arlington VA, a: [Fluence Energy], c: [https://fluenceenergy.com/careers]}
+  - {n: Duke Energy, t: 3, s: energy, hq: Charlotte, c: [https://www.duke-energy.com/our-company/careers]}
+  - {n: American Electric Power, t: 3, s: energy, hq: Columbus, a: [AEP], c: [https://www.aep.com/careers]}
+  - {n: Eversource Energy, t: 3, s: energy, hq: Hartford / Boston, a: [Eversource], c: [https://www.eversource.com/content/residential/about/careers]}
+  - {n: Enbridge, t: 3, s: energy, hq: Calgary, c: [https://www.enbridge.com/careers]}
+  - {n: TC Energy, t: 3, s: energy, hq: Calgary, c: [https://www.tcenergy.com/careers/]}
+  # ---------------- Industrials & manufacturing
+  - {n: Siemens, t: 1, s: industrial, hq: Munich, c: [https://jobs.siemens.com]}
+  - {n: Honeywell, t: 1, s: industrial, hq: Charlotte, a: [Honeywell Aerospace, Honeywell Technologies, Honeywell International], c: [https://careers.honeywell.com]}
+  - {n: Deere & Company, t: 1, s: industrial, hq: Moline IL, a: [John Deere, Deere], c: [https://www.deere.com/en/our-company/john-deere-careers/]}
+  - {n: Caterpillar, t: 2, s: industrial, hq: Irving TX, c: [https://careers.caterpillar.com]}
+  - {n: 3M, t: 2, s: industrial, hq: Saint Paul MN, c: [https://www.3m.com/3M/en_US/careers-us/]}
+  - {n: Schneider Electric, t: 2, s: industrial, hq: Rueil-Malmaison / Boston, c: [https://www.se.com/us/en/about-us/careers/]}
+  - {n: ABB, t: 3, s: industrial, hq: Zurich, c: [https://careers.abb]}
+  - {n: Emerson, t: 3, s: industrial, hq: St. Louis, a: [Emerson Electric], c: [https://www.emerson.com/en-us/careers]}
+  - {n: Rockwell Automation, t: 3, s: industrial, hq: Milwaukee, c: [https://www.rockwellautomation.com/en-us/company/careers.html]}
+  - {n: Johnson Controls, t: 3, s: industrial, hq: Cork / Milwaukee, c: [https://jobs.johnsoncontrols.com]}
+  - {n: Trane Technologies, t: 3, s: industrial, hq: Swords / Davidson NC, a: [Trane], c: [https://careers.tranetechnologies.com]}
+  - {n: Eaton, t: 3, s: industrial, hq: Dublin, c: [https://www.eaton.com/us/en-us/company/careers.html]}
+  - {n: Carrier, t: 3, s: industrial, hq: Palm Beach Gardens FL, a: [Carrier Global], c: [https://www.corporate.carrier.com/careers/]}
+  - {n: Dow, t: 3, s: industrial, hq: Midland MI, a: [Dow Chemical Company, Dow Chemical], c: [https://corporate.dow.com/en-us/careers.html]}
+  - {n: Hitachi Energy, t: 3, s: industrial, hq: Zurich, c: [https://www.hitachienergy.com/careers]}
+  - {n: Bechtel, t: 3, s: industrial, hq: Reston VA, c: [https://jobs.bechtel.com]}
+  - {n: AECOM, t: 3, s: industrial, hq: Dallas, c: [https://aecom.jobs]}
+  - {n: Stantec, t: 3, s: industrial, hq: Edmonton, c: [https://www.stantec.com/en/careers]}
+  - {n: AtkinsRéalis, t: 3, s: industrial, hq: Montreal, a: [AtkinsRealis, SNC-Lavalin], c: [https://careers.atkinsrealis.com]}
+  # ---------------- Telecom & connectivity
+  - {n: Verizon, t: 1, s: telecom, hq: New York, c: [https://mycareer.verizon.com]}
+  - {n: AT&T, t: 1, s: telecom, hq: Dallas, a: [ATT], c: [https://www.att.jobs]}
+  - {n: T-Mobile, t: 1, s: telecom, hq: Bellevue WA, a: [T Mobile], c: [https://careers.t-mobile.com]}
+  - {n: Charter Communications, t: 2, s: telecom, hq: Stamford CT, a: [Charter, Spectrum], c: [https://jobs.spectrum.com]}
+  - {n: Ericsson, t: 2, s: telecom, hq: Stockholm, c: [https://www.ericsson.com/en/careers]}
+  - {n: Nokia, t: 2, s: telecom, hq: Espoo, c: [https://www.nokia.com/about-us/careers/]}
+  - {n: Rogers Communications, t: 3, s: telecom, hq: Toronto, a: [Rogers], c: [https://jobs.rogers.com]}
+  - {n: TELUS, t: 3, s: telecom, hq: Vancouver, a: [TELUS Health], c: [https://careers.telus.com]}
+  - {n: Bell, t: 3, s: telecom, hq: Montreal, a: [Bell Canada, BCE], c: [https://jobs.bell.ca]}

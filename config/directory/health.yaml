@@ -1,0 +1,111 @@
+# Health & life sciences, best first inside each sub-segment (fields: see _sectors.yaml).
+sector: health
+companies:
+  # ---------------- Health insurers, pharmacy & care services
+  - {n: UnitedHealth Group, t: 1, s: payers, hq: Minnetonka MN, a: [UnitedHealthcare, Optum, UnitedHealth], also: {"health.healthtech": {t: 2, r: "Software Engineer, Data Scientist (Optum)"}}, c: [https://careers.unitedhealthgroup.com]}
+  - {n: CVS Health, t: 1, s: payers, hq: Woonsocket RI, a: [CVS, Aetna, CVS Pharmacy, Caremark], also: {"consumer.retail": {t: 2, r: "Pharmacy Intern, Store Management, Retail Analyst"}, "insurance.life": {t: 3, r: "Actuarial Analyst (Aetna)"}}, c: [https://jobs.cvshealth.com]}
+  - {n: Elevance Health, t: 1, s: payers, hq: Indianapolis, a: [Anthem, Elevance], c: [https://careers.elevancehealth.com]}
+  - {n: Cigna Group, t: 1, s: payers, hq: Bloomfield CT, a: [Cigna, The Cigna Group, Evernorth, Express Scripts], c: [https://jobs.thecignagroup.com]}
+  - {n: Kaiser Permanente, t: 1, s: payers, hq: Oakland, a: [Kaiser], also: {"health.providers": {t: 1, r: "Data Analyst, Research Associate, IT"}}, c: [https://www.kaiserpermanentejobs.org]}
+  - {n: Humana, t: 2, s: payers, hq: Louisville, c: [https://careers.humana.com]}
+  - {n: Centene, t: 2, s: payers, hq: St. Louis, a: [Centene Corporation], c: [https://jobs.centene.com]}
+  - {n: McKesson, t: 2, s: payers, hq: Irving TX, c: [https://careers.mckesson.com]}
+  - {n: Cencora, t: 2, s: payers, hq: Conshohocken PA, a: [AmerisourceBergen], c: [https://careers.cencora.com]}
+  - {n: Cardinal Health, t: 2, s: payers, hq: Dublin OH, c: [https://jobs.cardinalhealth.com]}
+  - {n: Walgreens, t: 2, s: payers, hq: Deerfield IL, a: [Walgreens Boots Alliance], also: {"consumer.retail": {t: 3, r: "Pharmacy Intern, Store Manager Trainee"}}, c: [https://jobs.walgreens.com]}
+  - {n: HCA Healthcare, t: 2, s: payers, hq: Nashville, a: [HCA], also: {"health.providers": {t: 2, r: "Financial Analyst, Data Analyst"}}, c: [https://careers.hcahealthcare.com]}
+  - {n: Molina Healthcare, t: 3, s: payers, hq: Long Beach, a: [Molina], c: [https://careers.molinahealthcare.com]}
+  - {n: Health Care Service, t: 3, s: payers, hq: Chicago, a: [Health Care Service Corporation, HCSC], c: [https://careers.hcsc.com]}
+  - {n: Highmark Health, t: 3, s: payers, hq: Pittsburgh, a: [Highmark], c: [https://careers.highmarkhealth.org]}
+  - {n: Oscar Health, t: 3, s: payers, hq: New York, a: [Oscar], c: [https://www.hioscar.com/careers]}
+  - {n: DaVita, t: 3, s: payers, hq: Denver, c: [https://careers.davita.com]}
+  # ---------------- Pharma
+  - {n: Eli Lilly, t: 1, s: pharma, hq: Indianapolis, a: [Lilly], c: [https://careers.lilly.com]}
+  - {n: Johnson & Johnson, t: 1, s: pharma, hq: New Brunswick NJ, a: [J&J, Janssen], also: {"health.medtech": {t: 1, r: "R&D Engineer, Quality Engineer (MedTech)"}}, c: [https://www.careers.jnj.com]}
+  - {n: Novo Nordisk, t: 1, s: pharma, hq: Bagsværd, c: [https://www.novonordisk.com/careers.html]}
+  - {n: Pfizer, t: 1, s: pharma, hq: New York, c: [https://www.pfizer.com/about/careers]}
+  - {n: Merck, t: 1, s: pharma, hq: Rahway NJ, a: [Merck & Co., MSD], c: [https://jobs.merck.com]}
+  - {n: AbbVie, t: 1, s: pharma, hq: North Chicago, c: [https://careers.abbvie.com]}
+  - {n: Roche / Genentech, t: 1, s: pharma, hq: Basel / South San Francisco, a: [Genentech, Roche], c: [https://careers.gene.com, https://careers.roche.com]}
+  - {n: AstraZeneca, t: 1, s: pharma, hq: Cambridge UK, c: [https://careers.astrazeneca.com]}
+  - {n: Novartis, t: 1, s: pharma, hq: Basel, c: [https://www.novartis.com/careers]}
+  - {n: Bristol Myers Squibb, t: 2, s: pharma, hq: Princeton, a: [BMS], c: [https://careers.bms.com]}
+  - {n: Amgen, t: 2, s: pharma, hq: Thousand Oaks, c: [https://careers.amgen.com]}
+  - {n: Gilead Sciences, t: 2, s: pharma, hq: Foster City, a: [Gilead, Kite Pharma], c: [https://gilead.yello.co]}
+  - {n: Regeneron Pharmaceuticals, t: 2, s: pharma, hq: Tarrytown NY, a: [Regeneron], c: [https://careers.regeneron.com]}
+  - {n: Vertex Pharmaceuticals, t: 2, s: pharma, hq: Boston, a: [Vertex], c: [https://careers.vrtx.com]}
+  - {n: GSK, t: 2, s: pharma, hq: London, a: [GlaxoSmithKline], c: [https://www.gsk.com/en-gb/careers/]}
+  - {n: Sanofi, t: 2, s: pharma, hq: Paris, c: [https://www.sanofi.com/en/careers]}
+  - {n: Moderna, t: 2, s: pharma, hq: Cambridge MA, c: [https://www.modernatx.com/careers]}
+  - {n: Takeda, t: 3, s: pharma, hq: Tokyo / Cambridge MA, c: [https://www.takedajobs.com]}
+  - {n: Biogen, t: 3, s: pharma, hq: Cambridge MA, c: [https://www.biogen.com/careers]}
+  - {n: Bayer, t: 3, s: pharma, hq: Leverkusen, c: [https://career.bayer.com]}
+  - {n: Boehringer Ingelheim, t: 3, s: pharma, hq: Ingelheim, c: [https://www.boehringer-ingelheim.com/careers]}
+  - {n: Zoetis, t: 3, s: pharma, hq: Parsippany NJ, c: [https://www.zoetis.com/careers/]}
+  # ---------------- Biotech & genomics
+  - {n: Illumina, t: 2, s: biotech, hq: San Diego, c: [https://www.illumina.com/company/careers.html]}
+  - {n: Altos Labs, t: 2, s: biotech, hq: San Diego / Bay Area, c: [https://altoslabs.com/careers/]}
+  - {n: Chan Zuckerberg Initiative, t: 2, s: biotech, hq: Redwood City, a: [CZI, Chan Zuckerberg Biohub], c: [https://chanzuckerberg.com/careers/]}
+  - {n: Arc Institute, t: 2, s: biotech, hq: Palo Alto, c: [https://arcinstitute.org/jobs]}
+  - {n: Natera, t: 3, s: biotech, hq: Austin, c: [https://www.natera.com/company/careers/]}
+  - {n: 10x Genomics, t: 3, s: biotech, hq: Pleasanton, c: [https://www.10xgenomics.com/careers]}
+  - {n: Ginkgo Bioworks, t: 3, s: biotech, hq: Boston, a: [Ginkgo], c: [https://ginkgobioworks.com/]}
+  - {n: Alnylam, t: 3, s: biotech, hq: Cambridge MA, a: [Alnylam Pharmaceuticals], c: [https://www.alnylam.com/careers]}
+  - {n: BioNTech, t: 3, s: biotech, hq: Mainz, c: [https://jobs.biontech.com]}
+  - {n: Calico, t: 3, s: biotech, hq: South San Francisco, a: [Calico Life Sciences], c: [https://www.calicolabs.com/careers]}
+  - {n: GRAIL, t: 3, s: biotech, hq: Menlo Park, c: [https://grail.com/careers/]}
+  - {n: Exelixis, t: 3, s: biotech, hq: Alameda, c: [https://www.exelixis.com/careers/]}
+  # ---------------- Medical devices & lab tools
+  - {n: Thermo Fisher Scientific, t: 1, s: medtech, hq: Waltham MA, a: [Thermo Fisher], c: [https://jobs.thermofisher.com]}
+  - {n: Medtronic, t: 1, s: medtech, hq: Dublin / Minneapolis, c: [https://jobs.medtronic.com]}
+  - {n: Abbott, t: 1, s: medtech, hq: Abbott Park IL, a: [Abbott Laboratories], c: [https://www.jobs.abbott]}
+  - {n: Stryker, t: 1, s: medtech, hq: Kalamazoo, c: [https://careers.stryker.com]}
+  - {n: Intuitive, t: 1, s: medtech, hq: Sunnyvale, a: [Intuitive Surgical], c: [https://careers.intuitive.com]}
+  - {n: Boston Scientific, t: 2, s: medtech, hq: Marlborough MA, c: [https://www.bostonscientific.com/en-US/careers.html]}
+  - {n: Edwards Lifesciences, t: 2, s: medtech, hq: Irvine CA, c: [https://www.edwards.com/careers]}
+  - {n: Becton Dickinson, t: 2, s: medtech, hq: Franklin Lakes NJ, a: [BD], c: [https://jobs.bd.com]}
+  - {n: GE HealthCare, t: 2, s: medtech, hq: Chicago, a: [GE Healthcare], c: [https://careers.gehealthcare.com]}
+  - {n: Siemens Healthineers, t: 2, s: medtech, hq: Erlangen, c: [https://www.siemens-healthineers.com/careers]}
+  - {n: Danaher, t: 2, s: medtech, hq: Washington DC, c: [https://jobs.danaher.com]}
+  - {n: Dexcom, t: 2, s: medtech, hq: San Diego, c: [https://careers.dexcom.com]}
+  - {n: Neuralink, t: 2, s: medtech, hq: Fremont, c: [https://neuralink.com/careers/]}
+  - {n: Insulet, t: 3, s: medtech, hq: Acton MA, c: [https://www.insulet.com/]}
+  - {n: Agilent Technologies, t: 3, s: medtech, hq: Santa Clara, a: [Agilent], c: [https://careers.agilent.com]}
+  - {n: Revvity, t: 3, s: medtech, hq: Waltham MA, c: [https://www.revvity.com/careers]}
+  - {n: Zimmer Biomet, t: 3, s: medtech, hq: Warsaw IN, c: [https://careers.zimmerbiomet.com]}
+  - {n: Baxter, t: 3, s: medtech, hq: Deerfield IL, c: [https://jobs.baxter.com]}
+  - {n: Hologic, t: 3, s: medtech, hq: Marlborough MA, c: [https://careers.hologic.com]}
+  - {n: ResMed, t: 3, s: medtech, hq: San Diego, c: [https://www.resmed.com/join-us]}
+  # ---------------- Health tech
+  - {n: IQVIA, t: 2, s: healthtech, hq: Durham NC, c: [https://jobs.iqvia.com]}
+  - {n: Flatiron Health, t: 2, s: healthtech, hq: New York, c: [https://flatiron.com/careers/]}
+  - {n: Hinge Health, t: 3, s: healthtech, hq: San Francisco, c: [https://www.hingehealth.com/careers/]}
+  - {n: Ro, t: 3, s: healthtech, hq: New York, c: [https://ro.co/careers/]}
+  - {n: Hims & Hers, t: 3, s: healthtech, hq: San Francisco, a: [Hims and Hers], c: [https://www.hims.com/careers-professionals]}
+  - {n: Zocdoc, t: 3, s: healthtech, hq: New York, c: [https://www.zocdoc.com/about/careers/]}
+  - {n: Doximity, t: 3, s: healthtech, hq: San Francisco, c: [https://workat.doximity.com]}
+  - {n: Commure, t: 3, s: healthtech, hq: Mountain View, c: [https://www.commure.com/careers]}
+  - {n: Komodo Health, t: 3, s: healthtech, hq: San Francisco, c: [https://www.komodohealth.com/careers]}
+  - {n: Headway, t: 3, s: healthtech, hq: New York, c: [https://headway.co/careers]}
+  - {n: Spring Health, t: 3, s: healthtech, hq: New York, c: [https://www.springhealth.com/careers]}
+  - {n: Devoted Health, t: 3, s: healthtech, hq: Waltham MA, c: [https://www.devoted.com/careers/]}
+  - {n: Teladoc Health, t: 3, s: healthtech, hq: Purchase NY, a: [Teladoc], c: [https://teladochealth.com/careers]}
+  - {n: GoodRx, t: 3, s: healthtech, hq: Santa Monica, c: [https://www.goodrx.com/jobs]}
+  - {n: PointClickCare, t: 3, s: healthtech, hq: Mississauga, c: [https://pointclickcare.com/careers/]}
+  # ---------------- Hospitals & research centers
+  - {n: Mayo Clinic, t: 1, s: providers, hq: Rochester MN, c: [https://jobs.mayoclinic.org]}
+  - {n: Cleveland Clinic, t: 1, s: providers, hq: Cleveland, c: [https://jobs.clevelandclinic.org]}
+  - {n: Johns Hopkins Medicine, t: 1, s: providers, hq: Baltimore, a: [Johns Hopkins], c: [https://jobs.hopkinsmedicine.org]}
+  - {n: Mass General Brigham, t: 1, s: providers, hq: Boston, c: [https://www.massgeneralbrigham.org/jobs]}
+  - {n: Memorial Sloan Kettering Cancer Center, t: 1, s: providers, hq: New York, a: [Memorial Sloan Kettering, MSK], c: [https://careers.mskcc.org]}
+  - {n: NYU Langone Health, t: 2, s: providers, hq: New York, a: [NYU Langone], c: [https://jobs.nyulangone.org]}
+  - {n: Stanford Health Care, t: 2, s: providers, hq: Palo Alto, c: [https://careers.stanfordhealthcare.org]}
+  - {n: Cedars-Sinai, t: 2, s: providers, hq: Los Angeles, c: [https://jobs.cedars-sinai.edu]}
+  - {n: Dana-Farber Cancer Institute, t: 2, s: providers, hq: Boston, a: [Dana-Farber], c: [https://careers.dana-farber.org]}
+  - {n: St. Jude Children's Research Hospital, t: 2, s: providers, hq: Memphis, a: [St. Jude], c: [https://www.stjude.org/jobs.html]}
+  - {n: Mount Sinai Health System, t: 2, s: providers, hq: New York, a: [Mount Sinai], c: [https://careers.mountsinai.org]}
+  - {n: Children's Hospital of Philadelphia, t: 2, s: providers, hq: Philadelphia, a: [CHOP], c: [https://careers.chop.edu]}
+  - {n: UCSF Health, t: 2, s: providers, hq: San Francisco, a: [UCSF], c: [https://careers.ucsf.edu]}
+  - {n: Moffitt Cancer Center, t: 3, s: providers, hq: Tampa, a: [Moffitt], c: [https://moffitt.org/careers/]}
+  - {n: Beth Israel Lahey Health, t: 3, s: providers, hq: Cambridge MA, c: [https://jobs.bilh.org]}
+  - {n: Boston Medical Center, t: 3, s: providers, hq: Boston, c: [https://www.bmc.org/careers]}

@@ -3,7 +3,7 @@
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from . import db, finance
+from . import db, directory, finance
 from .config import load_more_companies, load_sources, load_universities
 from .fetchers import apify, careers, github, jobbank
 
@@ -11,6 +11,14 @@ from .fetchers import apify, careers, github, jobbank
 def _employers() -> list[dict]:
     finance.reload()
     return [f for f in finance.public_list() if f.get("feeds")] + [c for c in load_more_companies() if c.get("feeds")]
+
+
+def _evergreen(e: dict, cfg: dict) -> bool:
+    """Employers whose roles stay open for months (trading firms, quant funds, AI labs): keep every posting their
+    site still lists, not just the last 30 days (config/sources.yaml: evergreen_segments, evergreen_sectors, evergreen_groups)."""
+    return bool(e.get("evergreen") or e.get("segment") in (cfg.get("evergreen_segments") or [])
+                or e.get("group") in (cfg.get("evergreen_groups") or [])
+                or directory.sector_of(e["name"], also=False) & set(cfg.get("evergreen_sectors") or []))
 
 
 def _due(name: str, every_hours: float | None) -> bool:
@@ -54,7 +62,8 @@ def run(include_apify: bool = False, only: str | None = None, on_new=None) -> li
         tasks += [(f"Company: {e['name']}",
                    lambda e=e: careers.fetch(e["feeds"], {"source_type": "company", "source_name": e["name"], "company": e["name"]},
                                              firm_age, [r for r in regions if r in (e.get("regions") or regions)],
-                                             tech_only=bool(e.get("tech_only")), roles=e.get("roles")))
+                                             tech_only=bool(e.get("tech_only")), roles=e.get("roles"),
+                                             evergreen=_evergreen(e, cfg)))
                   for e in employers if only or _due(f"Company: {e['name']}", e.get("every_hours"))]
     jb = cfg.get("jobbank") or {}
     if jb.get("enabled", True) and (only or _due("Job Bank Canada", jb.get("every_hours", 2))):
@@ -75,6 +84,8 @@ def run(include_apify: bool = False, only: str | None = None, on_new=None) -> li
             return jobs
         tasks.append(("LinkedIn (Apify)", linkedin))
     tasks = [t for t in tasks if not only or t[0] == only]
+    if not only:
+        db.prune_fetch_log(21)  # sources taken out of the config stop showing as errors after three weeks
     return _execute(tasks, on_new)
 
 

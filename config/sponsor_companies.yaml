@@ -762,7 +762,7 @@ companies:
   every_hours: 3
   h1b_fy23_seen: 10
   feeds:
-  - {type: greenhouse, board: klaviyocampus}
+  - {type: greenhouse, board: klaviyo}
 - name: PROS Holdings, Inc
   group: More H-1B sponsors (tech roles only)
   tech_only: true

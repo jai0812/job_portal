@@ -1,0 +1,102 @@
+# Consulting & professional services, and economics / policy / public sector, best first inside each sub-segment
+# (fields: see _sectors.yaml).
+blocks:
+  - sector: consulting
+    companies:
+      # ---------------- MBB
+      - {n: McKinsey & Company, t: 1, s: mbb, hq: New York, a: [McKinsey], c: [https://www.mckinsey.com/careers]}
+      - {n: Boston Consulting Group, t: 1, s: mbb, hq: Boston, a: [BCG, The Boston Consulting Group], c: [https://careers.bcg.com]}
+      - {n: Bain & Company, t: 1, s: mbb, hq: Boston, a: [Bain], c: [https://www.bain.com/careers/]}
+      # ---------------- Strategy & management consulting
+      - {n: Oliver Wyman, t: 1, s: strategy, hq: New York, c: [https://www.oliverwyman.com/careers.html]}
+      - {n: Kearney, t: 2, s: strategy, hq: Chicago, a: [A.T. Kearney], c: [https://www.kearney.com/careers]}
+      - {n: L.E.K. Consulting, t: 2, s: strategy, hq: Boston / London, a: [LEK Consulting, L.E.K.], c: [https://www.lek.com/careers]}
+      - {n: Roland Berger, t: 2, s: strategy, hq: Munich, c: [https://www.rolandberger.com/en/Join/]}
+      - {n: Alvarez & Marsal, t: 2, s: strategy, hq: New York, a: [A&M], note: "Restructuring and turnaround.", c: [https://www.alvarezandmarsal.com/careers]}
+      - {n: AlixPartners, t: 2, s: strategy, hq: New York, c: [https://www.alixpartners.com/careers/]}
+      - {n: FTI Consulting, t: 2, s: strategy, hq: Washington DC, a: [FTI], c: [https://www.fticonsulting.com/careers]}
+      - {n: ZS Associates, t: 2, s: strategy, hq: Evanston IL, a: [ZS], note: "Pharma and health consulting.", c: [https://www.zs.com/careers]}
+      - {n: Simon-Kucher, t: 3, s: strategy, hq: Bonn / New York, a: [Simon-Kucher & Partners], c: [https://www.simon-kucher.com/en/careers]}
+      - {n: Huron Consulting, t: 3, s: strategy, hq: Chicago, a: [Huron], c: [https://www.huronconsultinggroup.com/company/careers]}
+      - {n: Guidehouse, t: 3, s: strategy, hq: McLean VA, c: [https://guidehouse.com/careers]}
+      - {n: West Monroe, t: 3, s: strategy, hq: Chicago, c: [https://www.westmonroe.com/careers]}
+      - {n: Protiviti, t: 3, s: strategy, hq: Menlo Park, c: [https://www.protiviti.com/us-en/careers]}
+      - {n: Gartner, t: 3, s: strategy, hq: Stamford CT, note: "Research and advisory.", c: [https://jobs.gartner.com]}
+      # ---------------- Big 4 & accounting firms
+      - {n: Deloitte, t: 1, s: big4, hq: London / New York, a: [Deloitte Consulting, Monitor Deloitte], c: [https://www2.deloitte.com/us/en/careers.html]}
+      - {n: PwC, t: 1, s: big4, hq: London / New York, a: [PricewaterhouseCoopers, Strategy&], c: [https://www.pwc.com/us/en/careers.html]}
+      - {n: EY, t: 1, s: big4, hq: London / New York, a: [Ernst & Young, EY-Parthenon], c: [https://www.ey.com/en_us/careers]}
+      - {n: KPMG, t: 1, s: big4, hq: Amstelveen / New York, c: [https://www.kpmguscareers.com]}
+      - {n: Grant Thornton, t: 2, s: big4, hq: Chicago, c: [https://www.grantthornton.com/careers]}
+      - {n: BDO, t: 2, s: big4, hq: Chicago, a: [BDO USA, BDO Canada], c: [https://www.bdo.com/careers]}
+      - {n: RSM, t: 2, s: big4, hq: Chicago, a: [RSM US], c: [https://rsmus.com/careers.html]}
+      - {n: Crowe, t: 3, s: big4, hq: Chicago, a: [Crowe LLP], c: [https://www.crowe.com/careers]}
+      - {n: Baker Tilly, t: 3, s: big4, hq: Chicago, c: [https://www.bakertilly.com/careers]}
+      - {n: CBIZ, t: 3, s: big4, hq: Cleveland, a: [Marcum], c: [https://www.cbiz.com/careers]}
+      # ---------------- Economic & litigation consulting
+      - {n: Analysis Group, t: 1, s: econ, hq: Boston, c: [https://www.analysisgroup.com/careers/]}
+      - {n: Cornerstone Research, t: 1, s: econ, hq: Menlo Park / New York, c: [https://www.cornerstone.com/careers/]}
+      - {n: Compass Lexecon, t: 2, s: econ, hq: Chicago, c: [https://www.compasslexecon.com/careers/]}
+      - {n: Charles River Associates, t: 2, s: econ, hq: Boston, a: [CRA, CRA International], c: [https://www.crai.com/careers/]}
+      - {n: NERA Economic Consulting, t: 2, s: econ, hq: New York, a: [NERA], c: [https://www.nera.com/careers.html]}
+      - {n: Brattle Group, t: 2, s: econ, hq: Boston, a: [The Brattle Group], c: [https://www.brattle.com/careers/]}
+      - {n: Bates White, t: 2, s: econ, hq: Washington DC, c: [https://www.bateswhite.com/careers.html]}
+      - {n: Edgeworth Economics, t: 3, s: econ, hq: Washington DC, c: [https://www.edgewortheconomics.com/careers]}
+      - {n: Keystone Strategy, t: 3, s: econ, hq: Boston, c: [https://www.keystone.ai/careers]}
+      # ---------------- Tech & IT services
+      - {n: Accenture, t: 1, s: tech, hq: Dublin, also: {"consulting.strategy": {t: 2, r: "Strategy Analyst, Management Consulting Analyst"}}, c: [https://www.accenture.com/us-en/careers]}
+      - {n: IBM Consulting, t: 2, s: tech, hq: Armonk NY, note: "Apply on IBM's site.", c: [https://www.ibm.com/careers]}
+      - {n: Capgemini, t: 2, s: tech, hq: Paris, a: [Capgemini Invent], c: [https://www.capgemini.com/careers/]}
+      - {n: Booz Allen Hamilton, t: 2, s: tech, hq: McLean VA, a: [Booz Allen], also: {"industrial.defense": {t: 2, r: "Consultant, Data Scientist, Cyber Analyst (clearance)"}}, c: [https://careers.boozallen.com]}
+      - {n: EPAM, t: 2, s: tech, hq: Newtown PA, a: [EPAM Systems], c: [https://www.epam.com/careers]}
+      - {n: Cognizant, t: 2, s: tech, hq: Teaneck NJ, c: [https://careers.cognizant.com]}
+      - {n: Infosys, t: 2, s: tech, hq: Bengaluru, c: [https://www.infosys.com/careers/]}
+      - {n: Tata Consultancy Services, t: 2, s: tech, hq: Mumbai, a: [TCS], c: [https://www.tcs.com/careers]}
+      - {n: Wipro, t: 3, s: tech, hq: Bengaluru, c: [https://careers.wipro.com]}
+      - {n: HCLTech, t: 3, s: tech, hq: Noida, a: [HCL Technologies], c: [https://www.hcltech.com/careers]}
+      - {n: Tech Mahindra, t: 3, s: tech, hq: Pune, c: [https://careers.techmahindra.com]}
+      - {n: LTIMindtree, t: 3, s: tech, hq: Mumbai, c: [https://www.ltimindtree.com/careers/]}
+      - {n: Genpact, t: 3, s: tech, hq: New York, c: [https://www.genpact.com/careers]}
+      - {n: EXL, t: 3, s: tech, hq: New York, a: [ExlService], c: [https://www.exlservice.com/careers]}
+      - {n: Globant, t: 3, s: tech, hq: Luxembourg / Buenos Aires, c: [https://career.globant.com]}
+      - {n: Thoughtworks, t: 3, s: tech, hq: Chicago, c: [https://www.thoughtworks.com/careers]}
+      - {n: Slalom, t: 3, s: tech, hq: Seattle, c: [https://www.slalom.com/us/en/careers]}
+      - {n: CGI, t: 3, s: tech, hq: Montreal, c: [https://www.cgi.com/en/careers]}
+      - {n: NTT DATA, t: 3, s: tech, hq: Tokyo, c: [https://www.nttdata.com/global/en/careers]}
+      - {n: Kyndryl, t: 3, s: tech, hq: New York, c: [https://www.kyndryl.com/us/en/careers]}
+      - {n: DXC Technology, t: 3, s: tech, hq: Ashburn VA, a: [DXC], c: [https://dxc.com/us/en/careers]}
+      - {n: Fractal, t: 3, s: tech, hq: Mumbai / New York, a: [Fractal Analytics], c: [https://fractal.ai/careers/]}
+      - {n: Tiger Analytics, t: 3, s: tech, hq: Santa Clara / Chennai, c: [https://www.tigeranalytics.com/careers/]}
+      - {n: Quantiphi, t: 3, s: tech, hq: Marlborough MA / Mumbai, c: [https://quantiphi.com/careers/]}
+      - {n: Brillio, t: 3, s: tech, hq: Edison NJ, c: [https://www.brillio.com/careers/]}
+      - {n: TEKsystems, t: 3, s: tech, hq: Hanover MD, note: "IT staffing (contract roles).", c: [https://careers.teksystems.com]}
+      - {n: Actalent, t: 3, s: tech, hq: Hanover MD, note: "Engineering staffing (contract roles).", c: [https://www.actalentservices.com/en/careers]}
+
+  - sector: public
+    companies:
+      # ---------------- Central banks & regulators
+      - {n: Federal Reserve Board, t: 1, s: central, hq: Washington DC, a: [Board of Governors of the Federal Reserve System], note: "Research Assistant programs are a classic step before an economics PhD.", c: [https://www.federalreserve.gov/careers.htm]}
+      - {n: Federal Reserve Bank of New York, t: 1, s: central, hq: New York, a: [New York Fed], c: [https://www.newyorkfed.org/careers]}
+      - {n: Federal Reserve Bank of San Francisco, t: 2, s: central, hq: San Francisco, a: [San Francisco Fed], c: [https://www.frbsf.org/careers]}
+      - {n: Federal Reserve Bank of Chicago, t: 2, s: central, hq: Chicago, a: [Chicago Fed], c: [https://www.chicagofed.org/careers]}
+      - {n: U.S. Department of the Treasury, t: 2, s: central, hq: Washington DC, a: [US Treasury, Treasury], c: [https://home.treasury.gov/about/careers-at-treasury]}
+      - {n: SEC, t: 2, s: central, hq: Washington DC, a: [U.S. Securities and Exchange Commission], c: [https://www.sec.gov/careers]}
+      - {n: Congressional Budget Office, t: 2, s: central, hq: Washington DC, a: [CBO], c: [https://www.cbo.gov/about/careers]}
+      - {n: FDIC, t: 3, s: central, hq: Washington DC, c: [https://www.fdic.gov/about/careers]}
+      - {n: Bank of Canada, t: 2, s: central, hq: Ottawa, c: [https://www.bankofcanada.ca/careers/]}
+      # ---------------- International organizations
+      - {n: International Monetary Fund, t: 1, s: intl, hq: Washington DC, a: [IMF], c: [https://www.imf.org/en/About/Recruitment]}
+      - {n: World Bank Group, t: 1, s: intl, hq: Washington DC, a: [World Bank, IFC], c: [https://www.worldbank.org/en/about/careers]}
+      - {n: OECD, t: 2, s: intl, hq: Paris, c: [https://www.oecd.org/careers/]}
+      - {n: Bank for International Settlements, t: 2, s: intl, hq: Basel, a: [BIS], c: [https://www.bis.org/careers/index.htm]}
+      - {n: Inter-American Development Bank, t: 3, s: intl, hq: Washington DC, a: [IDB], c: [https://www.iadb.org/jobs]}
+      - {n: United Nations, t: 3, s: intl, hq: New York, a: [UN], c: [https://careers.un.org]}
+      # ---------------- Think tanks & research institutes
+      - {n: NBER, t: 1, s: think, hq: Cambridge MA, a: [National Bureau of Economic Research], c: [https://www.nber.org/jobs]}
+      - {n: Brookings Institution, t: 1, s: think, hq: Washington DC, a: [Brookings], c: [https://www.brookings.edu/careers/]}
+      - {n: RAND, t: 2, s: think, hq: Santa Monica, a: [RAND Corporation], c: [https://www.rand.org/jobs.html]}
+      - {n: Mathematica, t: 2, s: think, hq: Princeton, a: [Mathematica Policy Research], c: [https://www.mathematica.org/career-opportunities]}
+      - {n: Urban Institute, t: 2, s: think, hq: Washington DC, c: [https://www.urban.org/about/careers]}
+      - {n: Peterson Institute for International Economics, t: 2, s: think, hq: Washington DC, a: [PIIE], c: [https://www.piie.com/careers]}
+      - {n: American Enterprise Institute, t: 3, s: think, hq: Washington DC, a: [AEI], c: [https://www.aei.org/jobs]}
+      - {n: Council on Foreign Relations, t: 3, s: think, hq: New York, a: [CFR], c: [https://www.cfr.org/career-opportunities]}

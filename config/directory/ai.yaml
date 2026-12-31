@@ -1,0 +1,160 @@
+# AI companies, best first inside each sub-segment (fields: see _sectors.yaml).
+sector: ai
+companies:
+  # ---------------- Frontier labs
+  - {n: OpenAI, t: 1, s: frontier, hq: San Francisco, c: [https://openai.com/careers, https://jobs.ashbyhq.com/openai]}
+  - {n: Anthropic, t: 1, s: frontier, hq: San Francisco, c: [https://www.anthropic.com/careers, https://job-boards.greenhouse.io/anthropic]}
+  - {n: Google DeepMind, t: 1, s: frontier, hq: London / Mountain View, a: [DeepMind], c: [https://deepmind.google/careers/]}
+  - {n: SpaceXAI (xAI), t: 1, s: frontier, hq: Palo Alto, a: [xAI, X.AI, SpaceXAI], note: "xAI (Grok) and Cursor now hire through SpaceX: x.ai/careers forwards to spacex.com/careers.", c: [https://x.ai/careers, https://www.spacex.com/careers/jobs]}
+  - {n: Meta Superintelligence Labs, t: 1, s: frontier, hq: Menlo Park, a: [Meta AI, FAIR], note: "Meta's AI lab; apply on Meta's site.", c: [https://www.metacareers.com/jobs]}
+  - {n: Mistral AI, t: 2, s: frontier, hq: Paris, a: [Mistral], c: [https://mistral.ai/careers/]}
+  - {n: Thinking Machines Lab, t: 2, s: frontier, hq: San Francisco, c: [https://thinkingmachines.ai]}
+  - {n: Safe Superintelligence, t: 2, s: frontier, hq: Palo Alto / Tel Aviv, a: [SSI], c: [https://ssi.inc]}
+  - {n: Reflection AI, t: 2, s: frontier, hq: New York, c: [https://reflection.ai/careers]}
+  - {n: Cohere, t: 2, s: frontier, hq: Toronto, m: product, mk: b2b, c: [https://cohere.com/careers]}
+  - {n: Microsoft AI, t: 2, s: frontier, hq: Redmond, note: "Microsoft's consumer AI (Copilot) group; apply on Microsoft's site.", c: [https://careers.microsoft.com]}
+  - {n: Amazon AGI, t: 2, s: frontier, hq: Seattle / San Francisco, note: "Amazon's foundation-model team (Nova); apply on amazon.jobs.", c: [https://www.amazon.jobs/en/teams/agi]}
+  - {n: Poolside, t: 3, s: frontier, hq: Paris / San Francisco, c: [https://poolside.ai/careers]}
+  - {n: Magic, t: 3, s: frontier, hq: San Francisco, a: [Magic AI, Magic.dev], c: [https://magic.dev/careers]}
+  - {n: Liquid AI, t: 3, s: frontier, hq: Cambridge MA, c: [https://www.liquid.ai/careers]}
+  - {n: AI21 Labs, t: 3, s: frontier, hq: Tel Aviv, c: [https://www.ai21.com/careers/]}
+  - {n: Sakana AI, t: 3, s: frontier, hq: Tokyo, c: [https://sakana.ai/careers/]}
+  - {n: Allen Institute for AI, t: 3, s: frontier, hq: Seattle, m: service, a: [Ai2, AI2], note: "Non-profit research lab (OLMo).", c: [https://allenai.org/careers]}
+
+  # ---------------- Chips, compute & AI cloud
+  - {n: NVIDIA, t: 1, s: infra, hq: Santa Clara, a: [Nvidia, NVIDIA Corporation], also: {"hardware.semis": "ASIC / GPU Architect, Systems Software Engineer, Deep Learning Engineer"}, c: [https://www.nvidia.com/en-us/about-nvidia/careers/, https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite]}
+  - {n: CoreWeave, t: 2, s: infra, hq: Livingston NJ, c: [https://www.coreweave.com/careers]}
+  - {n: Cerebras, t: 2, s: infra, hq: Sunnyvale, a: [Cerebras Systems], c: [https://www.cerebras.ai/careers]}
+  - {n: Groq, t: 2, s: infra, hq: Mountain View, c: [https://groq.com/careers]}
+  - {n: Etched, t: 2, s: infra, hq: San Jose, c: [https://www.etched.com/careers]}
+  - {n: Together AI, t: 2, s: infra, hq: San Francisco, c: [https://www.together.ai/careers]}
+  - {n: Fireworks AI, t: 2, s: infra, hq: Redwood City, c: [https://fireworks.ai/careers]}
+  - {n: Baseten, t: 2, s: infra, hq: San Francisco, c: [https://www.baseten.co/careers/]}
+  - {n: Lambda, t: 2, s: infra, hq: San Jose, a: [Lambda Labs], c: [https://lambda.ai/careers]}
+  - {n: Crusoe, t: 2, s: infra, hq: San Francisco, a: [Crusoe Energy], c: [https://www.crusoe.ai/careers]}
+  - {n: Hugging Face, t: 2, s: infra, hq: New York / Paris, mk: b2b+b2c, c: [https://huggingface.co/jobs]}
+  - {n: SambaNova, t: 3, s: infra, hq: Palo Alto, a: [SambaNova Systems], c: [https://sambanova.ai/careers]}
+  - {n: Tenstorrent, t: 3, s: infra, hq: Toronto / Santa Clara, c: [https://tenstorrent.com/careers]}
+  - {n: Lightmatter, t: 3, s: infra, hq: Mountain View, c: [https://lightmatter.co/careers/]}
+  - {n: d-Matrix, t: 3, s: infra, hq: Santa Clara, c: [https://www.d-matrix.ai/careers/]}
+  - {n: Modal, t: 3, s: infra, hq: New York, a: [Modal Labs], c: [https://modal.com/careers]}
+  - {n: Anyscale, t: 3, s: infra, hq: San Francisco, c: [https://www.anyscale.com/careers]}
+  - {n: Nebius, t: 3, s: infra, hq: Amsterdam, c: [https://careers.nebius.com]}
+
+  # ---------------- AI coding & developer tools
+  - {n: Cursor, t: 1, s: devtools, hq: San Francisco, a: [Anysphere], note: "Now hires through SpaceX (SpaceXAI); its own board is empty.", c: [https://cursor.com/careers, https://www.spacex.com/careers/jobs]}
+  - {n: Cognition, t: 1, s: devtools, hq: San Francisco, a: [Cognition AI, Windsurf, Codeium], note: "Makers of Devin; bought Windsurf.", c: [https://cognition.ai/careers]}
+  - {n: Replit, t: 2, s: devtools, hq: Foster City, c: [https://replit.com/careers]}
+  - {n: Lovable, t: 2, s: devtools, hq: Stockholm, c: [https://lovable.dev/careers]}
+  - {n: GitHub, t: 2, s: devtools, hq: San Francisco, note: "Copilot; part of Microsoft.", c: [https://www.github.careers]}
+  - {n: Factory, t: 3, s: devtools, hq: San Francisco, a: [Factory AI], c: [https://www.factory.ai/careers]}
+  - {n: Augment Code, t: 3, s: devtools, hq: Palo Alto, a: [Augment], c: [https://www.augmentcode.com/careers]}
+  - {n: Sourcegraph, t: 3, s: devtools, hq: San Francisco, c: [https://sourcegraph.com/jobs]}
+  - {n: Warp, t: 3, s: devtools, hq: New York, c: [https://www.warp.dev/careers]}
+  - {n: StackBlitz, t: 3, s: devtools, hq: San Francisco, a: [Bolt, Bolt.new], c: [https://stackblitz.com/careers]}
+
+  # ---------------- AI agents & apps
+  - {n: Perplexity, t: 1, s: agents, hq: San Francisco, a: [Perplexity AI], c: [https://www.perplexity.ai/hiring]}
+  - {n: Sierra, t: 2, s: agents, hq: San Francisco, mk: b2b, a: [Sierra AI], c: [https://sierra.ai/careers]}
+  - {n: Decagon, t: 2, s: agents, hq: San Francisco, mk: b2b, c: [https://decagon.ai/careers]}
+  - {n: Character.AI, t: 3, s: agents, hq: Menlo Park, mk: b2c, a: [Character AI], c: [https://character.ai/careers]}
+  - {n: Writer, t: 3, s: agents, hq: San Francisco, mk: b2b, c: [https://writer.com/company/careers/]}
+  - {n: Clay, t: 3, s: agents, hq: New York, mk: b2b, c: [https://www.clay.com/careers]}
+  - {n: Cresta, t: 3, s: agents, hq: San Francisco, mk: b2b, c: [https://cresta.com/careers]}
+  - {n: Jasper, t: 3, s: agents, hq: Austin, mk: b2b, a: [Jasper AI], c: [https://www.jasper.ai/careers]}
+
+  # ---------------- Enterprise AI, data & search
+  - {n: Databricks, t: 1, s: enterprise, hq: San Francisco, also: {"software.cloud": "Software Engineer, Solutions Architect, Data Engineer"}, c: [https://www.databricks.com/company/careers]}
+  - {n: Palantir, t: 1, s: enterprise, hq: Denver, mk: b2b+b2g, a: [Palantir Technologies], also: {"ai.defense": "Forward Deployed Engineer, Software Engineer (US government work)", "software.enterprise": "Software Engineer, Deployment Strategist"}, c: [https://www.palantir.com/careers/, https://jobs.lever.co/palantir]}
+  - {n: Glean, t: 2, s: enterprise, hq: Palo Alto, c: [https://www.glean.com/careers]}
+  - {n: Snowflake, t: 2, s: enterprise, hq: Bozeman, also: {"software.cloud": "Software Engineer, Solutions Engineer, Sales Engineer"}, c: [https://careers.snowflake.com]}
+  - {n: Pinecone, t: 3, s: enterprise, hq: New York, c: [https://www.pinecone.io/careers/]}
+  - {n: LangChain, t: 3, s: enterprise, hq: San Francisco, c: [https://www.langchain.com/careers]}
+  - {n: C3 AI, t: 3, s: enterprise, hq: Redwood City, a: [C3.ai], c: [https://c3.ai/careers/]}
+  - {n: Dataiku, t: 3, s: enterprise, hq: New York, c: [https://www.dataiku.com/careers/]}
+  - {n: DataRobot, t: 3, s: enterprise, hq: Boston, c: [https://www.datarobot.com/careers/]}
+  - {n: Moveworks, t: 3, s: enterprise, hq: Mountain View, c: [https://www.moveworks.com/us/en/company/careers]}
+  - {n: Uniphore, t: 3, s: enterprise, hq: Palo Alto / Chennai, c: [https://www.uniphore.com/careers/]}
+
+  # ---------------- AI data, evaluation & safety
+  - {n: Scale AI, t: 1, s: safety, hq: San Francisco, a: [Scale], also: {"ai.defense": "Software Engineer (public sector), Program Manager"}, c: [https://scale.com/careers]}
+  - {n: Surge AI, t: 2, s: safety, hq: San Francisco, a: [Surge], c: [https://www.surgehq.ai/careers]}
+  - {n: Mercor, t: 2, s: safety, hq: San Francisco, c: [https://mercor.com/careers]}
+  - {n: Snorkel AI, t: 3, s: safety, hq: Redwood City, c: [https://snorkel.ai/careers/]}
+  - {n: Labelbox, t: 3, s: safety, hq: San Francisco, c: [https://labelbox.com/company/careers/]}
+  - {n: Invisible Technologies, t: 3, s: safety, hq: San Francisco, a: [Invisible], c: [https://invisibletech.ai/careers]}
+  - {n: Turing, t: 3, s: safety, hq: Palo Alto, c: [https://www.turing.com/jobs]}
+  - {n: Arize AI, t: 3, s: safety, hq: Berkeley, c: [https://arize.com/careers/]}
+  - {n: Braintrust, t: 3, s: safety, hq: San Francisco, a: [Braintrust Data], c: [https://www.braintrust.dev/careers]}
+
+  # ---------------- AI + health & biology
+  - {n: Isomorphic Labs, t: 1, s: health, hq: London, c: [https://www.isomorphiclabs.com/careers]}
+  - {n: Tempus AI, t: 2, s: health, hq: Chicago, a: [Tempus], also: {"health.healthtech": "Software Engineer, Data Scientist, Clinical Data Abstractor"}, c: [https://www.tempus.com/careers/]}
+  - {n: Abridge, t: 2, s: health, hq: Pittsburgh, c: [https://www.abridge.com/careers]}
+  - {n: OpenEvidence, t: 2, s: health, hq: Cambridge MA, c: [https://www.openevidence.com/]}
+  - {n: Hippocratic AI, t: 2, s: health, hq: Palo Alto, c: [https://www.hippocraticai.com/careers]}
+  - {n: Xaira Therapeutics, t: 2, s: health, hq: San Francisco, a: [Xaira], c: [https://xaira.com/work-with-us]}
+  - {n: Recursion, t: 2, s: health, hq: Salt Lake City, a: [Recursion Pharmaceuticals], c: [https://www.recursion.com/careers]}
+  - {n: Chai Discovery, t: 3, s: health, hq: San Francisco, c: [https://www.chaidiscovery.com/careers]}
+  - {n: insitro, t: 3, s: health, hq: South San Francisco, c: [https://insitro.com/careers/]}
+  - {n: Generate Biomedicines, t: 3, s: health, hq: Somerville MA, c: [https://generatebiomedicines.com/careers]}
+  - {n: PathAI, t: 3, s: health, hq: Boston, c: [https://www.pathai.com/careers]}
+  - {n: Profluent, t: 3, s: health, hq: Emeryville, c: [https://www.profluent.bio/]}
+  - {n: Inceptive, t: 3, s: health, hq: Palo Alto, c: [https://inceptive.life/careers]}
+  - {n: Ambience Healthcare, t: 3, s: health, hq: San Francisco, c: [https://www.ambiencehealthcare.com/careers]}
+  - {n: Owkin, t: 3, s: health, hq: Paris / New York, c: [https://www.owkin.com/careers]}
+
+  # ---------------- AI + finance & legal
+  - {n: Harvey, t: 1, s: finance, hq: San Francisco, a: [Harvey AI], note: "AI for law firms and finance teams.", c: [https://www.harvey.ai/careers]}
+  - {n: Hebbia, t: 2, s: finance, hq: New York, c: [https://www.hebbia.com/careers]}
+  - {n: Rogo, t: 2, s: finance, hq: New York, note: "AI analyst for investment banks; hires ex-bankers.", c: [https://rogo.ai/careers]}
+  - {n: AlphaSense, t: 2, s: finance, hq: New York, also: {"findata.data": "Equity Research Analyst, Content Analyst, Software Engineer"}, c: [https://www.alpha-sense.com/careers/]}
+  - {n: EvenUp, t: 3, s: finance, hq: San Francisco, c: [https://www.evenuplaw.com/careers]}
+  - {n: Kensho, t: 3, s: finance, hq: Cambridge MA, note: "S&P Global's AI lab.", c: [https://kensho.com/careers]}
+  - {n: Zest AI, t: 3, s: finance, hq: Burbank, c: [https://www.zest.ai/careers]}
+  - {n: Numerai, t: 3, s: finance, hq: San Francisco, also: {"trading.quant": "Quant Researcher, Software Engineer"}, c: [https://numer.ai/jobs]}
+  - {n: Feedzai, t: 3, s: finance, hq: San Mateo / Lisbon, c: [https://www.feedzai.com/careers/]}
+
+  # ---------------- AI + robotics & autonomy
+  - {n: Waymo, t: 1, s: robotics, hq: Mountain View, mk: b2c, c: [https://careers.withwaymo.com]}
+  - {n: Physical Intelligence, t: 1, s: robotics, hq: San Francisco, a: [Pi], c: [https://www.physicalintelligence.company/join-us]}
+  - {n: Figure AI, t: 2, s: robotics, hq: San Jose, a: [Figure], c: [https://www.figure.ai/careers]}
+  - {n: Skild AI, t: 2, s: robotics, hq: Pittsburgh, c: [https://www.skild.ai/]}
+  - {n: Zoox, t: 2, s: robotics, hq: Foster City, note: "Amazon's robotaxi company.", c: [https://zoox.com/careers]}
+  - {n: Applied Intuition, t: 2, s: robotics, hq: Mountain View, also: {"ai.defense": "Software Engineer (defense autonomy)"}, c: [https://www.appliedintuition.com/careers]}
+  - {n: Aurora Innovation, t: 2, s: robotics, hq: Pittsburgh, a: [Aurora], c: [https://aurora.tech/careers]}
+  - {n: Boston Dynamics, t: 2, s: robotics, hq: Waltham MA, c: [https://bostondynamics.com/careers/]}
+  - {n: Wayve, t: 2, s: robotics, hq: London, c: [https://wayve.ai/careers/]}
+  - {n: 1X, t: 2, s: robotics, hq: Palo Alto / Oslo, a: [1X Technologies], c: [https://www.1x.tech/careers]}
+  - {n: Agility Robotics, t: 3, s: robotics, hq: Salem OR, c: [https://www.agilityrobotics.com/about/careers]}
+  - {n: Apptronik, t: 3, s: robotics, hq: Austin, c: [https://apptronik.com/]}
+  - {n: Nuro, t: 3, s: robotics, hq: Mountain View, c: [https://www.nuro.ai/careers]}
+  - {n: Kodiak Robotics, t: 3, s: robotics, hq: Mountain View, a: [Kodiak], c: [https://kodiak.ai/careers]}
+  - {n: Dexterity, t: 3, s: robotics, hq: Redwood City, c: [https://www.dexterity.ai/]}
+  - {n: Motional, t: 3, s: robotics, hq: Boston, c: [https://motional.com/careers]}
+  - {n: Stack AV, t: 3, s: robotics, hq: Pittsburgh, c: [https://stackav.com/careers]}
+  - {n: May Mobility, t: 3, s: robotics, hq: Ann Arbor, c: [https://maymobility.com/careers/]}
+  - {n: Serve Robotics, t: 3, s: robotics, hq: Los Angeles, c: [https://www.serverobotics.com/careers]}
+  - {n: Standard Bots, t: 3, s: robotics, hq: New York, c: [https://standardbots.com/careers]}
+
+  # ---------------- AI + voice, video & creative
+  - {n: ElevenLabs, t: 1, s: creative, hq: New York / London, c: [https://elevenlabs.io/careers]}
+  - {n: Midjourney, t: 2, s: creative, hq: San Francisco, mk: b2c, c: [https://www.midjourney.com/careers]}
+  - {n: Runway, t: 2, s: creative, hq: New York, a: [RunwayML], c: [https://runwayml.com/careers]}
+  - {n: Black Forest Labs, t: 2, s: creative, hq: Freiburg / San Francisco, c: [https://bfl.ai/careers]}
+  - {n: Suno, t: 2, s: creative, hq: Cambridge MA, mk: b2c, c: [https://suno.com/careers]}
+  - {n: Luma AI, t: 2, s: creative, hq: Palo Alto, c: [https://lumalabs.ai/join]}
+  - {n: Synthesia, t: 3, s: creative, hq: London, c: [https://www.synthesia.io/careers]}
+  - {n: HeyGen, t: 3, s: creative, hq: Los Angeles, c: [https://www.heygen.com/careers]}
+  - {n: Descript, t: 3, s: creative, hq: San Francisco, c: [https://www.descript.com/careers]}
+  - {n: Pika, t: 3, s: creative, hq: Palo Alto, a: [Pika Labs], c: [https://pika.art/careers]}
+  - {n: Ideogram, t: 3, s: creative, hq: Toronto, c: [https://www.ideogram.ai/careers]}
+
+  # ---------------- AI + defense
+  - {n: Anduril, t: 1, s: defense, hq: Costa Mesa, a: [Anduril Industries], also: {"industrial.defense": "Software Engineer, Hardware Engineer, Mission Operations"}, c: [https://www.anduril.com/careers]}
+  - {n: Shield AI, t: 2, s: defense, hq: San Diego, c: [https://shield.ai/careers, https://jobs.ashbyhq.com/shield]}
+  - {n: Helsing, t: 2, s: defense, hq: Munich / London, c: [https://helsing.ai/careers]}
+  - {n: Saronic, t: 2, s: defense, hq: Austin, a: [Saronic Technologies], c: [https://www.saronic.com/careers]}
+  - {n: Skydio, t: 3, s: defense, hq: San Mateo, c: [https://www.skydio.com/careers]}
+  - {n: Epirus, t: 3, s: defense, hq: Torrance, c: [https://www.epirusinc.com/careers]}
+  - {n: Castelion, t: 3, s: defense, hq: Torrance, c: [https://www.castelion.com/careers]}

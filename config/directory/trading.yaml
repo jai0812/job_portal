@@ -1,0 +1,93 @@
+# Trading firms & hedge funds, best first inside each sub-segment (fields: see _sectors.yaml).
+sector: trading
+companies:
+  # ---------------- Market makers & prop trading
+  - {n: Jane Street, t: 1, s: mm, hq: New York, c: [https://www.janestreet.com/join-jane-street/open-roles/]}
+  - {n: Citadel Securities, t: 1, s: mm, hq: Miami, c: [https://www.citadelsecurities.com/careers/open-opportunities/]}
+  - {n: Hudson River Trading, t: 1, s: mm, hq: New York, a: [HRT], c: [https://www.hudsonrivertrading.com/careers/]}
+  - {n: Jump Trading, t: 1, s: mm, hq: Chicago, a: [Jump], c: [https://www.jumptrading.com/careers/]}
+  - {n: Optiver, t: 1, s: mm, hq: Amsterdam / Chicago, c: [https://optiver.com/working-at-optiver/career-opportunities/]}
+  - {n: IMC Trading, t: 1, s: mm, hq: Amsterdam / Chicago, a: [IMC], c: [https://www.imc.com/us/careers]}
+  - {n: Susquehanna (SIG), t: 1, s: mm, hq: Bala Cynwyd PA, a: [SIG, Susquehanna International Group, Susquehanna], c: [https://careers.sig.com]}
+  - {n: Five Rings, t: 1, s: mm, hq: New York, a: [Five Rings Capital], c: [https://fiverings.com/careers/]}
+  - {n: XTX Markets, t: 1, s: mm, hq: London, a: [XTX], c: [https://www.xtxmarkets.com/careers/]}
+  - {n: DRW, t: 2, s: mm, hq: Chicago, c: [https://drw.com/work-at-drw/]}
+  - {n: Tower Research, t: 2, s: mm, hq: New York, a: [Tower Research Capital], c: [https://www.tower-research.com/open-positions]}
+  - {n: Headlands Technologies, t: 2, s: mm, hq: Chicago, a: [Headlands], c: [https://www.headlandstech.com/careers/]}
+  - {n: Radix Trading, t: 2, s: mm, hq: Chicago, a: [Radix], c: [https://www.radix-trading.com/]}
+  - {n: Akuna Capital, t: 2, s: mm, hq: Chicago, a: [Akuna], c: [https://akunacapital.com/careers]}
+  - {n: Old Mission, t: 2, s: mm, hq: Chicago, a: [Old Mission Capital], c: [https://www.oldmissioncapital.com/careers]}
+  - {n: Chicago Trading Company, t: 2, s: mm, hq: Chicago, a: [CTC], c: [https://www.chicagotrading.com/careers]}
+  - {n: Virtu Financial, t: 2, s: mm, hq: New York, a: [Virtu], c: [https://www.virtu.com/careers/]}
+  - {n: Flow Traders, t: 2, s: mm, hq: Amsterdam / New York, c: [https://www.flowtraders.com/careers]}
+  - {n: Maven Securities, t: 3, s: mm, hq: London / Chicago, a: [Maven], c: [https://www.mavensecurities.com/careers/]}
+  - {n: Belvedere Trading, t: 3, s: mm, hq: Chicago, a: [Belvedere], c: [https://www.belvederetrading.com/careers]}
+  - {n: Wolverine Trading, t: 3, s: mm, hq: Chicago, a: [Wolverine], c: [https://www.wolve.com/careers]}
+  - {n: PEAK6, t: 3, s: mm, hq: Chicago, a: [Peak6 Investments], c: [https://peak6.com/careers/]}
+  - {n: Quantlab, t: 3, s: mm, hq: Houston, c: [https://www.quantlab.com/careers]}
+  - {n: Da Vinci Trading, t: 3, s: mm, hq: Amsterdam, a: [Da Vinci Derivatives], c: [https://davinci-trading.com/careers/]}
+  - {n: Geneva Trading, t: 3, s: mm, hq: Chicago, c: [https://genevatrading.com/careers/]}
+  - {n: Group One Trading, t: 3, s: mm, hq: Chicago, a: [Group One], c: [https://www.grouponetrading.com/careers]}
+  - {n: TransMarket Group, t: 3, s: mm, hq: Chicago, a: [TMG], c: [https://www.transmarketgroup.com/careers]}
+  - {n: Gelber Group, t: 3, s: mm, hq: Chicago, c: [https://www.gelbergroup.com/careers]}
+  - {n: Simplex Trading, t: 3, s: mm, hq: Chicago, c: [https://www.simplextrading.com/careers]}
+  - {n: Valkyrie Trading, t: 3, s: mm, hq: Chicago, c: [https://www.valkyrietrading.com/careers]}
+  - {n: Vatic Labs, t: 3, s: mm, hq: New York, c: [https://www.vaticlabs.com/careers]}
+  - {n: Ansatz Capital, t: 3, s: mm, hq: New York, c: [https://ansatzcapital.com/careers]}
+  - {n: 3Red Partners, t: 3, s: mm, hq: Chicago, a: [3Red, 3Red Trading], c: [https://www.3redpartners.com/careers]}
+  - {n: Mako Trading, t: 3, s: mm, hq: London / Chicago, a: [Mako], c: [https://mako.com/]}
+  - {n: Teza Technologies, t: 3, s: mm, hq: Chicago, a: [Teza], c: [https://www.teza.com/careers]}
+  - {n: Allston Trading, t: 3, s: mm, hq: Chicago, c: [https://www.allstontrading.com/careers]}
+  - {n: Eagle Seven, t: 3, s: mm, hq: Chicago, c: [https://www.eagleseven.com/]}
+
+  # ---------------- Quant hedge funds
+  - {n: Renaissance Technologies, t: 1, s: quant, hq: East Setauket NY, a: [RenTec, Renaissance], c: [https://www.rentec.com]}
+  - {n: Two Sigma, t: 1, s: quant, hq: New York, a: [Two Sigma Investments], c: [https://www.twosigma.com/careers/]}
+  - {n: D. E. Shaw, t: 1, s: quant, hq: New York, a: [D.E. Shaw, DE Shaw, D. E. Shaw & Co., The D. E. Shaw Group], c: [https://www.deshaw.com/careers]}
+  - {n: G-Research, t: 1, s: quant, hq: London, c: [https://www.gresearch.com/join-us/]}
+  - {n: PDT Partners, t: 2, s: quant, hq: New York, a: [PDT], c: [https://www.pdtpartners.com/careers]}
+  - {n: TGS Management, t: 2, s: quant, hq: Irvine CA, a: [TGS], c: [https://www.tgsmc.com]}
+  - {n: Squarepoint Capital, t: 2, s: quant, hq: London / New York, a: [Squarepoint], c: [https://www.squarepoint-capital.com/]}
+  - {n: Qube Research & Technologies, t: 2, s: quant, hq: London, a: [QRT, Qube], c: [https://www.qube-rt.com/careers]}
+  - {n: WorldQuant, t: 2, s: quant, hq: Old Greenwich CT, c: [https://www.worldquant.com/career-listing/]}
+  - {n: AQR, t: 2, s: quant, hq: Greenwich CT, a: [AQR Capital Management], c: [https://careers.aqr.com]}
+  - {n: Man Group, t: 2, s: quant, hq: London, a: [Man AHL, Man Numeric], c: [https://www.man.com/careers]}
+  - {n: Cubist Systematic Strategies, t: 2, s: quant, hq: New York, a: [Cubist], note: "Point72's quant arm; apply on Point72's site.", c: [https://careers.point72.com]}
+  - {n: Arrowstreet Capital, t: 2, s: quant, hq: Boston, a: [Arrowstreet], c: [https://www.arrowstreetcapital.com/]}
+  - {n: Voleon, t: 3, s: quant, hq: Berkeley, a: [Voleon Group], c: [https://voleon.com/jobs]}
+  - {n: Engineers Gate, t: 3, s: quant, hq: New York, c: [https://www.engineersgate.com/careers]}
+  - {n: Winton, t: 3, s: quant, hq: London, a: [Winton Group], c: [https://www.winton.com/]}
+  - {n: Aquatic Capital, t: 3, s: quant, hq: Chicago, a: [Aquatic Capital Management], c: [https://www.aquaticcapital.com/careers]}
+  - {n: Graham Capital, t: 3, s: quant, hq: Rowayton CT, a: [Graham Capital Management], c: [https://www.grahamcapital.com/careers]}
+
+  # ---------------- Multi-strategy & macro funds
+  - {n: Citadel, t: 1, s: multi, hq: Miami, a: [Citadel LLC, Citadel Enterprise Americas], c: [https://www.citadel.com/careers/open-opportunities/]}
+  - {n: Millennium, t: 1, s: multi, hq: New York, a: [Millennium Management, Millennium Partners], c: [https://www.mlp.com/careers/]}
+  - {n: Point72, t: 1, s: multi, hq: Stamford CT, a: [Point72 Asset Management], c: [https://careers.point72.com]}
+  - {n: Bridgewater, t: 1, s: multi, hq: Westport CT, a: [Bridgewater Associates], note: "Global macro.", c: [https://www.bridgewater.com/working-at-bridgewater]}
+  - {n: Balyasny, t: 2, s: multi, hq: Chicago, a: [Balyasny Asset Management, BAM], c: [https://www.bamfunds.com/careers]}
+  - {n: ExodusPoint, t: 2, s: multi, hq: New York, a: [ExodusPoint Capital], c: [https://www.exoduspoint.com/]}
+  - {n: Schonfeld, t: 2, s: multi, hq: New York, a: [Schonfeld Strategic Advisors], c: [https://www.schonfeld.com/careers]}
+  - {n: Elliott Management, t: 2, s: multi, hq: West Palm Beach, a: [Elliott], c: [https://www.elliottmgmt.com/careers/]}
+  - {n: Marshall Wace, t: 2, s: multi, hq: London, c: [https://www.mwam.com/join-us]}
+  - {n: Brevan Howard, t: 2, s: multi, hq: London / Abu Dhabi, c: [https://www.brevanhoward.com/careers/]}
+  - {n: Verition Fund Management, t: 3, s: multi, hq: Greenwich CT, a: [Verition], c: [https://www.verition.com/careers]}
+  - {n: Hudson Bay Capital, t: 3, s: multi, hq: New York, c: [https://www.hudsonbaycapital.com/careers]}
+  - {n: Tudor Investment, t: 3, s: multi, hq: Stamford CT, a: [Tudor Investment Corporation], c: [https://www.tudor.com/careers]}
+  - {n: Capula Investment Management, t: 3, s: multi, hq: London, a: [Capula], c: [https://www.capulaglobal.com/careers]}
+  - {n: Magnetar, t: 3, s: multi, hq: Evanston IL, a: [Magnetar Capital], c: [https://www.magnetar.com/careers]}
+  - {n: Garda Capital Partners, t: 3, s: multi, hq: Wayzata MN, a: [Garda Capital], c: [https://www.gardacp.com/careers]}
+
+  # ---------------- Crypto trading
+  - {n: Wintermute, t: 2, s: crypto, hq: London, c: [https://www.wintermute.com/careers]}
+  - {n: Cumberland, t: 3, s: crypto, hq: Chicago, a: [Cumberland DRW], note: "DRW's crypto desk; apply on DRW's site.", c: [https://drw.com/work-at-drw/]}
+  - {n: GSR, t: 3, s: crypto, hq: London / New York, a: [GSR Markets], c: [https://www.gsr.io/careers]}
+  - {n: B2C2, t: 3, s: crypto, hq: London, c: [https://www.b2c2.com/]}
+
+  # ---------------- Energy & commodity trading
+  - {n: Vitol, t: 1, s: commodities, hq: Geneva / Houston, c: [https://www.vitol.com/careers/]}
+  - {n: Trafigura, t: 1, s: commodities, hq: Singapore / Geneva, c: [https://www.trafigura.com/careers/]}
+  - {n: Mercuria, t: 2, s: commodities, hq: Geneva, c: [https://mercuria.com/careers/]}
+  - {n: Glencore, t: 2, s: commodities, hq: Baar, c: [https://www.glencore.com/careers]}
+  - {n: Gunvor, t: 3, s: commodities, hq: Geneva, c: [https://gunvorgroup.com/careers/]}
+  - {n: Hartree Partners, t: 3, s: commodities, hq: New York, c: [https://www.hartreepartners.com/careers]}
