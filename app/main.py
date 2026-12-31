@@ -1256,12 +1256,20 @@ def company_directory(request: Request):
     """The Companies tab: every company in config/directory by sector and tier, with its career links, open jobs per
     list, and whether the portal reads its site. Open to guests (the read errors are the admin's only)."""
     user = me(request)
-    data = json.dumps(directory.payload({l["source"]: l for l in db.fetch_log()}, bool(user and user["role"] == "admin")),
-                      separators=(",", ":")).encode()
+    admin = bool(user and user["role"] == "admin")
+    # Built at most once a minute per audience (guests and members share one copy): it reads the whole fetch log
+    # and ~600 KB of JSON, which is slow on a small server while the job lists are being rebuilt.
+    hit = _DIR_CACHE.get(admin)
+    if not hit or time.time() - hit[0] > 60:
+        data = json.dumps(directory.payload({l["source"]: l for l in db.fetch_log()}, admin), separators=(",", ":")).encode()
+        hit = _DIR_CACHE[admin] = (time.time(), data, gzip.compress(data, 6))
     if "gzip" in request.headers.get("accept-encoding", ""):  # ~600 KB of JSON, ~90 KB gzipped
-        return Response(gzip.compress(data, 6), media_type="application/json",
+        return Response(hit[2], media_type="application/json",
                         headers={"Content-Encoding": "gzip", "Cache-Control": "no-store", "Vary": "Accept-Encoding"})
-    return Response(data, media_type="application/json", headers={"Cache-Control": "no-store"})
+    return Response(hit[1], media_type="application/json", headers={"Cache-Control": "no-store"})
+
+
+_DIR_CACHE: dict = {}  # {admin?: (built at, json bytes, gzipped bytes)}
 
 
 @app.get("/api/directory/monitor")

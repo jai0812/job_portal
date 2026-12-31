@@ -203,7 +203,12 @@ def payload(log: dict, admin: bool) -> dict:
     """The Companies tab's data. log: {source: fetch_log row}. Error text from a site is shown to the admin only."""
     d = load()
     counts = json.loads(COUNTS_FILE.read_text()) if COUNTS_FILE.exists() else {}
-    from .fetchers.careers import workday_blocked_until
+    from .fetchers.careers import _WORKDAY_BLOCKED, _read_json
+    blocked = _read_json(_WORKDAY_BLOCKED)                    # read once, not once per company
+
+    def workday_blocked_until(key):
+        v = blocked.get(key)
+        return (v.get("until", 0) if isinstance(v, dict) else v or 0) if v else 0
     now = time.time()
     out = []
     for c in d["companies"]:
