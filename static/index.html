@@ -35,14 +35,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SharmaJai Job Portal</title>
+<title>Job Search Engine</title>
+<link rel="icon" href="/jelly-mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3f4fb">
+<script src="/theme-init.js"></script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=2">
+<link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top appbar">
-  <a class="brand" href="/"><img src="logo-mark.svg" alt="" width="24" height="24"><span>SharmaJai <em>Jobs</em></span></a>
+<div class="ambient" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><canvas></canvas></div>
+<aside class="side glass" id="side" aria-label="Sections">
+  <a class="brand" href="/" aria-label="Job Search Engine, home"><canvas class="jelly" aria-hidden="true"></canvas><span class="brand-dots" data-dots data-depth data-cell="1.6" data-max="166" data-chars="17">Job Search Engine</span></a>
   <nav id="tabs" aria-label="Sections">
+    <span class="nav-ind" aria-hidden="true"></span>
     <span class="nav-h member-only">Your day</span>
     <button data-tab="today" class="member-only">Today</button>
     <span class="nav-h">Jobs</span>
@@ -58,8 +64,10 @@
     <button data-tab="world">Other countries</button>
     <button data-tab="handshake" class="admin-only">Handshake</button>
     <button data-tab="opt" class="admin-only">Part-time / Contract</button>
+    <span class="nav-h">Companies</span>
+    <a class="nav-link" href="/companies" title="Every company ranked inside its field: star the ones you want">My company list</a>
+    <button data-tab="companies" title="Search 1,200+ companies by sector and tier, with their career sites">Company directory</button>
     <span class="nav-h">Explore</span>
-    <button data-tab="companies" title="Search 1,200+ companies by sector and tier, with their career sites">Companies</button>
     <button data-tab="startups" class="lockable">Startups</button>
     <button data-tab="unis" class="lockable">Universities</button>
     <button data-tab="analytics" class="lockable">Your analytics</button>
@@ -68,7 +76,16 @@
     <button data-tab="users" class="admin-only">Users</button>
     <button data-tab="settings" class="admin-only">Settings</button>
   </nav>
+  <div class="side-foot"><a href="/docs">How it works</a><button type="button" class="link-btn member-only" id="side-pass">Password</button><a href="/home">Home</a></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<header class="topbar glass">
+  <button class="menu-btn" id="menu-btn" aria-label="Open the menu" aria-controls="side"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <div class="tb-title"><span id="tb-group">Jobs</span><b id="tb-name">United States</b></div>
+  <div class="tb-sp"></div>
+  <a class="tb-list" href="/companies#mine" title="Your starred companies"><span class="star" aria-hidden="true">★</span><span class="lbl-long">My companies</span><b id="tb-list-n"></b></a>
   <div id="rail-streak" class="rail-streak member-only" aria-live="polite"></div>
+  <button type="button" class="theme-tg" aria-label="Dark mode"></button>
   <div id="llm-pills" class="pills"></div>
 </header>
 
@@ -166,6 +183,7 @@
       </label>
       <label class="check us-only not-cit member-only"><input type="checkbox" id="f-cap"> Cap-exempt only</label>
       <label class="check"><input type="checkbox" id="f-top"> Top companies only</label>
+      <label class="check mine-chk" title="Only the companies you starred on My company list"><input type="checkbox" id="f-mine"> ★ My companies <span class="muted" data-mylist-n></span></label>
       <label class="check" title="The posting asks for someone who can start right away"><input type="checkbox" id="f-imm"> ⚡ Immediate start</label>
       <label class="member-only">Source <select id="f-source"><option value="">All</option></select></label>
       <label class="member-only">Status
@@ -471,6 +489,9 @@
 </dialog>
 <div id="fit-pop" class="fit-pop" role="dialog" aria-label="How well you match"></div>
 <div id="toast"></div>
+<script src="/ambient.js"></script>
+<script src="/dotmark.js"></script>
+<script src="/mylist.js"></script>
 <script src="explore.js"></script>
 <script src="app.js"></script>
 <script src="me.js"></script>

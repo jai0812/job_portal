@@ -103,11 +103,51 @@ function showTab(name) {
   if (name === "analytics") loadAnalytics();
   CUR_TAB = name;
   location.hash = name;
+  shellFor(name);
 }
+// The sidebar's gliding indicator and the page name in the bar on top follow the open section.
+function placeInd() {
+  const btn = $("#tabs button.active"), ind = $(".nav-ind");
+  if (!ind) return;
+  if (!btn || !btn.offsetParent) { ind.classList.remove("on"); return; }
+  ind.style.transform = `translateY(${btn.offsetTop}px)`;
+  ind.style.height = `${btn.offsetHeight}px`;
+  ind.classList.add("on");
+}
+function shellFor(name) {
+  const btn = $(`#tabs button[data-tab="${name}"]`);
+  placeInd();
+  if (btn) {
+    let h = btn.previousElementSibling;
+    while (h && !h.classList.contains("nav-h")) h = h.previousElementSibling;
+    $("#tb-name").textContent = btn.textContent.trim();
+    $("#tb-group").textContent = h ? h.textContent.trim() : "";
+  }
+  document.body.classList.remove("menu-open");
+}
+$("#menu-btn").onclick = () => { document.body.classList.toggle("menu-open"); requestAnimationFrame(placeInd); };
+$("#scrim").onclick = () => document.body.classList.remove("menu-open");
+$("#side-pass").onclick = () => { const b = $("#chpass"); if (b) b.click(); };
+addEventListener("resize", placeInd);
+// Menu items appear and disappear with the account (guest, member, admin) and the fonts change their heights:
+// move the indicator again whenever either happens.
+if (document.fonts) document.fonts.ready.then(placeInd);
+new MutationObserver(placeInd).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 let CUR_TAB = "";
 $$("#tabs button").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
 // back / forward and typed links; not the hash showTab itself just set (that would clear a company picked on the Companies tab)
 window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (t !== CUR_TAB && ($(`#tab-${t}`) || t in REGION_TABS)) showTab(t); });
+// Links from My company list: /jobs#co=<company id> (one company's jobs) and /jobs#mine (every starred company's)
+function openFromList(h) {
+  if (h.startsWith("co=")) {  // co=<id> or co=<id>@india
+    const [id, region] = decodeURIComponent(h.slice(3)).split("@");
+    showTab({ india: "india", canada: "canada", other: "world" }[region] || "jobs");
+    Explore.ensure().then(() => { F.dirco = id; SHOWN = 200; showRegion(); });
+    return true;
+  }
+  if (h === "mine") { showTab("jobs"); F.mine = true; $("#f-mine").checked = true; SHOWN = 200; showRegion(); return true; }
+  return false;
+}
 
 // ------------------------------------------------------------------ status
 async function loadStatus() {
@@ -116,6 +156,7 @@ async function loadStatus() {
   document.body.classList.toggle("is-guest", isGuest());
   document.body.classList.toggle("has-citizen", hasFeat("citizen"));
   showWelcome();
+  if (!isGuest()) MyList.sync();
   if (isGuest()) {
     $("#llm-pills").innerHTML = `<a class="btn" href="/docs">How it works</a><a class="btn" href="/login">Sign in</a>
       ${STATUS.signup ? `<a class="btn primary" href="/signup">Create free account</a>` : ""}`;
@@ -261,7 +302,7 @@ function showWelcome() {
 }
 
 let PATTERNS = [];
-const F = { region: "us", view: "", vt: "", vs: "", vf: "", vtier: "", vco: "", dirco: "", topset: false, opt: false, cit: false, cz: "", jt: "", tier: "", place: "", cat: "", level: "", term: "", age: "", stype: "", fin: "", q: "", h1b: "", cap: false, top: false, source: "", status: "active" };
+const F = { region: "us", mine: false, view: "", vt: "", vs: "", vf: "", vtier: "", vco: "", dirco: "", topset: false, opt: false, cit: false, cz: "", jt: "", tier: "", place: "", cat: "", level: "", term: "", age: "", stype: "", fin: "", q: "", h1b: "", cap: false, top: false, source: "", status: "active" };
 const REGION_INFO = {
   us: ["🇺🇸 United States", "US jobs from GitHub lists, LinkedIn and employers' own career sites (finance firms, FAANG / MAANG, big tech and top tech companies)."],
   india: ["🇮🇳 India", "Jobs in India from Indian tech & fintech companies, big tech India teams (Amazon, NVIDIA, Salesforce, Adobe, Intel, Target), global banks & finance firms' India offices, and LinkedIn India searches."],
@@ -438,6 +479,7 @@ function matches(j, skip) {
   if (F.region === "handshake" ? j.source_type !== "handshake" : !(j.regions || ["us"]).includes(F.region)) return false;
   if (F.topset && !j.top_company) return false;
   if (F.dirco && j.dir !== F.dirco) return false;
+  if (F.mine && !(j.dir && MyList.has(j.dir))) return false;
   if (F.view && !Explore.test(j, skip)) return false;
   if (F.opt && (!optOk(j) || (skip !== "jt" && F.jt && j.jt !== F.jt) || (skip !== "tier" && F.tier && j.tier !== Number(F.tier)))) return false;
   if (F.cit && skip !== "cz" && F.cz && !czTest(F.cz)(j)) return false;
@@ -633,6 +675,11 @@ $("#q").oninput = (e) => { F.q = e.target.value; SHOWN = 200; renderJobs(); };
 $("#f-h1b").onchange = (e) => { F.h1b = e.target.value; renderJobs(); };
 $("#f-cap").onchange = (e) => { F.cap = e.target.checked; renderJobs(); };
 $("#f-top").onchange = (e) => { F.top = e.target.checked; renderJobs(); };
+$("#f-mine").onchange = (e) => {
+  if (e.target.checked && !MyList.count()) { e.target.checked = false; toast("Star a few companies on My company list first."); return; }
+  F.mine = e.target.checked; SHOWN = 200; renderJobs();
+};
+MyList.on(() => { if (F.mine) renderJobs(); });
 $("#f-imm").onchange = (e) => { F.imm = e.target.checked; SHOWN = 200; renderJobs(); };
 $("#f-source").onchange = (e) => { F.source = e.target.value; renderJobs(); };
 $("#f-status").onchange = (e) => { F.status = e.target.value; renderJobs(); };
@@ -1487,6 +1534,8 @@ document.addEventListener("click", (e) => {
     pollRefresh();
     loadProfile();
   }
-  if (start) showTab(start);
+  if (start && openFromList(start)) { /* opened one company's jobs, or the starred ones */ }
+  else if (start) showTab(start);
   else if (!isGuest()) showTab("today");
+  else shellFor("jobs");
 })();

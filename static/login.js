@@ -8,14 +8,14 @@ const MODES = {
     lede: "Sign in to see apply links, H-1B data and your applications.",
     google: "Continue with Google", or: "or with your email", email: "Email or username", go: "Sign in",
     switchText: "New here? ", switchLink: "Create a free account", switchHref: "/signup",
-    side: "Jobs from the source, minutes after they're posted.", kicker: "New postings",
+    side: "Jobs from the source, minutes after they're posted.",
   },
   signup: {
     path: "/signup", doc: "Create account", title: "Create your free account",
     lede: "One click with Google, or an email and a password. No card, no ads.",
     google: "Sign up with Google", or: "or sign up with your email", email: "Email", go: "Create free account",
     switchText: "Already have an account? ", switchLink: "Sign in", switchHref: "/login",
-    side: "Everything a guest sees, plus the parts that get you hired.", kicker: "Free account",
+    side: "Apply links, H-1B history and a tracker for every job. Free.",
   },
 };
 const ERRORS = {
@@ -34,10 +34,10 @@ let OPTIONS = { google: false, signup: true };
 
 function render() {
   const m = MODES[mode], up = mode === "signup";
-  document.title = `${m.doc} · SharmaJai Job Portal`;
+  document.title = `${m.doc} · Job Search Engine`;
   $("tab-in").setAttribute("aria-selected", String(!up));
   $("tab-up").setAttribute("aria-selected", String(up));
-  $("title").textContent = m.title;
+  if (window.DotText) DotText.set($("title"), m.title); else $("title").textContent = m.title;
   $("lede").textContent = m.lede;
   $("google").href = `/auth/google?mode=${mode}`;
   $("google-label").textContent = m.google;
@@ -54,9 +54,6 @@ function render() {
   $("switch-link").href = m.switchHref;
   $("forgot").hidden = up;
   $("side-title").textContent = m.side;
-  $("side-fresh").textContent = m.kicker;
-  $("perks").hidden = !up;
-  $("feed").hidden = up;
   const closed = up && !OPTIONS.signup;
   $("form").hidden = closed;
   $("google-wrap").hidden = !OPTIONS.google || closed;
@@ -113,12 +110,8 @@ const err = new URLSearchParams(location.search).get("error");
 render();
 if (err) { say(ERRORS[err] || "Sign-in didn't work. Try again."); history.replaceState(null, "", MODES[mode].path); }
 
-// the side panel: the newest jobs, from the same feed as the home page's board
-fetch("/api/public/board").then((r) => r.json()).then(({ jobs = [], stats = {} }) => {
-  const ago = (ts) => { const m = Math.max(1, Math.round((Date.now() / 1000 - ts) / 60)); return m < 60 ? `${m}m` : m < 2880 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`; };
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  $("feed").innerHTML = jobs.slice(0, 6).map((j) => `<li><span class="t">${ago(j.found)}</span><span class="c">${esc(j.company)}</span>
-    <span class="r">${esc(j.title)}</span>${j.sponsor ? '<span class="h">H-1B</span>' : j.immediate ? '<span class="s">Start now</span>' : ""}</li>`).join("");
+// the line under the card: how many sites the portal reads
+fetch("/api/public/board").then((r) => r.json()).then(({ stats = {} }) => {
   if (stats.career_sites) document.querySelectorAll("[data-stat=career_sites]").forEach((e) => (e.textContent = stats.career_sites.toLocaleString("en-US")));
   if (stats.github_lists) document.querySelectorAll("[data-stat=github_lists]").forEach((e) => (e.textContent = stats.github_lists));
 }).catch(() => {});

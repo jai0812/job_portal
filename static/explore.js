@@ -155,14 +155,16 @@ const Explore = (() => {
       const fT = base("vt"), fF = base("vf"), fTier = base("vtier"), fC = base("vco");
       const byCo = {};
       fC.forEach((j) => (byCo[j.dir] = (byCo[j.dir] || 0) + 1));
-      const top = Object.keys(byCo).sort((a, b) => tierOf(a) - tierOf(b) || byCo[b] - byCo[a]).slice(0, 24);
+      const all = Object.keys(byCo).sort((a, b) => tierOf(a) - tierOf(b) || byCo[b] - byCo[a]).slice(0, 40);
+      const top = CO_ALL || all.length <= 12 ? all : all.slice(0, 10).concat(F.vco && !all.slice(0, 10).includes(F.vco) ? [F.vco] : []);
       rows = row("Field", "vf", [["", F.view === "trading" ? "Every kind of firm" : "Every field"], ...subs.map((s) => [s.key, s.label])], (v) => (v ? fF.filter((j) => of(j).s === v).length : fF.length))
         + row("Tier", "vtier", [["", "All tiers"], ["1", "Tier 1"], ["2", "Tier 2"], ["3", "Tier 3"]], (v) => (v ? fTier.filter((j) => String(of(j).t) === v).length : fTier.length))
         + row("Role", "vt", [["", "All roles"], ...roles], (v) => (v ? fT.filter((j) => of(j).role === v).length : fT.length))
-        + row("Company", "vco", [["", "All companies"], ...top.map((id) => [id, BY[id].n])], (v) => (v ? byCo[v] || 0 : fC.length));
+        + row("Company", "vco", [["", "All companies"], ...top.map((id) => [id, BY[id].n])], (v) => (v ? byCo[v] || 0 : fC.length))
+          .replace(/<\/div>\s*<\/div>\s*$/, (end) => (all.length > top.length || CO_ALL) && all.length > 12 ? `<button class="chip xco-more" id="xco-more">${CO_ALL ? "Fewer" : `+${all.length - top.length} more`}</button>${end}` : end);
     }
     return `<div class="xhead"><h2>${esc(title)}</h2><p class="muted">${esc(blurb)}</p>${rows}
-      <p class="xhint muted">Looking for a company? <a href="#companies">Search all ${DIR.companies.length.toLocaleString()} companies</a> with their career sites.</p></div>`;
+      <p class="xhint muted">Want only certain companies? <a href="/companies">Star them on My company list</a>, then tick ★ My companies below.</p></div>`;
   }
   const tierOf = (id) => (BY[id] ? BY[id].t : 9);
 
@@ -172,7 +174,10 @@ const Explore = (() => {
     const c = BY[F.dirco];
     return `<div class="xco-bar"><span>Showing jobs at <b>${esc(c.n)}</b></span>${linksHtml(c, 3)}<button class="link-btn" id="xco-clear">Show every company</button></div>`;
   }
+  let CO_ALL = false;
   function bindHead() {
+    const m = $("#xco-more");
+    if (m) m.onclick = () => { CO_ALL = !CO_ALL; renderJobs(); };
     const b = $("#xco-clear");
     if (b) b.onclick = () => { F.dirco = ""; SHOWN = 200; renderJobs(); };
   }

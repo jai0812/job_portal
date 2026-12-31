@@ -1,0 +1,75 @@
+/* Job Portal · built by JAI SHARMA
+   Shared look for every signed-in page, the company lists and sign-in: a quiet periwinkle palette (blue to violet,
+   one family) in light and dark, the drifting dot field behind the page, and the light / dark switch.
+   The theme is html[data-theme]; theme-init.js sets it before the page paints (saved choice, else the system's). */
+
+:root {
+  --bg: #f3f4fb; --panel: #ffffff; --ink: #22254a; --muted: #686c95; --line: #e1e4f3;
+  --accent: #5161d3; --accent-ink: #ffffff; --good: #2f8a5f; --warn: #9a6f22; --bad: #c23c5c;
+  --chip: #eceefc; --chip-on: #4b58c9; --chip-on-ink: #ffffff;
+  --bar: #ffffff; --bar-ink: #686c95; --bar-hi: #22254a; --bar-soft: #eceefc;
+  --mark: #b9c3fb; --hl: #dde2ff; --go-soft: #e7eafd;
+  --c0: #eceefc; --c1: #c6e5d2; --c2: #7cc29c; --c3: #2f8a5f;  /* application days stay green */
+  --blue: #8ea3f5; --violet: #b3a5f3; --dot: #6c83ea; --tint: #e6e9fe; --tint-2: #efeafe;
+  --glass: rgba(255, 255, 255, .62); --glass-line: rgba(98, 110, 200, .16); --shadow: 0 1px 2px rgba(40, 48, 120, .05), 0 10px 30px rgba(40, 48, 120, .07);
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --body: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ambient: .55;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0d0f20; --panel: #15182f; --ink: #e3e6fb; --muted: #9a9fca; --line: #262a4c;
+  --accent: #a3b2ff; --accent-ink: #10122a; --good: #7dd3a6; --warn: #e3c07a; --bad: #f28ba5;
+  --chip: #1e2244; --chip-on: #a3b2ff; --chip-on-ink: #10122a;
+  --bar: #15182f; --bar-ink: #9a9fca; --bar-hi: #e3e6fb; --bar-soft: #1e2244;
+  --mark: #6f7fe0; --hl: rgba(140, 155, 255, .32); --go-soft: #1e2244;
+  --c0: #1e2244; --c1: #2a5843; --c2: #4f9a73; --c3: #8fd8ad;
+  --blue: #6f84f0; --violet: #8f7ff0; --dot: #8ea2ff; --tint: #1c2147; --tint-2: #221d45;
+  --glass: rgba(19, 22, 44, .58); --glass-line: rgba(160, 172, 255, .12); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .28);
+  --ambient: .42;
+  color-scheme: dark;
+}
+
+/* ---- the moving background: two slow, blurred colour fields and the dot field on top of them ---- */
+.ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.ambient canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--ambient); }
+.ambient .blob { position: absolute; width: 52vmax; height: 52vmax; border-radius: 50%; filter: blur(90px); opacity: .32;
+  animation: amb-drift 42s ease-in-out infinite alternate; }
+.ambient .b1 { background: var(--blue); top: -22vmax; left: -16vmax; }
+.ambient .b2 { background: var(--violet); bottom: -26vmax; right: -18vmax; animation-duration: 54s; animation-delay: -18s; }
+:root[data-theme="dark"] .ambient .blob { opacity: .2; }
+@keyframes amb-drift { to { transform: translate(9vmax, 7vmax) scale(1.14); } }
+@media (prefers-reduced-motion: reduce) { .ambient .blob { animation: none; } }
+
+/* ---- light / dark switch ---- */
+.theme-tg { position: relative; display: inline-flex; align-items: center; width: 58px; height: 30px; padding: 0 7px; justify-content: space-between;
+  border-radius: 99px; border: 1px solid var(--glass-line); background: var(--chip); color: var(--muted); cursor: pointer; flex: none; }
+.theme-tg svg { position: relative; z-index: 1; width: 14px; height: 14px; transition: color .25s; }
+.theme-tg::before { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--panel);
+  box-shadow: 0 1px 3px rgba(20, 24, 70, .25); transition: transform .3s cubic-bezier(.4, 1.4, .5, 1); }
+.theme-tg[aria-pressed="true"]::before { transform: translateX(28px); }
+.theme-tg .sun { color: var(--warn); }
+.theme-tg[aria-pressed="true"] .sun { color: var(--muted); }
+.theme-tg[aria-pressed="true"] .moon { color: var(--accent); }
+.theme-tg:hover { border-color: var(--accent); }
+
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); }
+
+/* dot-matrix lettering (dotmark.js): each dot fades in, left to right */
+[data-dots] .dots-svg { display: block; overflow: visible; }
+[data-dots] circle { fill: currentColor; animation: dot-in .5s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes dot-in { from { opacity: 0; transform: translateY(2px); } }
+.dots-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.brand-dots { --dots-a: var(--accent); --dots-b: color-mix(in srgb, var(--accent) 45%, var(--violet)); --dots-c: var(--violet); }
+.brand-dots .dots-front circle { fill: inherit; }
+.brand-dots .dots-back circle { fill: color-mix(in srgb, var(--ink) 22%, transparent); }
+.brand-dots .dots-svg { filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--accent) 35%, transparent)); }
+:root[data-theme="dark"] .brand-dots { --dots-a: #c9d2ff; --dots-b: var(--accent); --dots-c: #c4b5ff; }
+:root[data-theme="dark"] .brand-dots .dots-back circle { fill: rgba(0, 0, 0, .55); }
+:root[data-theme="dark"] .brand-dots .dots-svg { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent)); }
+:root[data-theme="dark"] [data-dots] circle { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--accent) 70%, transparent)); }
+:root[data-theme="dark"] .brand-dots circle { filter: none; }
+@media (prefers-reduced-motion: reduce) { [data-dots] circle { animation: none; } }
+.brand-dots { display: block; min-width: 0; }
+.dots-h { color: var(--ink); }

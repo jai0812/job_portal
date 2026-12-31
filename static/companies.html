@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Job Portal · built by JAI SHARMA -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My company list · Job Search Engine</title>
+<meta name="description" content="Every company ranked inside its field: AI, trading, quant, banks, healthcare, big tech and more. Star the ones you want and see only their jobs.">
+<link rel="icon" href="/jelly-mark.svg" type="image/svg+xml">
+<script src="/theme-init.js"></script>
+<link rel="stylesheet" href="/fonts/fonts.css?v=2">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/companies.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><canvas></canvas></div>
+
+<header class="cl-top glass">
+  <a class="cl-brand" href="/" aria-label="Job Search Engine, home"><canvas class="jelly" aria-hidden="true"></canvas><span class="brand-dots" data-dots data-depth data-cell="1.8" data-max="190" data-chars="17">Job Search Engine</span></a>
+  <nav class="cl-links" aria-label="Pages">
+    <a href="/jobs">Jobs</a>
+    <a href="/companies" aria-current="page">Company list</a>
+    <a href="/docs">How it works</a>
+  </nav>
+  <span class="cl-sp"></span>
+  <button type="button" class="theme-tg" aria-label="Dark mode"></button>
+  <div class="cl-acct" id="acct"></div>
+</header>
+
+<main class="cl">
+  <section class="cl-hero">
+    <p class="cl-eyebrow">Build your own list</p>
+    <h1>Every company, <i>ranked</i> in its field.</h1>
+    <p class="cl-lede">AI, trading and quant, banks, healthcare, big tech and more, from the leaders down. Tap <b class="star-ic">☆</b> on the
+      companies you care about, then see only their jobs.</p>
+    <p class="cl-stats" id="stats" aria-live="polite"></p>
+  </section>
+
+  <div class="cl-bar" role="search">
+    <label class="cl-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search a company, field or role: Citadel, AI + health, actuarial" autocomplete="off" spellcheck="false" aria-label="Search companies"></label>
+    <div class="cl-seg" role="tablist" aria-label="View">
+      <button role="tab" data-view="rank" aria-selected="true">Rankings</button>
+      <button role="tab" data-view="az" aria-selected="false">A–Z</button>
+      <button role="tab" data-view="mine" aria-selected="false">My list <b data-mylist-n></b></button>
+    </div>
+    <label class="cl-tier">Show <select id="tier" aria-label="Which tiers">
+      <option value="3">Every tier</option><option value="2">Tier 1 and 2</option><option value="1">Tier 1 only</option></select></label>
+  </div>
+
+  <div id="view" class="cl-view" aria-live="polite"><p class="cl-loading">Loading companies…</p></div>
+</main>
+
+<aside class="cl-drawer glass" id="drawer" aria-label="Company details" hidden>
+  <button class="cl-x" id="drawer-x" aria-label="Close">✕</button>
+  <div id="drawer-body"></div>
+</aside>
+<div class="cl-scrim" id="scrim" hidden></div>
+<div class="cl-toast" id="toast" role="status"></div>
+
+<script src="/ambient.js"></script>
+<script src="/dotmark.js"></script>
+<script src="/mylist.js"></script>
+<script src="/companies.js"></script>
+</body>
+</html>

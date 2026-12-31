@@ -52,7 +52,8 @@ CREATE TABLE IF NOT EXISTS users (
     welcome_big INTEGER NOT NULL DEFAULT 0,      -- 1 = show the note big, in the centre, every time the page opens
     google_sub  TEXT,                            -- the Google account this person signs in with (Sign in with Google)
     alerts      TEXT NOT NULL DEFAULT '',        -- this person's own job alerts: saved searches + where to send them, JSON
-    streak      TEXT NOT NULL DEFAULT ''         -- days in a row they opened the portal, JSON {last, streak, best, days}
+    streak      TEXT NOT NULL DEFAULT '',        -- days in a row they opened the portal, JSON {last, streak, best, days}
+    companies   TEXT NOT NULL DEFAULT ''         -- their own company list (starred on /companies), JSON list of directory ids
 );
 -- Each user's own status / notes per job (the jobs table's status columns are from before accounts existed).
 CREATE TABLE IF NOT EXISTS marks (
@@ -118,7 +119,8 @@ def init() -> None:
         user_cols = {r["name"] for r in c.execute("PRAGMA table_info(users)")}
         for col, decl in (("email", "TEXT"), ("features", "TEXT NOT NULL DEFAULT ''"), ("welcome", "TEXT NOT NULL DEFAULT ''"),
                           ("welcome_big", "INTEGER NOT NULL DEFAULT 0"), ("google_sub", "TEXT"),
-                          ("alerts", "TEXT NOT NULL DEFAULT ''"), ("streak", "TEXT NOT NULL DEFAULT ''")):
+                          ("alerts", "TEXT NOT NULL DEFAULT ''"), ("streak", "TEXT NOT NULL DEFAULT ''"),
+                          ("companies", "TEXT NOT NULL DEFAULT ''")):
             if col not in user_cols:
                 c.execute(f"ALTER TABLE users ADD COLUMN {col} {decl}")
         done = {r[0] for r in c.execute("SELECT key FROM meta")}
@@ -348,7 +350,7 @@ def create_user(username: str, pw_hash: str, role: str = "user", email: str = ""
 
 def update_user(user_id: int, **fields) -> None:
     """pw_hash / active changes also sign the user out everywhere (sv + 1)."""
-    allowed = {k: v for k, v in fields.items() if k in ("pw_hash", "active", "last_login", "profile", "features", "welcome", "welcome_big", "google_sub", "alerts", "streak")}
+    allowed = {k: v for k, v in fields.items() if k in ("pw_hash", "active", "last_login", "profile", "features", "welcome", "welcome_big", "google_sub", "alerts", "streak", "companies")}
     if not allowed:
         return
     bump = ", sv = sv + 1" if {"pw_hash", "active"} & allowed.keys() else ""

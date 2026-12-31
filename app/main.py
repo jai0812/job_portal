@@ -178,6 +178,35 @@ def jobs_page(request: Request):
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/companies")
+def companies_page(request: Request):
+    """Every company, ranked inside its field; star the ones you want and see only their jobs. Open to guests."""
+    if auth.enabled() and not me(request) and not _guests_allowed():
+        return RedirectResponse("/login", status_code=303)
+    return FileResponse(STATIC / "companies.html")
+
+
+@app.get("/api/me/companies")
+def my_companies(request: Request):
+    try:
+        ids = json.loads(me(request).get("companies") or "[]")
+    except ValueError:
+        ids = []
+    return {"ids": ids if isinstance(ids, list) else []}
+
+
+@app.post("/api/me/companies")
+def save_my_companies(request: Request, body: dict = Body(...)):
+    """Replace this person's company list. Only ids from the directory are kept, in the order given."""
+    ids = body.get("ids")
+    if not isinstance(ids, list):
+        raise HTTPException(400, "ids must be a list")
+    known = directory.load()["by_id"]
+    keep = list(dict.fromkeys(i for i in ids if isinstance(i, str) and i in known))[:600]
+    db.update_user(me(request)["id"], companies=json.dumps(keep))
+    return {"ids": keep}
+
+
 @app.get("/signup")
 def signup_page(request: Request):
     return _auth_page(request)
@@ -733,7 +762,7 @@ def connect_telegram():
 
 @app.post("/api/alerts/test")
 def test_alert():
-    r = alerts.send("✅ SharmaJai Job Portal alerts work", "This is a test. New-job alerts, posting-window heads-ups and "
+    r = alerts.send("✅ Job Search Engine alerts work", "This is a test. New-job alerts, posting-window heads-ups and "
                     "your morning summary will arrive here.", click=alerts.load()["portal_url"], tags=["white_check_mark"], force=True)
     if not r.get("sent"):
         raise HTTPException(502, f"Couldn't send: {r.get('detail')}")

@@ -1,0 +1,77 @@
+/* Job Portal · built by JAI SHARMA
+   Sign in / create account: one quiet card over the drifting dot field, a jellyfish mark and dot-matrix lettering. Colours: theme.css. */
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body.au { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.au .ambient canvas { opacity: .85; }
+:root[data-theme="dark"] .au .ambient canvas { opacity: .85; }
+
+.auth { min-height: 100vh; display: flex; flex-direction: column; }
+.au-top { display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(18px, 4vw, 40px); }
+.au-top .brand { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 5px 16px 5px 8px; border-radius: 18px; color: var(--ink); text-decoration: none;
+  background: var(--glass); border: 1px solid var(--glass-line); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 10px 30px rgba(40, 50, 140, .12); transition: transform .2s, box-shadow .2s; }
+.au-top .brand:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 14px 34px rgba(40, 50, 140, .18); }
+:root[data-theme="dark"] .au-top .brand { box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 10px 30px rgba(0, 0, 0, .45); }
+.jelly { width: 38px; height: 46px; flex: none; }
+
+
+
+.auth-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 10px 18px 40px; }
+.au-tag { margin: 0; max-width: 460px; text-align: center; font: 400 clamp(18px, 2.1vw, 22px)/1.35 "Work Sans", "Overpass", -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: -.01em; color: var(--muted); }
+
+.auth-card { width: min(420px, 100%); padding: 30px 30px 24px; border-radius: 26px; border: 1px solid var(--glass-line);
+  box-shadow: 0 1px 2px rgba(30, 36, 100, .05), 0 30px 70px rgba(30, 36, 100, .12); }
+:root[data-theme="dark"] .auth-card { box-shadow: 0 30px 70px rgba(0, 0, 0, .4); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; margin-bottom: 24px; border-radius: 99px; background: var(--chip); }
+.seg a { padding: 8px 0; border-radius: 99px; text-align: center; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; transition: background .2s, color .2s; }
+.seg a[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px rgba(30, 36, 100, .14); }
+.auth-card h1 { margin: 4px 0 14px; font: 700 32px/1.08 var(--display); letter-spacing: -.02em; }
+.auth-lede { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+
+.g-btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.g-btn:hover { border-color: var(--accent); }
+.or { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--muted); font-size: 13px; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.fld { display: grid; gap: 6px; margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.fld input { width: 100%; height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 80%, transparent);
+  color: var(--ink); font: 500 16px var(--body); transition: border-color .15s, box-shadow .15s; }
+.fld input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
+.pw { position: relative; display: block; }
+.pw input { padding-right: 68px; }
+.pw-show { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: var(--chip); color: var(--muted);
+  border-radius: 99px; padding: 5px 10px; font: 600 12px var(--body); cursor: pointer; }
+.pw-show:hover { color: var(--ink); }
+.hint { margin: -6px 0 12px; font-size: 12.5px; color: var(--muted); }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.auth-msg { display: none; margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; font-size: 14px;
+  background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--bad); }
+.auth-msg.on { display: block; }
+.auth-go { width: 100%; height: 50px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 14px; cursor: pointer;
+  background: linear-gradient(100deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--violet))); color: var(--accent-ink); font: 700 16px var(--body);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 30%, transparent); transition: transform .15s, box-shadow .15s; }
+.auth-go:hover { transform: translateY(-1px); box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 36%, transparent); }
+.auth-go:disabled { opacity: .6; cursor: wait; transform: none; }
+.auth-go .arrow svg { width: 16px; height: 16px; display: block; transition: transform .2s; }
+.auth-go:hover .arrow svg { transform: translateX(3px); }
+.switch, .fine { margin: 16px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+.fine { margin-top: 6px; font-size: 13px; }
+
+.auth-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin: 0; font-size: 14px; }
+.auth-links a { color: var(--muted); text-decoration: none; }
+.auth-links a:hover { color: var(--ink); }
+.au-foot { margin: 0; font-size: 12.5px; color: var(--muted); opacity: .8; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 520px) {
+  .au-top { padding: 16px 16px; }
+  .auth-main { justify-content: flex-start; padding-top: 8px; }
+  .auth-card { padding: 24px 20px 20px; border-radius: 22px; }
+  .auth-card h1 { font-size: 28px; }
+  .jelly { width: 32px; height: 39px; }
+}
