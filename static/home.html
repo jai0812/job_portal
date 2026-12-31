@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Job Portal · built by JAI SHARMA -->
-<html lang="en">
+<html lang="en" class="site">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,25 +14,32 @@
 <meta property="og:image:height" content="600">
 <meta property="og:url" content="https://jobs.sharmajai.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e7eaee">
+<meta name="theme-color" content="#eef4f8">
 <link rel="icon" href="/jelly-mark.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/overpass-normal-400-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css">
+<script src="/theme-init.js"></script>
+<link rel="stylesheet" href="/fonts/fonts.css?v=2">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/site.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/home"><img src="/jelly-mark.svg" alt="" width="28" height="28">Job Search Engine</a>
-    <nav class="nav" aria-label="Main">
-      <a href="/jobs">Browse jobs</a>
-      <a href="#early">Why early</a>
-      <a href="#momentum">What you get</a>
-      <a href="/docs">Docs</a>
-      <a class="keep" href="/login">Sign in</a>
-      <a class="sign small" href="/signup"><span class="lg">Create free account</span><span class="sm">Sign up</span></a>
-    </nav>
+<div class="ambient" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><canvas></canvas></div>
+
+<header class="top glass">
+  <a class="brand" href="/home" aria-label="Job Search Engine, home"><canvas class="jelly" aria-hidden="true"></canvas><span class="brand-dots" data-dots data-depth data-cell="1.8" data-max="190" data-chars="17">Job Search Engine</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="/jobs">Browse jobs</a>
+    <a class="opt" href="#early">Why early</a>
+    <a class="opt" href="#momentum">What you get</a>
+    <a href="/companies">Company list</a>
+    <a href="/docs">Docs</a>
+  </nav>
+  <span class="sp"></span>
+  <div class="acts">
+    <button type="button" class="theme-tg" aria-label="Dark mode"></button>
+    <a class="signin" href="/login">Sign in</a>
+    <a class="btn sm" href="/signup"><span class="lg-only">Create free account</span><span class="sm-only">Sign up</span></a>
   </div>
 </header>
 
@@ -43,7 +50,7 @@
     <div class="hero-top">
       <div>
         <p class="kicker"><span class="lamp live" aria-hidden="true"></span><span id="fresh">Checked every 10 minutes</span></p>
-        <h1>Be one of the <em>first</em> to apply.</h1>
+        <h1>Be one of the <i>first</i> to apply.</h1>
       </div>
       <div>
         <p class="lede">New jobs straight from <b><span data-stat="career_sites">600+</span> employers' own career sites</b>, minutes after
@@ -86,10 +93,10 @@
 <section class="section" id="early">
   <div class="wrap reveal">
     <p class="kicker">Why early matters</p>
-    <h2 class="h2">The first applicants get read. The rest wait in a pile.</h2>
+    <h2 class="h2">The first applicants get <i>read</i>. The rest wait in a pile.</h2>
     <p class="lede">Recruiters review applications as they come in, and popular roles close once they have enough good ones.
       Most job boards copy postings from other sites, often days later. The portal goes to the employer itself.</p>
-    <ol class="race" aria-label="From a new posting to your application">
+    <ol class="race card-s" aria-label="From a new posting to your application">
       <li class="lane you">
         <span class="who">With the portal</span>
         <span class="track">
@@ -115,11 +122,11 @@
 <section class="section" id="momentum">
   <div class="wrap reveal">
     <p class="kicker">What you get with a free account</p>
-    <h2 class="h2">A job search that keeps you going.</h2>
+    <h2 class="h2">A job search that keeps you <i>going</i>.</h2>
     <p class="lede">Job hunting is a numbers game played over weeks. The portal keeps score for you, tells you where you fit best,
       and taps you on the shoulder when a job you'd want goes up.</p>
     <div class="mo-grid">
-      <article class="mo">
+      <article class="mo card-s">
         <div class="mo-demo" aria-hidden="true">
           <div class="mini-bar">
             <div class="mb-big"><span class="n">23</span><span class="l">applications so far</span></div>
@@ -132,7 +139,7 @@
         <p>Your applications so far, a daily goal that fills up as you apply, and a streak for every day you show up. Small wins
           every day add up to interviews.</p>
       </article>
-      <article class="mo">
+      <article class="mo card-s">
         <div class="mo-demo" aria-hidden="true">
           <div class="mini-job"><span class="co">Goldman Sachs</span><span class="ti">Data Analyst, Analytics</span><span class="fitp hi">87% match</span></div>
           <div class="mini-skills"><span class="ok">✓ SQL</span><span class="ok">✓ Python</span><span class="ok">✓ Tableau</span><span class="no">dbt</span><span class="no">Looker</span></div>
@@ -141,7 +148,7 @@
         <p>Add your resume once and each job shows how well you fit, plus the skills a posting asks for that your resume
           doesn't mention yet. It's read on your device and never uploaded.</p>
       </article>
-      <article class="mo">
+      <article class="mo card-s">
         <div class="mo-demo" aria-hidden="true">
           <div class="mini-phone">
             <div class="msg"><b>🆕 3 new jobs for Data · Early career · US · has sponsored</b>
@@ -157,31 +164,51 @@
   </div>
 </section>
 
+
+<!-- ============================================================ company list -->
+<section class="section" id="companies">
+  <div class="wrap reveal co-teaser">
+    <div>
+      <p class="kicker">My company list</p>
+      <h2 class="h2">Every company, <i>ranked</i> in its field.</h2>
+      <p class="lede">1,200+ companies ranked best first inside AI, trading and quant, banks, healthcare, big tech and 70+ more lists.
+        Star the ones you care about, then see only their jobs. Works without an account.</p>
+      <a class="btn" href="/companies">Build your list <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="co-lists" aria-hidden="true">
+      <div class="co-list card-s"><h3>AI · frontier labs</h3><ol><li class="on"><span>1</span>OpenAI</li><li class="on"><span>2</span>Anthropic</li><li><span>3</span>Google DeepMind</li><li><span>4</span>xAI</li></ol></div>
+      <div class="co-list card-s"><h3>Trading &amp; quant</h3><ol><li class="on"><span>1</span>Jane Street</li><li><span>2</span>Citadel Securities</li><li class="on"><span>3</span>Hudson River Trading</li><li><span>4</span>Jump Trading</li></ol></div>
+      <div class="co-list card-s"><h3>AI + health</h3><ol><li><span>1</span>Isomorphic Labs</li><li class="on"><span>2</span>Tempus AI</li><li><span>3</span>Abridge</li><li><span>4</span>OpenEvidence</li></ol></div>
+      <div class="co-list card-s"><h3>Investment banks</h3><ol><li class="on"><span>1</span>Goldman Sachs</li><li><span>2</span>Morgan Stanley</li><li><span>3</span>J.P. Morgan</li><li><span>4</span>Evercore</li></ol></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================================================ the questions it answers -->
 <section class="section" id="questions">
   <div class="wrap reveal">
     <p class="kicker">Made for international students first</p>
-    <h2 class="h2">The answers you'd otherwise look up for every single job.</h2>
+    <h2 class="h2">The answers you'd look up for <i>every</i> job.</h2>
     <div class="qgrid">
-      <article class="q">
+      <article class="q card-s">
         <h3>Has this employer ever sponsored an H-1B?</h3>
         <p>If the posting says so, you see its own words. If not, you see how many H-1B petitions USCIS approved for the employer
           in fiscal year 2026, matched to its legal names.</p>
         <div class="demo" aria-hidden="true"><span class="chip-demo ok">✓ Has sponsored · 1,575 approvals FY26</span><span class="chip-demo no">No sponsorship · per the posting</span></div>
       </article>
-      <article class="q">
+      <article class="q card-s">
         <h3>Is it really entry level?</h3>
         <p>Early career means 0–2 years. A "Junior" title that asks for 3+ years moves to Experienced, and so does a bank's
           "Associate" rank.</p>
         <div class="demo" aria-hidden="true"><span class="chip-demo">Internship</span><span class="chip-demo on">Early career · 0-2 yrs</span><span class="chip-demo">Experienced · 3+ yrs</span></div>
       </article>
-      <article class="q">
+      <article class="q card-s">
         <h3>Can I start right away?</h3>
         <p>Jobs whose posting says they start as soon as possible are marked <b>⚡ Immediate start</b>, including the start date
           Job Bank Canada lists for each posting.</p>
         <div class="demo" aria-hidden="true"><span class="chip-demo on">⚡ Immediate start</span><span>Start date: as soon as possible</span></div>
       </article>
-      <article class="q">
+      <article class="q card-s">
         <h3>When does this company usually post?</h3>
         <p>For the top companies, the portal measures the hours and weekdays their new postings appear, so you know when to look.</p>
         <div class="demo" aria-hidden="true"><span class="bars"><i style="height:14%"></i><i style="height:10%"></i><i style="height:22%"></i><i style="height:48%"></i><i class="hot" style="height:92%"></i><i class="hot" style="height:100%"></i><i style="height:66%"></i><i style="height:38%"></i><i style="height:30%"></i><i style="height:18%"></i><i style="height:12%"></i><i style="height:8%"></i></span><span>Tue · Wed · 10am–1pm ET</span></div>
@@ -194,9 +221,9 @@
 <section class="section" id="free">
   <div class="wrap reveal">
     <p class="kicker">Free, both ways</p>
-    <h2 class="h2">Look around first. Sign up when you're ready to apply.</h2>
+    <h2 class="h2">Look around first. Sign up when you're <i>ready</i>.</h2>
     <div class="compare">
-      <div>
+      <div class="card-s">
         <h3>Browsing as a guest</h3>
         <p class="sub">No account</p>
         <ul>
@@ -204,9 +231,9 @@
           <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Filters for field, experience level, how recent, city and immediate start</li>
           <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Search by company, role or place</li>
         </ul>
-        <a class="sign small plain" href="/jobs">Browse jobs</a>
+        <a class="btn soft" href="/jobs">Browse jobs</a>
       </div>
-      <div>
+      <div class="card-s">
         <h3>With a free account</h3>
         <p class="sub">Everything a guest gets, plus</p>
         <ul>
@@ -217,7 +244,7 @@
           <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">Your tracker</span>: applications so far, a daily goal, your streak and analytics</span></li>
           <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="plus">Startup radar</span>, <span class="plus">university jobs</span> and the <span class="plus">quick-copy bar</span></span></li>
         </ul>
-        <a class="sign small" href="/signup">Create free account</a>
+        <a class="btn" href="/signup">Create free account</a>
       </div>
     </div>
   </div>
@@ -227,7 +254,7 @@
 <section class="section" id="tour">
   <div class="wrap reveal">
     <p class="kicker">Two minutes, start to finish</p>
-    <h2 class="h2">From a fresh posting to a tracked application.</h2>
+    <h2 class="h2">From a fresh posting to a <i>tracked</i> application.</h2>
     <div class="laptop-grid">
       <div class="laptop" id="laptop" data-tour="#steps">
         <div class="lid"><div class="screen" id="screen">
@@ -256,49 +283,48 @@
 <section class="section" id="how">
   <div class="wrap reveal">
     <p class="kicker">Where the jobs come from</p>
-    <h2 class="h2">Straight from employers, not reposted from other boards.</h2>
+    <h2 class="h2">Straight from employers, not <i>reposted</i>.</h2>
     <div class="flow">
-      <div class="stage">
+      <div class="stage card-s">
         <span class="when">Sources</span>
         <h3>Career sites and lists</h3>
         <p><span data-stat="career_sites">600+</span> employers' own career sites, <span data-stat="github_lists">60+</span> GitHub job lists, and Job Bank, the Government of Canada's job board.</p>
         <div class="pill-row"><span>Workday</span><span>Greenhouse</span><span>Lever</span><span>Ashby</span><span>Oracle</span><span>+7 more</span></div>
         <span class="to" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
-      <div class="stage">
+      <div class="stage card-s">
         <span class="when">Every 10 to 30 minutes</span>
         <h3>Checked</h3>
         <p>Top companies and the job lists every 10 minutes, everyone else every 30 minutes or every few hours.</p>
         <span class="to" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
-      <div class="stage">
+      <div class="stage card-s">
         <span class="when">Every posting</span>
         <h3>Tagged</h3>
         <p>Field, experience level, country and city, H-1B history, finance firm, immediate start. Duplicates from different
           sources become one job.</p>
         <span class="to" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
-      <div class="stage">
+      <div class="stage card-s">
         <span class="when">Your screen</span>
         <h3>Your list</h3>
         <p>One list per country, rebuilt after every check. Matching new jobs reach your phone if you've set up alerts.</p>
       </div>
     </div>
-    <a class="sign small plain more-link" href="/docs#architecture">Read how the system is built</a>
+    <a class="btn soft more-link" href="/docs#built">How the system is built <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </section>
 
 <!-- ============================================================ call -->
-<section class="call">
-  <div class="wrap">
+<section class="section" style="padding-top:0">
+  <div class="call reveal">
     <div>
       <h2>Your next application could be the one.</h2>
       <p>New jobs are going up while you read this. Make your account in 30 seconds: an email and a password, free for good.</p>
     </div>
     <div class="acts">
-      <a class="sign" href="/signup">Create free account
-        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a class="sign plain" href="/jobs">Browse first</a>
+      <a class="btn" href="/signup">Create free account <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn soft" href="/jobs">Browse first</a>
     </div>
   </div>
 </section>
@@ -306,21 +332,19 @@
 
 <footer class="foot">
   <div class="wrap">
-    <a class="doc-callout" href="/docs">
-      <svg class="book" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="44" height="40" rx="4" fill="var(--sign)" stroke="currentColor" stroke-width="2.5"/><path d="M28 12v32M12 18h10M12 24h10M12 30h7M34 18h10M34 24h10M34 30h7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-      <div><h2>Read the documentation</h2>
-        <p>Every tab, filter and column explained, where the data comes from, how often it's checked, and how the system is
-          built, with diagrams.</p></div>
-      <span class="sign small">Open the docs</span>
-    </a>
-    <nav class="foot-links" aria-label="Footer">
-      <a href="/jobs">Browse jobs</a><a href="/signup">Create free account</a><a href="/login">Sign in</a>
-      <a href="/docs">Documentation</a><a href="/docs#faq">Questions</a><a href="/docs#privacy">Privacy</a>
-    </nav>
+    <div class="foot-row">
+      <a class="brand" href="/home" aria-label="Job Search Engine, home"><canvas class="jelly" aria-hidden="true"></canvas><span class="brand-dots" data-dots data-cell="1.5" data-max="160" data-chars="17">Job Search Engine</span></a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/jobs">Browse jobs</a><a href="/companies">Company list</a><a href="/signup">Create free account</a><a href="/login">Sign in</a>
+        <a href="/docs">Docs</a><a href="/docs#faq">Questions</a><a href="/docs#privacy">Privacy</a>
+      </nav>
+    </div>
     <p class="fine">Built by Jai Sharma. H-1B figures come from the USCIS H-1B Employer Data Hub (fiscal year 2026). Job postings
       belong to their employers; apply on the employer's own site.</p>
   </div>
 </footer>
+<script src="/ambient.js"></script>
+<script src="/dotmark.js"></script>
 <script src="/home.js"></script>
 <script src="/tour.js"></script>
 </body>
