@@ -1259,10 +1259,14 @@ def company_directory(request: Request):
     admin = bool(user and user["role"] == "admin")
     # Built at most once a minute per audience (guests and members share one copy): it reads the whole fetch log
     # and ~600 KB of JSON, which is slow on a small server while the job lists are being rebuilt.
+    # A stale copy is served at once while a fresh one is built in the background, so only the very first visitor
+    # after a restart waits.
     hit = _DIR_CACHE.get(admin)
-    if not hit or time.time() - hit[0] > 60:
-        data = json.dumps(directory.payload({l["source"]: l for l in db.fetch_log()}, admin), separators=(",", ":")).encode()
-        hit = _DIR_CACHE[admin] = (time.time(), data, gzip.compress(data, 6))
+    if not hit:
+        hit = _build_directory(admin)
+    elif time.time() - hit[0] > 60 and admin not in _DIR_BUILDING:
+        _DIR_BUILDING.add(admin)
+        threading.Thread(target=_build_directory, args=(admin,), daemon=True).start()
     if "gzip" in request.headers.get("accept-encoding", ""):  # ~600 KB of JSON, ~90 KB gzipped
         return Response(hit[2], media_type="application/json",
                         headers={"Content-Encoding": "gzip", "Cache-Control": "no-store", "Vary": "Accept-Encoding"})
@@ -1270,6 +1274,16 @@ def company_directory(request: Request):
 
 
 _DIR_CACHE: dict = {}  # {admin?: (built at, json bytes, gzipped bytes)}
+_DIR_BUILDING: set = set()
+
+
+def _build_directory(admin: bool):
+    try:
+        data = json.dumps(directory.payload({l["source"]: l for l in db.fetch_log()}, admin), separators=(",", ":")).encode()
+        hit = _DIR_CACHE[admin] = (time.time(), data, gzip.compress(data, 6))
+        return hit
+    finally:
+        _DIR_BUILDING.discard(admin)
 
 
 @app.get("/api/directory/monitor")
