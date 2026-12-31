@@ -9,7 +9,7 @@
   const steps = [...document.querySelectorAll(laptop.dataset.tour + " button")];
   const cur = laptop.querySelector(".cursor"), tap = laptop.querySelector(".tap");
   // Where the pointer goes on each screenshot (percent of the screen) before it "clicks".
-  const POINTS = [[20, 3], [18, 32], [64, 16], [7, 31], [80, 3]];
+  const POINTS = [[9, 23], [39, 38], [63, 24], [22, 47], [8, 87]];
   const STEP_MS = 4200;
   let step = 0, timer = null, seen = false;
   laptop.style.setProperty("--step-ms", STEP_MS + "ms");
